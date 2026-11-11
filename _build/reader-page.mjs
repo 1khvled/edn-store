@@ -1,0 +1,128 @@
+import { BOOKS, PACK_URL, icon, pageBare, pad, writePage } from "./core.mjs";
+
+const bookMap = BOOKS.map((b) => ({
+  slug: b.slug,
+  n: b.n,
+  title: b.title,
+  college: b.college || "",
+  pages: b.pages,
+  file: b.preview_pdf || `previews/preview-${pad(b.n)}.pdf`,
+  buy: b.gumroad_url,
+  free: Boolean(b.free_download_url),
+}));
+
+const options = BOOKS.map(
+  (b) => `<option value="${b.slug}">${pad(b.n)} — ${b.title.replace(/&/g, "&amp;")}</option>`
+).join("");
+
+const body = `
+<div class="rd-app" data-reader>
+  <header class="rd-bar">
+    <div class="rd-bar__left">
+      <a class="rd-wordmark" href="index.html" aria-label="Retour à l'accueil">EDN</a>
+      <span class="rd-sep" aria-hidden="true"></span>
+      <div class="rd-doc">
+        <label class="rd-select">
+          <span class="sr-only">Choisir un volume</span>
+          <select data-rd-book>${options}</select>
+        </label>
+        <span class="rd-doc__meta" data-rd-meta>Extrait · 8 pages</span>
+      </div>
+    </div>
+
+    <div class="rd-bar__center">
+      <button class="rd-icon" type="button" data-rd-prev aria-label="Page précédente">${icon("chevronLeft")}</button>
+      <label class="rd-pageinput">
+        <input type="number" min="1" value="1" data-rd-page aria-label="Numéro de page">
+        <span>/ <b data-rd-total>-</b></span>
+      </label>
+      <button class="rd-icon" type="button" data-rd-next aria-label="Page suivante">${icon("chevronRight")}</button>
+    </div>
+
+    <div class="rd-bar__right">
+      <button class="rd-icon" type="button" data-rd-sidebar aria-label="Afficher le sommaire" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11" stroke-linecap="round"/></svg>
+      </button>
+      <span class="rd-sep" aria-hidden="true"></span>
+      <button class="rd-icon" type="button" data-rd-zoomout aria-label="Réduire">−</button>
+      <button class="rd-zoomval" type="button" data-rd-fit title="Ajuster à la page">100 %</button>
+      <button class="rd-icon" type="button" data-rd-zoomin aria-label="Agrandir">+</button>
+      <button class="rd-icon" type="button" data-rd-mode aria-label="Changer de mode de lecture" title="Page simple / double page / défilement">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16"/><rect x="13.5" y="4" width="7.5" height="16"/></svg>
+      </button>
+      <button class="rd-icon" type="button" data-rd-search aria-label="Rechercher dans le texte">
+        ${icon("search")}
+      </button>
+      <button class="rd-icon" type="button" data-rd-fullscreen aria-label="Plein écran">
+        ${icon("expand")}
+      </button>
+      <a class="rd-buy" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Le pack — 79 €</a>
+    </div>
+  </header>
+
+  <div class="rd-main">
+    <aside class="rd-side" data-rd-side>
+      <div class="rd-tabs" role="tablist">
+        <button class="rd-tab is-active" type="button" role="tab" data-rd-tab="outline" aria-selected="true">Sommaire</button>
+        <button class="rd-tab" type="button" role="tab" data-rd-tab="thumbs" aria-selected="false">Pages</button>
+        <button class="rd-tab" type="button" role="tab" data-rd-tab="search" aria-selected="false">Recherche</button>
+      </div>
+
+      <div class="rd-panel" data-panel="outline" role="tabpanel">
+        <p class="rd-panel__hint" data-rd-outline-hint>Le sommaire se construit à partir des titres de page.</p>
+        <ol class="rd-outline" data-rd-outline></ol>
+      </div>
+
+      <div class="rd-panel" data-panel="thumbs" role="tabpanel" hidden>
+        <ol class="rd-thumbs" data-rd-thumbs></ol>
+      </div>
+
+      <div class="rd-panel rd-panel--search" data-panel="search" role="tabpanel" hidden>
+        <label class="rd-search">
+          ${icon("search")}
+          <input type="search" placeholder="Un mot, un item…" data-rd-search-input aria-label="Rechercher dans le document">
+        </label>
+        <p class="rd-panel__hint" data-rd-search-hint>Entrez au moins trois caractères.</p>
+        <ol class="rd-results" data-rd-results></ol>
+      </div>
+
+      <div class="rd-side__foot">
+        <p data-rd-side-title>—</p>
+        <a href="reader.html">Changer de volume</a>
+      </div>
+    </aside>
+
+    <div class="rd-stage" data-rd-stage>
+      <div class="rd-pages" data-rd-pages></div>
+      <div class="rd-loading" data-rd-loading>
+        <span class="rd-loading__mark">EDN</span>
+        <span data-rd-loading-text>Ouverture du volume…</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rd-foot">
+    <div class="rd-progress" aria-hidden="true"><span data-rd-progress></span></div>
+    <p class="rd-foot__note" data-rd-footnote>Extrait de prévisualisation.</p>
+    <div class="rd-foot__links">
+      <a href="gratuit.html">Ressources offertes</a>
+      <a href="pack.html">Les 28 volumes — 79 €</a>
+    </div>
+  </footer>
+</div>
+
+<script type="application/json" id="reader-books">${JSON.stringify(bookMap).replace(/</g, "\\u003c")}</script>`;
+
+writePage(
+  "reader.html",
+  pageBare({
+    title: "Le lecteur — EDN · Référence médicale",
+    description:
+      "Lisez les extraits des 28 référentiels EDN dans un lecteur PDF intégré : sommaire, vignettes, recherche, double page et zoom.",
+    canonical: "/reader",
+    body,
+    bodyClass: "reader",
+    extraCss: '<script src="vendor/pdfjs/pdf.min.js"></script><link rel="stylesheet" href="reader.css">',
+    extraHead: '<script src="reader.js" defer></script>',
+  })
+);

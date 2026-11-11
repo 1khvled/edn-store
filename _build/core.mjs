@@ -1,0 +1,320 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const ROOT = path.resolve(HERE, "..");
+
+export const SITE = "https://edn-store.vercel.app";
+export const PACK_URL = "https://edgettrading.gumroad.com/l/ycfkfa";
+export const AFFILIATE_URL = "https://edgettrading.gumroad.com/affiliates";
+
+export const BOOKS = JSON.parse(fs.readFileSync(path.join(ROOT, "books_data.json"), "utf8"));
+
+export const TOTAL_PAGES = BOOKS.reduce((a, b) => a + b.pages, 0);
+export const TOTAL_TABLES = 8141;
+export const TOTAL_FIGURES = 1406;
+export const TOTAL_CHAPTERS = 477;
+export const TOTAL_PARTS = 86;
+
+/* Books 1 and 2 are the only ones with a full free download. Volume 4 is
+   flagged free in the data but has no download file, so it is sold normally. */
+export const FREE_BOOKS = BOOKS.filter((b) => b.free_download_url);
+export const PAID_BOOKS = BOOKS.filter((b) => !b.free_download_url);
+
+/* Six volumes have no individual Gumroad product: their link is the pack. */
+export const PACK_ONLY = BOOKS.filter((b) => !b.free_download_url && b.gumroad_url === PACK_URL);
+export const SOLO_BOOKS = BOOKS.filter((b) => !b.free_download_url && b.gumroad_url !== PACK_URL);
+export const SOLO_VALUE = SOLO_BOOKS.reduce((a, b) => a + b.price, 0);
+
+export const SHORT_COLLEGE = {
+  "01-lca": "CUESP",
+  "02-neurologie": "CEN",
+  "03-infectiologie": "CMIT",
+  "04-cardiologie": "CNEC",
+  "05-pneumologie": "CEP",
+  "06-urgences": "CFMU",
+  "07-medecine-interne": "CEMI",
+  "08-hematologie": "SFH",
+  "09-dermatologie": "CEDF",
+  "10-geriatrie": "CNEG",
+  "11-digestif": "CDU-HGE",
+  "12-urologie": "CFEU",
+  "13-nephrologie": "CUEN",
+  "14-douleur-anesthesie": "CNEAR / SFETD",
+  "15-endocrinologie": "CEEDMM",
+  "16-nutrition-activite-physique": "Collège Nutrition",
+  "17-rhumatologie": "COFER",
+  "18-orthopedie": "CFCOT",
+  "19-ophtalmologie": "COUF",
+  "20-mt-sp-ml-therapeutique": "CUESP / Thérapeutique",
+  "21-oncologie": "CNEC Cancérologie",
+  "22-mpr": "COFEMER",
+  "23-psychiatrie": "CNUP",
+  "24-orl": "ORL",
+  "25-cmf": "CMF",
+  "26-gynecologie": "CNGOF",
+  "27-pediatrie": "Collège Pédiatrie",
+  "28-genetique": "Génétique",
+};
+
+export const CATEGORIES = [
+  { id: "all", label: "Tous les volumes", count: 28 },
+  { id: "free", label: "Offerts", count: FREE_BOOKS.length },
+  { id: "medecine", label: "Médecine", count: 17 },
+  { id: "chirurgie", label: "Chirurgie & sens", count: 5 },
+  { id: "femme", label: "Femme & enfant", count: 2 },
+  { id: "transversal", label: "Transversal", count: 1 },
+];
+
+export function catOf(book) {
+  const c = book.category || "";
+  if (book.free_download_url) return "free";
+  if (c.includes("Chirurgie")) return "chirurgie";
+  if (c.includes("Femme")) return "femme";
+  if (c.includes("Transversal")) return "transversal";
+  return "medecine";
+}
+
+export const isFree = (book) => Boolean(book.free_download_url);
+export const isPackOnly = (book) => !isFree(book) && book.gumroad_url === PACK_URL;
+
+export const pad = (n) => String(n).padStart(2, "0");
+export const eur = (n) =>
+  new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(n);
+
+export const cover = (book) => `covers/${book.slug}.jpg`;
+export const preview = (book) => book.preview_pdf || `previews/preview-${pad(book.n)}.pdf`;
+export const readerUrl = (book) => `reader.html?book=${book.slug}`;
+
+export function chaptersOf(book, limit = 4) {
+  const src = Array.isArray(book.preview_sample) ? book.preview_sample : [];
+  const chapters = src
+    .filter((line) => /^chapitre\s+\d+/i.test(String(line).trim()))
+    .map((line) => String(line).replace(/\s+/g, " ").trim());
+  const unique = [...new Set(chapters)];
+  return unique.slice(0, limit);
+}
+
+export function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+const ICONS = {
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  chevronLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  chevronRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>',
+  external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H12v18H6.5A2.5 2.5 0 004 18.5v-13zM20 5.5A2.5 2.5 0 0017.5 3H12v18h5.5a2.5 2.5 0 012.5-2.5v-13z" stroke-linejoin="round"/></svg>',
+};
+
+export function icon(name) {
+  return ICONS[name] || "";
+}
+
+export function head({ title, description, canonical, extraCss = "", schema = "", bodyClass = "" }) {
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="author" content="EDN — Référence médicale">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="${SITE}${canonical}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="covers/01-lca.jpg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EDN — Référence médicale">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="${SITE}${canonical}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:image" content="${SITE}/covers/01-lca.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${SITE}/covers/01-lca.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  ${extraCss}
+  ${schema ? `<script type="application/ld+json">${schema}</script>` : ""}
+</head>
+<body class="${bodyClass}">
+<a class="skip" href="#main">Aller au contenu</a>`;
+}
+
+export function header(active = "") {
+  const links = [
+    ["catalogue", "La collection", "catalogue.html"],
+    ["reader", "Le lecteur", "reader.html?book=01-lca"],
+    ["qcm", "Questions", "qcm.html"],
+    ["gratuit", "Extraits offerts", "gratuit.html"],
+  ];
+  const nav = links
+    .map(
+      ([id, label, href]) =>
+        `<a class="nav__link" href="${href}"${active === id ? ' aria-current="page"' : ""}>${label}</a>`
+    )
+    .join("");
+  const drawer = links
+    .map(
+      ([id, label, href], i) =>
+        `<a class="drawer__link" href="${href}"${active === id ? ' aria-current="page"' : ""}><span>0${i + 1}</span>${label}</a>`
+    )
+    .join("");
+
+  return `
+<header class="masthead" data-masthead>
+  <div class="masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale, accueil">
+      <span class="wordmark__mark">EDN</span>
+      <span class="wordmark__sub">Référence<br>médicale</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      ${nav}
+      <a class="nav__cta" href="pack.html">Le pack — 79 €</a>
+    </nav>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="drawer">
+      <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+      <span data-menu-label>Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-drawer aria-hidden="true">
+  <nav class="drawer__links" aria-label="Navigation mobile">
+    ${drawer}
+  </nav>
+  <div class="drawer__foot">
+    <a class="btn" href="pack.html">Le pack intégral — 79 € ${icon("arrow")}</a>
+    <p class="caption">28 volumes · ${TOTAL_PAGES.toLocaleString("fr-FR")} pages · Word, PDF, ePub</p>
+  </div>
+</div>`;
+}
+
+export function footer() {
+  return `
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale">
+          <span class="wordmark__mark">EDN</span>
+          <span class="wordmark__sub">Référence<br>médicale</span>
+        </a>
+        <p class="footer__pitch">Les 28 référentiels des Collèges, composés comme un livre. Lecture en ligne, fichiers Word, PDF et ePub.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Collection</h3>
+        <ul>
+          <li><a href="catalogue.html">Les 28 volumes</a></li>
+          <li><a href="reader.html?book=01-lca">Le lecteur</a></li>
+          <li><a href="gratuit.html">Extraits offerts</a></li>
+          <li><a href="qcm.html">Questions corrigées</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Édition</h3>
+        <ul>
+          <li><a href="pack.html">Le pack intégral</a></li>
+          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html#questions">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="https://edgettrading.gumroad.com" target="_blank" rel="noopener noreferrer">Une question ? Gumroad ${icon("external")}</a></li>
+          <li><a href="https://edgettrading.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer">Programme affilié ${icon("external")}</a></li>
+          <li><a href="reader.html">Ouvrir le lecteur</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__mark" aria-hidden="true">EDN</div>
+    <div class="footer__bottom">
+      <span>© 2026 EDN — Référence médicale. Collection indépendante, conforme aux référentiels des Collèges R2C 2026.</span>
+      <span>Édition 2026 · R2C / ECOS · <a href="pack.html">79 €</a></span>
+    </div>
+  </div>
+</footer>`;
+}
+
+export function page({ title, description, canonical, active, body, extraCss = "", extraHead = "", schema = "", bodyClass = "" }) {
+  return `${head({ title, description, canonical, extraCss, schema, bodyClass })}
+${header(active)}
+${body}
+${footer()}
+${extraHead}
+<script src="site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+export function pageBare({ title, description, canonical, body, extraCss = "", extraHead = "", schema = "", bodyClass = "" }) {
+  return `${head({ title, description, canonical, extraCss, schema, bodyClass })}
+${body}
+${extraHead}
+</body>
+</html>
+`;
+}
+
+export function writePage(name, html) {
+  // Typographie : un prix ne se coupe jamais avant son symbole.
+  const out = html.replace(/(\d)[ \u202f]€/g, "$1\u00a0€");
+  fs.writeFileSync(path.join(ROOT, name), out, "utf8");
+  console.log(`wrote ${name} (${(Buffer.byteLength(out) / 1024).toFixed(0)} KB)`);
+}
+
+export function bookListSchema() {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Les 28 référentiels EDN — Référence médicale",
+    numberOfItems: BOOKS.length,
+    itemListElement: BOOKS.map((b) => ({
+      "@type": "ListItem",
+      position: b.n,
+      item: {
+        "@type": "Book",
+        name: b.title,
+        numberOfPages: b.pages,
+        bookFormat: "https://schema.org/EBook",
+        inLanguage: "fr",
+        url: `${SITE}/reader?book=${b.slug}`,
+        image: `${SITE}/covers/${b.slug}.jpg`,
+        offers: {
+          "@type": "Offer",
+          price: b.price.toFixed(2),
+          priceCurrency: "EUR",
+          availability: "https://schema.org/InStock",
+          url: b.gumroad_url || PACK_URL,
+        },
+      },
+    })),
+  });
+}

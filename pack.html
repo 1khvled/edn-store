@@ -1,855 +1,508 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pack Intégral EDN 2026 — Les 28 Référentiels Médicaux Officiels | Ethan Cole</title>
-  <meta name="description" content="Obtenez l'arsenal complet pour réussir vos EDN et ECOS : 28 tomes Word modifiables + PDF HD, 1 700+ QCMs cliniques, 11 933 toggles d'active recall et application Android offline. 79 € accès à vie.">
-  <link rel="canonical" href="https://edn-store.vercel.app/pack">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le pack intégral — 28 référentiels EDN 2026 pour 79 € | EDN</title>
+  <meta name="description" content="Les 28 référentiels des Collèges en Word, PDF et ePub, avec le guide ECOS, la banque de QCM et le carnet d&#39;erreurs. Paiement unique de 79 €, livraison immédiate.">
+  <meta name="author" content="EDN — Référence médicale">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://edn-store.vercel.app/pack">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="covers/01-lca.jpg">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="product">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EDN — Référence médicale">
+  <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://edn-store.vercel.app/pack">
-  <meta property="og:title" content="Pack Intégral EDN 2026 — 28 Référentiels Médicaux Officiels (79 €)">
-  <meta property="og:description" content="28 tomes Word modifiables + 28 PDF HD + 1 700+ QCMs corrigés + 11 933 questions active recall. Accès immédiat et à vie.">
-  <meta property="og:image" content="https://edn-store.vercel.app/logo.jpg">
+  <meta property="og:title" content="Le pack intégral — 28 référentiels EDN 2026 pour 79 € | EDN">
+  <meta property="og:description" content="Les 28 référentiels des Collèges en Word, PDF et ePub, avec le guide ECOS, la banque de QCM et le carnet d&#39;erreurs. Paiement unique de 79 €, livraison immédiate.">
+  <meta property="og:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Le pack intégral — 28 référentiels EDN 2026 pour 79 € | EDN">
+  <meta name="twitter:description" content="Les 28 référentiels des Collèges en Word, PDF et ePub, avec le guide ECOS, la banque de QCM et le carnet d&#39;erreurs. Paiement unique de 79 €, livraison immédiate.">
+  <meta name="twitter:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
-  <style>
-    .pack-page-wrapper {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 40px 20px 100px;
-    }
-
-    .pack-hero {
-      text-align: center;
-      padding: 30px 0 50px;
-    }
-    .pack-hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--gold-light);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 20px;
-    }
-    .pack-hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-      color: var(--navy);
-      font-weight: 700;
-      line-height: 1.18;
-      margin-bottom: 20px;
-    }
-    .pack-hero-sub {
-      font-size: 1.15rem;
-      color: var(--ink-muted);
-      max-width: 820px;
-      margin: 0 auto 30px;
-      line-height: 1.6;
-    }
-
-    /* Proof Points Banner */
-    .proof-strip {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding: 18px 24px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
-      margin-bottom: 50px;
-    }
-    .proof-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--navy);
-    }
-    .proof-item svg {
-      color: var(--emerald);
-      flex-shrink: 0;
-    }
-
-    /* Core Problem Agitation */
-    .agitation-card {
-      background: #FFFDFD;
-      border: 1px solid #FECDD3;
-      border-left: 5px solid #E11D48;
-      border-radius: 12px;
-      padding: 28px;
-      margin-bottom: 48px;
-    }
-    .agitation-title {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      color: #9F1239;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .agitation-text {
-      color: #4C0519;
-      font-size: 0.94rem;
-      line-height: 1.65;
-    }
-
-    /* The Grand Slam Stack Section */
-    .stack-section {
-      margin-bottom: 60px;
-    }
-    .stack-header {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-    .stack-header h2 {
-      font-family: var(--font-serif);
-      font-size: 2.2rem;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-    .stack-header p {
-      color: var(--ink-muted);
-      font-size: 1rem;
-    }
-
-    .stack-card {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-      transition: all 0.2s ease;
-    }
-    .stack-card:hover {
-      border-color: var(--navy);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-    }
-    .stack-card.core-product {
-      border: 2px solid var(--emerald);
-      background: #FAFDFB;
-    }
-    .stack-info {
-      flex: 1;
-    }
-    .stack-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-    .tag-core {
-      background: var(--emerald-light);
-      color: var(--emerald-dark);
-      border: 1px solid var(--emerald-border);
-    }
-    .tag-bonus {
-      background: var(--gold-light);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-    }
-    .stack-name {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .stack-desc {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-    .stack-val {
-      text-align: right;
-      min-width: 120px;
-    }
-    .stack-val-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      font-weight: 600;
-      display: block;
-    }
-    .stack-val-price {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--navy);
-      text-decoration: line-through;
-      color: var(--crimson);
-    }
-
-    /* Price Anchor Box (Hormozi Closing Box) */
-    .closing-box {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      color: #FFFFFF;
-      border-radius: 18px;
-      padding: 48px 36px;
-      text-align: center;
-      margin-bottom: 60px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
-      position: relative;
-      overflow: hidden;
-    }
-    .closing-box::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .closing-value-line {
-      font-size: 1.1rem;
-      color: #94A3B8;
-      margin-bottom: 8px;
-    }
-    .closing-value-strike {
-      text-decoration: line-through;
-      color: #F87171;
-      font-weight: 700;
-      font-size: 1.35rem;
-    }
-    .closing-price-main {
-      font-family: var(--font-serif);
-      font-size: clamp(3.5rem, 6vw, 5rem);
-      font-weight: 800;
-      color: #FFFFFF;
-      line-height: 1;
-      margin-bottom: 12px;
-    }
-    .closing-price-main span {
-      font-size: 1.8rem;
-      color: #34D399;
-      font-weight: 700;
-    }
-    .closing-badge-terms {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      color: #E2E8F0;
-      margin-bottom: 28px;
-    }
-    .btn-buy-huge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: #10B981;
-      color: #FFFFFF;
-      font-size: 1.25rem;
-      font-weight: 800;
-      padding: 20px 48px;
-      border-radius: 12px;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
-      transition: all 0.2s ease;
-      max-width: 100%;
-    }
-    .btn-buy-huge:hover {
-      background: #059669;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.5);
-      color: #FFFFFF;
-    }
-    .closing-security {
-      margin-top: 20px;
-      font-size: 0.85rem;
-      color: #94A3B8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* Comparison Table */
-    .compare-section {
-      margin-bottom: 60px;
-    }
-    .compare-table-wrap {
-      overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
-    }
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
-    }
-    .compare-table th, .compare-table td {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    .compare-table th {
-      background: var(--bg-subtle);
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .compare-table th.col-highlight {
-      background: var(--emerald-light);
-      color: var(--emerald-dark);
-      font-size: 1rem;
-    }
-    .compare-table td.col-highlight {
-      background: #F8FEFA;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    /* Guarantee Box */
-    .guarantee-card {
-      background: #FFFFFF;
-      border: 2px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 32px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 60px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
-    }
-    .guarantee-icon {
-      flex-shrink: 0;
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--emerald-light);
-      border: 2px solid var(--emerald-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--emerald-dark);
-    }
-    .guarantee-text h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .guarantee-text p {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
-
-    /* FAQ Section */
-    .faq-section {
-      margin-bottom: 60px;
-    }
-    .faq-item {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 12px;
-    }
-    .faq-q {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .faq-a {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
-
-    @media (max-width: 768px) {
-      .stack-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .stack-val {
-        text-align: left;
-        border-top: 1px solid var(--border);
-        padding-top: 10px;
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .guarantee-card {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-  </style>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"EDN — Référence médicale, pack intégral 2026","description":"Les 28 référentiels des Collèges pour les EDN et les ECOS, en Word, PDF et ePub.","brand":{"@type":"Brand","name":"EDN — Référence médicale"},"offers":{"@type":"Offer","price":"79.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://edgettrading.gumroad.com/l/ycfkfa"}}</script>
 </head>
-<body>
+<body class="">
+<a class="skip" href="#main">Aller au contenu</a>
 
-  <!-- Top Announcement Bar -->
-  <div class="top-announcement">
-    Édition Officielle 2026 • <strong>Pack Intégral 28 Tomes + 1 700 QCMs + 11 933 Toggles</strong> • Accès Immédiat.
-  </div>
-
-  <!-- Header -->
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="brand-link">
-        <img src="logo.jpg" alt="Ethan Cole" class="brand-avatar">
-        <div class="brand-meta">
-          <span class="brand-name">EDN Référence</span>
-          <span class="brand-sub">Par Ethan Cole</span>
-        </div>
-      </a>
-      <nav class="header-nav">
-        <a href="index.html" class="nav-link">Accueil</a>
-        <a href="catalogue.html" class="nav-link">Catalogue 28 Tomes</a>
-        <a href="qcm.html" class="nav-link">Entraînement QCM</a>
-        <a href="gratuit.html" class="nav-link">Ressources Offertes</a>
-        <a href="reader.html?book=01-lca" class="btn-header-pdf">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          Lecteur PDF
-        </a>
-        <a href="pack.html" class="btn-header-bundle" style="background: var(--emerald); border-color: var(--emerald);">
-          Pack Intégral (79 €)
-        </a>
-      </nav>
-      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false" onclick="toggleMobileDrawer()">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Mobile Drawer Backdrop -->
-  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileDrawer()"></div>
-  <aside class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menu de navigation mobile">
-    <div class="mobile-drawer-header">
-      <div class="brand-meta">
-        <span class="brand-name">EDN Référence</span>
-        <span class="brand-sub">Par Ethan Cole</span>
-      </div>
-      <button class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Fermer le menu">&times;</button>
-    </div>
-    <nav class="mobile-drawer-links">
-      <a href="index.html" class="mobile-nav-link" onclick="closeMobileDrawer()">Accueil</a>
-      <a href="catalogue.html" class="mobile-nav-link" onclick="closeMobileDrawer()">Catalogue 28 Tomes</a>
-      <a href="qcm.html" class="mobile-nav-link" onclick="closeMobileDrawer()">Entraînement QCM</a>
-      <a href="gratuit.html" class="mobile-nav-link" onclick="closeMobileDrawer()">Ressources Offertes</a>
-      <a href="reader.html?book=01-lca" class="mobile-nav-pdf-btn" onclick="closeMobileDrawer()">Lecteur PDF Intégré</a>
+<header class="masthead" data-masthead>
+  <div class="masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale, accueil">
+      <span class="wordmark__mark">EDN</span>
+      <span class="wordmark__sub">Référence<br>médicale</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__link" href="catalogue.html">La collection</a><a class="nav__link" href="reader.html?book=01-lca">Le lecteur</a><a class="nav__link" href="qcm.html">Questions</a><a class="nav__link" href="gratuit.html">Extraits offerts</a>
+      <a class="nav__cta" href="pack.html">Le pack — 79 €</a>
     </nav>
-    <div style="padding: 20px 18px; border-top: 1px solid var(--border);">
-      <a href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer" class="btn-header-bundle" style="width: 100%; justify-content: center; padding: 12px; background: var(--emerald);">Commander le Pack (79 €)</a>
-      <p style="font-size: 0.75rem; color: var(--ink-faint); text-align: center; margin-top: 10px;">Accès Immédiat • Téléchargement Direct</p>
-    </div>
-  </aside>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="drawer">
+      <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+      <span data-menu-label>Menu</span>
+    </button>
+  </div>
+</header>
 
-  <!-- Pack Content -->
-  <main class="pack-page-wrapper">
+<div class="drawer" id="drawer" data-drawer aria-hidden="true">
+  <nav class="drawer__links" aria-label="Navigation mobile">
+    <a class="drawer__link" href="catalogue.html"><span>01</span>La collection</a><a class="drawer__link" href="reader.html?book=01-lca"><span>02</span>Le lecteur</a><a class="drawer__link" href="qcm.html"><span>03</span>Questions</a><a class="drawer__link" href="gratuit.html"><span>04</span>Extraits offerts</a>
+  </nav>
+  <div class="drawer__foot">
+    <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="caption">28 volumes · 8 168 pages · Word, PDF, ePub</p>
+  </div>
+</div>
 
-    <!-- Hero Section -->
-    <section class="pack-hero">
-      <div class="pack-hero-badge">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Offre Intégrale EDN & ECOS 2026 — Accès Définitif
+<main id="main">
+  <section class="pack-hero">
+    <div class="wrap">
+      <div class="page-hero__top">
+        <p class="eyebrow"><span class="eyebrow__num">01</span> L'édition complète · 2026</p>
+        <p class="caption">R2C & ECOS · 28 volumes</p>
       </div>
-      <h1>La Collection Complète des 28 Référentiels Médicaux</h1>
-      <p class="pack-hero-sub">
-        Tout ce dont vous avez besoin pour sécuriser le Rang A, dominer le Rang B et décrocher votre spécialité de rêve sans passer vos nuits à recopier des manuels de 1 000 pages.
-      </p>
-
-      <!-- Proof Strip -->
-      <div class="proof-strip">
-        <div class="proof-item">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          28 Tomes Word Modifiables (.docx)
-        </div>
-        <div class="proof-item">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          28 Ouvrages PDF HD avec Signets
-        </div>
-        <div class="proof-item">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          1 700+ QCMs Cliniques Corrigés
-        </div>
-        <div class="proof-item">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          11 933 Toggles d'Active Recall
-        </div>
-        <div class="proof-item">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          Zéro Abonnement Récurrent
-        </div>
-      </div>
-    </section>
-
-    <!-- The Problem Agitation (Hormozi Effort & Sacrifice reduction) -->
-    <section class="agitation-card">
-      <div class="agitation-title">
-        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-        Le Piège Classique de la D4 : S'épuiser à Recopier au Lieu d'Ancrer
-      </div>
-      <p class="agitation-text">
-        Préparer les EDN représente plus de <strong>20 000 pages</strong> réparties sur 28 Collèges d'Enseignants. La plupart des étudiants perdent 60% de leur temps à faire des fiches manuelles, à courir après des abonnements mensuels à 70 € qui expirent le lendemain du concours, ou à transporter des manuels papier de 3 kg dans les couloirs de l'hôpital. Résultat : fatigue chronique, révisions superficielles du Rang B et stress le jour J.<br><br>
-        <strong>Nous avons fait l'inverse :</strong> tout le travail d'extraction, de hiérarchisation Rang A/B, de mise en tableaux et de formulation des questions d'auto-évaluation est déjà réalisé. Vous téléchargez les fichiers Word, vous les adaptez à vos mnémotechniques et vous vous concentrez à 100% sur l'ancrage mémoriel.
-      </p>
-    </section>
-
-    <!-- The Grand Slam Stack Section -->
-    <section class="stack-section">
-      <div class="stack-header">
-        <h2>Contenu Détaillé du Pack Intégral EDN 2026</h2>
-        <p>Voici l'ensemble des 28 ouvrages et outils d'entraînement inclus dans votre commande :</p>
-      </div>
-
-      <!-- Core Product -->
-      <div class="stack-card core-product">
-        <div class="stack-info">
-          <span class="stack-tag tag-core">Composant Principal</span>
-          <h3 class="stack-name">Les 28 Référentiels Officiels EDN 2026 en Format Word Modifiable (.docx)</h3>
-          <p class="stack-desc">
-            Les 28 spécialités médicales complètes (Neurologie, Cardiologie, Pneumologie, LCA, Réanimation, Hématologie, Pédiatrie, etc.). Format .docx prêt à être annoté, édité, enrichi de vos notes de cours et synchronisé sur Google Docs ou Notion.
-          </p>
-        </div>
-        <div class="stack-val"><span class="stack-tag tag-core" style="background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);">Inclus</span></div>
-      </div>
-
-      <!-- Bonus 1: 28 PDF HD -->
-      <div class="stack-card">
-        <div class="stack-info">
-          <span class="stack-tag tag-bonus">Bonus 1</span>
-          <h3 class="stack-name">Les 28 Ouvrages Complets en Format PDF Haute Définition</h3>
-          <p class="stack-desc">
-            Mise en page éditoriale soignée avec table des matières interactive, signets rapides pour naviguer d'un item à un autre sur iPad, tablette Android ou lecteur reMarkable.
-          </p>
-        </div>
-        <div class="stack-val"><span class="stack-tag tag-core" style="background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);">Inclus</span></div>
-      </div>
-
-      <!-- Bonus 2: 1700+ QCM Bank -->
-      <div class="stack-card">
-        <div class="stack-info">
-          <span class="stack-tag tag-bonus">Bonus 2</span>
-          <h3 class="stack-name">La Banque Exhaustive de 1 700+ QCMs Cliniques d'Annales & Épreuves Classantes</h3>
-          <p class="stack-desc">
-            Plus de 1 700 questions officielles couvrant l'ensemble du programme avec justifications cliniques rédigées, sources des Collèges et focus sur les pièges éliminatoires.
-          </p>
-        </div>
-        <div class="stack-val"><span class="stack-tag tag-core" style="background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);">Inclus</span></div>
-      </div>
-
-      <!-- Bonus 3: Active Recall Toggles -->
-      <div class="stack-card">
-        <div class="stack-info">
-          <span class="stack-tag tag-bonus">Bonus 3</span>
-          <h3 class="stack-name">L'Arsenal d'Active Recall — 11 933 Toggles & Questions Masquées</h3>
-          <p class="stack-desc">
-            Le mécanisme d'apprentissage le plus efficace au monde : chaque fait clinique critique, chaque contre-indication et posologie est transformé en bloc de rappel actif pour tester votre mémoire instantanément.
-          </p>
-        </div>
-        <div class="stack-val"><span class="stack-tag tag-core" style="background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);">Inclus</span></div>
-      </div>
-
-      <!-- Bonus 4: Clinical Tables -->
-      <div class="stack-card">
-        <div class="stack-info">
-          <span class="stack-tag tag-bonus">Bonus 4</span>
-          <h3 class="stack-name">La Bibliothèque des 8 141 Tableaux Cliniques & Arbres Décisionnels</h3>
-          <p class="stack-desc">
-            Diagnostic différentiel instantané, critères de sévérité (FINE, CURB-65, Glasgow, Child-Pugh, etc.) et protocoles de première intention synthétisés sous forme de tableaux clairs.
-          </p>
-        </div>
-        <div class="stack-val"><span class="stack-tag tag-core" style="background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);">Inclus</span></div>
-      </div>
-
-      <!-- Bonus 5: Carnet d'Erreurs & ECOS -->
-      <div class="stack-card">
-        <div class="stack-info">
-          <span class="stack-tag tag-bonus">Bonus 5</span>
-          <h3 class="stack-name">Le Carnet d'Erreurs du Major + Guide Officiel des 15 Stations ECOS 2026</h3>
-          <p class="stack-desc">
-            Le carnet d'audit cognitif pour éliminer les pièges récurrents aux dossiers progressifs + Le guide officiel des 15 stations d'évaluation clinique avec grilles critériées sur 20 points (7 min), scénarios acteur et les 3 pièges éliminatoires du jury (<a href="reader.html?doc=Guide-Officiel-Stations-ECOS-2026.pdf" target="_blank" style="color: var(--teal-accent); font-weight: 600; text-decoration: underline;">Feuilleter en direct</a>).
-          </p>
-        </div>
-        <div class="stack-val"><span class="stack-tag tag-core" style="background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);">Inclus</span></div>
-      </div>
-
-      <!-- Bonus 6: Android App -->
-      <div class="stack-card">
-        <div class="stack-info">
-          <span class="stack-tag tag-bonus">Bonus 6</span>
-          <h3 class="stack-name">L'Application Mobile Android EDN Référence 100% Hors-Ligne (APK)</h3>
-          <p class="stack-desc">
-            Application mobile native v1.0.0 sans publicité ni tracking. Consultez l'intégralité des 28 référentiels directement sur votre smartphone de stage, même en zone blanche sans réseau.
-          </p>
-        </div>
-        <div class="stack-val"><span class="stack-tag tag-core" style="background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);">Inclus</span></div>
-      </div>
-
-      <!-- Bonus 7: Lifetime Updates -->
-      <div class="stack-card">
-        <div class="stack-info">
-          <span class="stack-tag tag-bonus">Bonus 7</span>
-          <h3 class="stack-name">Mises à Jour Réglementaires R2C & Collèges Gratuites à Vie</h3>
-          <p class="stack-desc">
-            Dès qu'un Collège publie une révision de recommandations ou une modification de rang, vous recevez les versions mises à jour sans débourser un centime de plus.
-          </p>
-        </div>
-        <div class="stack-val"><span class="stack-tag tag-core" style="background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);">Inclus</span></div>
-      </div>
-    </section>
-
-    <!-- The Grand Slam Closing Box (Hormozi Anchor) -->
-    <section class="closing-box" id="commander">
-      <div class="closing-value-line">
-        Accès Immédiat aux 28 Référentiels & Outils d'Entraînement
-      </div>
-      <div class="closing-price-main">
-        79 € <span>Paiement Unique</span>
-      </div>
-      <div class="closing-badge-terms">
-        Accès Immédiat • Téléchargement Illimité • Licence Définitive Sans Abonnement
-      </div>
-
-      <div>
-        <a href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer" class="btn-buy-huge">
-          <span>Débloquer le Pack Intégral Maintenant (79 €)</span>
-          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-      </div>
-
-      <div class="closing-security">
-        <span>🔒 Paiement Sécurisé SSL Gumroad</span>
-        <span>⚡ Liens Envoyés Instantanément par Email</span>
-        <span>📱 Compatible PC, Mac, iPad & Android</span>
-      </div>
-    </section>
-
-    <!-- Comparison Table -->
-    <section class="compare-section">
-      <div class="stack-header">
-        <h2>Comment Nous Nous Comparons aux Alternatives</h2>
-        <p>Une comparaison transparente avec les méthodes traditionnelles de révision :</p>
-      </div>
-
-      <div class="compare-table-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Critères de Choix</th>
-              <th class="col-highlight">Pack Intégral EDN Référence</th>
-              <th>Plateformes d'Abonnement en Ligne</th>
-              <th>Collection Papier des 28 Collèges</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Coût Total</strong></td>
-              <td class="col-highlight"><strong>79 € unique (à vie)</strong></td>
-              <td>600 € à 900 € / an</td>
-              <td>1 200 € à 1 500 €</td>
-            </tr>
-            <tr>
-              <td><strong>Format Modifiable (.docx)</strong></td>
-              <td class="col-highlight">Oui (Personnalisable à 100%)</td>
-              <td>Non (Verrouillé dans le navigateur)</td>
-              <td>Non (Papier fixe)</td>
-            </tr>
-            <tr>
-              <td><strong>Accès Hors-Ligne en Stage</strong></td>
-              <td class="col-highlight">Oui (PDF, Word, App Android)</td>
-              <td>Nécessite souvent 4G / Wi-Fi</td>
-              <td>Oui (mais pèse 35 kg au total)</td>
-            </tr>
-            <tr>
-              <td><strong>Active Recall Intégré</strong></td>
-              <td class="col-highlight">11 933 Toggles structurés</td>
-              <td>Variable selon abonnement</td>
-              <td>Aucun</td>
-            </tr>
-            <tr>
-              <td><strong>Banque de QCMs Corrigés</strong></td>
-              <td class="col-highlight">1 700+ Questions officielles</td>
-              <td>Oui</td>
-              <td>Non inclus ou en sus</td>
-            </tr>
-            <tr>
-              <td><strong>Validité de l'Accès</strong></td>
-              <td class="col-highlight">À vie (Fichiers sur votre disque)</td>
-              <td>Coupé après le concours</td>
-              <td>À vie</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Guarantee Box (Risk Reversal) -->
-    <section class="guarantee-card">
-      <div class="guarantee-icon">
-        <svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-      </div>
-      <div class="guarantee-text">
-        <h3>Garantie Sérénité Interne & Assistance 7j/7</h3>
-        <p>
-          Nous nous engageons sur l'exactitude clinique et la conformité stricte aux référentiels des Collèges d'Enseignants universitaires. Si vous rencontrez la moindre difficulté technique de téléchargement ou d'ouverture des fichiers sur votre matériel, notre équipe vous répond en moins de 24 heures avec des liens alternatifs directs.
-        </p>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq-section">
-      <div class="stack-header">
-        <h2>Questions Fréquentes</h2>
-        <p>Tout ce que vous devez savoir avant de rejoindre nos étudiants :</p>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Comment s'effectue la livraison après le paiement ?</div>
-        <div class="faq-a">
-          Dès la validation de votre règlement sécurisé sur Gumroad, vous êtes redirigé instantanément vers une page de téléchargement direct. Vous recevez simultanément un email de confirmation contenant vos liens d'accès permanents aux 28 tomes (Word + PDF), aux bonus QCMs et à l'application mobile.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Puis-je modifier les fichiers Word sur Mac, iPad ou Google Docs ?</div>
-        <div class="faq-a">
-          Oui, absolument. Tous les fichiers sont fournis au format standard Microsoft Word (.docx). Ils s'ouvrent parfaitement dans Microsoft 365, Word pour Mac, iPadOS, Google Docs, LibreOffice et Pages. Vous pouvez surligner, insérer vos propres images de stage, supprimer des paragraphes ou créer vos propres fiches de synthèse.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Les ouvrages sont-ils conformes à la réforme R2C 2026 ?</div>
-        <div class="faq-a">
-          Oui. Tous les tomes distinguent clairement les connaissances de <strong>Rang A</strong> (savoirs fondamentaux indispensables pour valider) et les connaissances de <strong>Rang B</strong> (savoirs approfondis et discriminants pour le classement final), conformément aux recommandations officielles des Collèges d'Enseignants.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Y a-t-il un abonnement ou des frais cachés ?</div>
-        <div class="faq-a">
-          Aucun abonnement, aucun prélèvement récurrent. Vous payez 79 € une seule fois et conservez l'accès à vie aux fichiers sur vos disques durs, tablettes et ordinateurs personnels.
-        </div>
-      </div>
-    </section>
-
-    <!-- Final Call to Action -->
-    <div style="text-align: center; margin-top: 40px;">
-      <a href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer" class="btn-buy-huge">
-        <span>Sécuriser Mes 28 Tomes Complets (79 €)</span>
-        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-      </a>
-      <p style="margin-top: 14px; font-size: 0.85rem; color: var(--ink-faint);">Téléchargement direct • Plus de 140 étudiants équipés cette année</p>
-    </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-col">
-        <div class="footer-brand">
-          <img src="logo.jpg" alt="Ethan Cole" class="footer-avatar">
-          <div>
-            <div class="footer-title">EDN Référence</div>
-            <div class="footer-sub">Par Dr Ethan Cole</div>
+      <div class="pack-hero__grid">
+        <div>
+          <h1 class="display display--md pack-hero__title">Vingt-huit volumes. Un seul achat. <em>79 €.</em></h1>
+          <p class="lede pack-hero__lede">Toute la collection, en Word, PDF et ePub — avec les outils de révision qui l'accompagnent. Pas d'abonnement, pas de renouvellement : les fichiers sont à vous.</p>
+          <div class="page-hero__meta">
+            <span><b>8 168</b> pages</span>
+            <span><b>8 141</b> tableaux</span>
+            <span><b>1 406</b> illustrations</span>
+            <span><b>477</b> chapitres</span>
           </div>
         </div>
-        <p class="footer-bio">
-          Ouvrages médicaux de référence pour la préparation des EDN et ECOS. Conformes aux Collèges d'Enseignants universitaires français et à la réforme R2C.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-heading">Navigation</h3>
-        <ul class="footer-links">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="catalogue.html">Catalogue des 28 Tomes</a></li>
-          <li><a href="qcm.html">Simulateur QCM</a></li>
-          <li><a href="gratuit.html">Ressources Offertes</a></li>
-          <li><a href="reader.html?book=01-lca">Poste de Lecture PDF</a></li>
-          <li><a href="pack.html">Pack Intégral (79 €)</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-heading">Engagement & Déontologie</h3>
-        <p class="footer-disclaimer">
-          Publications pédagogiques indépendantes destinées aux étudiants en 2e cycle des études médicales (DFASM). Les contenus sont basés sur les données probantes et les recommandations professionnelles des Sociétés Savantes.
-        </p>
+        <aside class="pack-price">
+          <p class="pack-price__value">79 <small>€</small></p>
+          <p class="pack-price__note">Paiement unique · TVA incluse · fichiers livrés immédiatement par Gumroad.</p>
+          <div class="pack-price__actions">
+            <a class="btn" href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer">Acheter le pack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link-arrow" href="#contenu">Voir les 28 volumes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </aside>
       </div>
     </div>
+  </section>
 
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <div>© 2026 EDN Référence — Dr Ethan Cole. Tous droits réservés.</div>
-        <div class="footer-trust-badges">
-          <span>Conforme R2C</span> • <span>Collèges Universitaires</span> • <span>Téléchargement Sécurisé Gumroad</span>
+  <section class="pack-section" id="contenu">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">02</span> Le contenu</p>
+        <h2 class="h2">Ce que contient le pack.</h2>
+        <p class="lede">Vingt volumes sont vendus séparément, deux sont offerts, six ne sont proposés qu'au sein du pack. Les 28 sont ici.</p>
+      </div>
+
+      <div class="pack-grid">
+        <div>
+          <div class="pack-list"><div class="pack-list__row">
+    <span class="pack-list__num">01</span>
+    <span>
+      <span class="pack-list__title">LCA - Lecture Critique d&#39;Article</span>
+      <span class="pack-list__desc">Collège Universitaire des Enseignants de Santé Publique (CUESP) · 270 pages</span>
+    </span>
+    <span class="pack-list__value">Offert</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">02</span>
+    <span>
+      <span class="pack-list__title">Neurologie</span>
+      <span class="pack-list__desc">Collège des Enseignants de Neurologie (CEN) · 657 pages</span>
+    </span>
+    <span class="pack-list__value">Offert</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">03</span>
+    <span>
+      <span class="pack-list__title">Infectiologie</span>
+      <span class="pack-list__desc">Collège des Universitaires de Maladies Infectieuses (CMIT) · 335 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">04</span>
+    <span>
+      <span class="pack-list__title">Cardiologie</span>
+      <span class="pack-list__desc">Collège National des Enseignants de Cardiologie (CNEC) · 509 pages</span>
+    </span>
+    <span class="pack-list__value">34,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">05</span>
+    <span>
+      <span class="pack-list__title">Pneumologie</span>
+      <span class="pack-list__desc">Collège des Enseignants de Pneumologie (CEP) · 286 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">06</span>
+    <span>
+      <span class="pack-list__title">Urgences &amp; Réanimation</span>
+      <span class="pack-list__desc">Collège Français de Médecine d&#39;Urgence &amp; Réanimation (CFMU) · 260 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">07</span>
+    <span>
+      <span class="pack-list__title">Médecine Interne</span>
+      <span class="pack-list__desc">Collège National des Enseignants de Médecine Interne (CEMI) · 286 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">08</span>
+    <span>
+      <span class="pack-list__title">Hématologie</span>
+      <span class="pack-list__desc">Société Française d&#39;Hématologie (SFH) · 343 pages</span>
+    </span>
+    <span class="pack-list__value">29,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">09</span>
+    <span>
+      <span class="pack-list__title">Dermatologie</span>
+      <span class="pack-list__desc">Collège des Enseignants en Dermatologie de France (CEDF) · 318 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">10</span>
+    <span>
+      <span class="pack-list__title">Gériatrie</span>
+      <span class="pack-list__desc">Collège National des Enseignants de Gériatrie (CNEG) · 41 pages</span>
+    </span>
+    <span class="pack-list__value">14,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">11</span>
+    <span>
+      <span class="pack-list__title">Hépato-Gastro-Entérologie</span>
+      <span class="pack-list__desc">Collège des Enseignants d&#39;Hépato-Gastro-Entérologie (CDU-HGE) · 483 pages</span>
+    </span>
+    <span class="pack-list__value">34,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">12</span>
+    <span>
+      <span class="pack-list__title">Urologie</span>
+      <span class="pack-list__desc">Collège Français des Enseignants d&#39;Urologie (CFEU) · 222 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">13</span>
+    <span>
+      <span class="pack-list__title">Néphrologie</span>
+      <span class="pack-list__desc">Collège Universitaire des Enseignants de Néphrologie (CUEN) · 269 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">14</span>
+    <span>
+      <span class="pack-list__title">Douleur &amp; Anesthésie</span>
+      <span class="pack-list__desc">Collège des Enseignants d&#39;Anesthésie-Réanimation &amp; Douleur (CNEAR/SFETD) · 210 pages</span>
+    </span>
+    <span class="pack-list__value">19,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">15</span>
+    <span>
+      <span class="pack-list__title">Endocrinologie - Diabète - Métabolisme</span>
+      <span class="pack-list__desc">Collège des Enseignants d&#39;Endocrinologie &amp; Métabolisme (CEEDMM) · 205 pages</span>
+    </span>
+    <span class="pack-list__value">19,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">16</span>
+    <span>
+      <span class="pack-list__title">Nutrition &amp; Activité Physique</span>
+      <span class="pack-list__desc">Collège des Enseignants de Nutrition &amp; Diététique · 116 pages</span>
+    </span>
+    <span class="pack-list__value">14,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">17</span>
+    <span>
+      <span class="pack-list__title">Rhumatologie</span>
+      <span class="pack-list__desc">Collège Français des Enseignants en Rhumatologie (COFER) · 253 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">18</span>
+    <span>
+      <span class="pack-list__title">Chirurgie Orthopédique &amp; Traumatologie</span>
+      <span class="pack-list__desc">Collège Français de Chirurgie Orthopédique &amp; Traumatologie (CFCOT) · 216 pages</span>
+    </span>
+    <span class="pack-list__value">19,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">19</span>
+    <span>
+      <span class="pack-list__title">Ophtalmologie</span>
+      <span class="pack-list__desc">Collège des Ophtalmologistes Universitaires de France (COUF) · 167 pages</span>
+    </span>
+    <span class="pack-list__value">19,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">20</span>
+    <span>
+      <span class="pack-list__title">Santé Publique, Médecine Légale &amp; Thérapeutique</span>
+      <span class="pack-list__desc">Collèges CUESP / Thérapeutique / Médecine Légale · 523 pages</span>
+    </span>
+    <span class="pack-list__value">Au pack</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">21</span>
+    <span>
+      <span class="pack-list__title">Oncologie &amp; Cancérologie</span>
+      <span class="pack-list__desc">Collège National des Enseignants de Cancérologie (CNEC) · 164 pages</span>
+    </span>
+    <span class="pack-list__value">Au pack</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">22</span>
+    <span>
+      <span class="pack-list__title">Médecine Physique et de Réadaptation (MPR)</span>
+      <span class="pack-list__desc">Collège Français des Enseignants Universitaires de MPR (COFEMER) · 118 pages</span>
+    </span>
+    <span class="pack-list__value">Au pack</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">23</span>
+    <span>
+      <span class="pack-list__title">Psychiatrie &amp; Addictologie</span>
+      <span class="pack-list__desc">Collège National des Enseignants de Psychiatrie (CNUP) · 438 pages</span>
+    </span>
+    <span class="pack-list__value">Au pack</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">24</span>
+    <span>
+      <span class="pack-list__title">Oto-Rhino-Laryngologie (ORL)</span>
+      <span class="pack-list__desc">Collège Français d&#39;ORL et de Chirurgie Cervico-Faciale · 230 pages</span>
+    </span>
+    <span class="pack-list__value">24,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">25</span>
+    <span>
+      <span class="pack-list__title">Chirurgie Maxillo-Faciale &amp; Stomatologie</span>
+      <span class="pack-list__desc">Collège des Enseignants de Chirurgie Maxillo-Faciale · 143 pages</span>
+    </span>
+    <span class="pack-list__value">19,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">26</span>
+    <span>
+      <span class="pack-list__title">Gynécologie &amp; Obstétrique</span>
+      <span class="pack-list__desc">Collège National des Gynécologues et Obstétriciens (CNGOF) · 561 pages</span>
+    </span>
+    <span class="pack-list__value">34,99 €</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">27</span>
+    <span>
+      <span class="pack-list__title">Pédiatrie</span>
+      <span class="pack-list__desc">Collège des Enseignants de Pédiatrie · 473 pages</span>
+    </span>
+    <span class="pack-list__value">Au pack</span>
+  </div><div class="pack-list__row">
+    <span class="pack-list__num">28</span>
+    <span>
+      <span class="pack-list__title">Génétique Médicale</span>
+      <span class="pack-list__desc">Collège des Enseignants de Génétique Médicale · 72 pages</span>
+    </span>
+    <span class="pack-list__value">Au pack</span>
+  </div></div>
+          <div class="pack-total">
+            <div><span>Valeur des 20 tomes vendus à l'unité</span><b>489,80 €</b></div>
+            <div><span>Le pack complet</span><b class="is-pack">79,00 €</b></div>
+          </div>
+        </div>
+
+        <aside class="pack-aside">
+          <h3 class="pack-aside__title">L'essentiel</h3>
+          <ul class="pack-aside__facts">
+            <li><span>Volumes</span><span>28</span></li>
+            <li><span>Pages composées</span><span>8 168</span></li>
+            <li><span>Formats</span><span>Word, PDF, ePub</span></li>
+            <li><span>Langue</span><span>Français</span></li>
+            <li><span>Édition</span><span>R2C 2026</span></li>
+            <li><span>Livraison</span><span>Immédiate</span></li>
+            <li><span>Mises à jour</span><span>Incluses</span></li>
+          </ul>
+          <a class="btn" href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer">Acheter — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="pack-aside__fine">Paiement sécurisé par Gumroad. Carte bancaire, PayPal et Apple Pay acceptés.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="pack-section" id="formats">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">03</span> Les formats</p>
+        <h2 class="h2">Le même texte, trois usages.</h2>
+        <p class="lede">Chaque volume est livré dans les trois formats. Vous choisissez selon l'endroit où vous révisez.</p>
+      </div>
+
+      <div class="method">
+        <article class="method__item">
+          <span class="method__num">01</span>
+          <h3 class="h3">Word — pour annoter.</h3>
+          <p>Le fichier .docx s'ouvre dans Word, Google Docs ou Pages. Ajoutez vos notes de cours, surlignez, réorganisez : le texte reste modifiable.</p>
+        </article>
+        <article class="method__item">
+          <span class="method__num">02</span>
+          <h3 class="h3">PDF — pour imprimer.</h3>
+          <p>Une maquette fixe, avec sommaire et signets. Le format est pensé pour la lecture à l'écran et l'impression sur papier A4.</p>
+        </article>
+        <article class="method__item">
+          <span class="method__num">03</span>
+          <h3 class="h3">ePub — pour emporter.</h3>
+          <p>Un fichier adapté aux téléphones, tablettes et liseuses. Le texte se recompose à la taille de l'écran, sans perdre la structure.</p>
+        </article>
+      </div>
+
+      <div class="pack-note">
+        <p><strong>Livraison.</strong> Gumroad envoie un lien de téléchargement immédiatement après le paiement, et le conserve dans votre bibliothèque. Aucun compte sur ce site n'est nécessaire.</p>
+        <p><strong>Mises à jour.</strong> Les corrections et compléments de l'édition 2026 sont ajoutés au même produit Gumroad. Vous recevez une notification, sans payer à nouveau.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pack-section" id="outils">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">04</span> Les outils</p>
+        <h2 class="h2">Quatre outils pour réviser.</h2>
+        <p class="lede">Ils accompagnent la collection et sont inclus dans le pack.</p>
+      </div>
+
+      <div class="pack-list">
+        <div class="pack-list__row">
+          <span class="pack-list__num">A</span>
+          <span><span class="pack-list__title">Le guide des 15 stations ECOS</span><span class="pack-list__desc">PDF · 17 pages · checklists, grilles sur 20 points, scénarios et pièges éliminatoires</span></span>
+          <span class="pack-list__value">Inclus</span>
+        </div>
+        <div class="pack-list__row">
+          <span class="pack-list__num">B</span>
+          <span><span class="pack-list__title">La banque de 100 QCM corrigés</span><span class="pack-list__desc">PDF et Word · 50 pages · questions à réponses multiples, corrections argumentées</span></span>
+          <span class="pack-list__value">Inclus</span>
+        </div>
+        <div class="pack-list__row">
+          <span class="pack-list__num">C</span>
+          <span><span class="pack-list__title">Le carnet d'erreurs</span><span class="pack-list__desc">PDF et Word · 12 pages · la grille pour suivre les pièges récurrents, item par item</span></span>
+          <span class="pack-list__value">Inclus</span>
+        </div>
+        <div class="pack-list__row">
+          <span class="pack-list__num">D</span>
+          <span><span class="pack-list__title">Le guide méthodologique EDN & ECOS</span><span class="pack-list__desc">Word · méthode de lecture, hiérarchisation Rang A/B, organisation des révisions</span></span>
+          <span class="pack-list__value">Inclus</span>
+        </div>
+      </div>
+
+      <div class="pack-note">
+        <p>Les extraits de chaque volume restent consultables gratuitement dans le lecteur, sans achat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pack-section">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">05</span> Le calcul</p>
+        <h2 class="h2">Six fois moins cher qu'à l'unité.</h2>
+        <p class="lede">Les 20 tomes vendus séparément totalisent 489,80 €. Le pack les réunit — et ajoute les six tomes qui ne sont pas vendus seuls.</p>
+      </div>
+
+      <table class="compare">
+        <thead>
+          <tr><th>Ce que vous payez</th><th>Montant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Les 20 tomes, achetés un par un</td><td>489,80 €</td></tr>
+          <tr><td>Le pack des 28 tomes</td><td class="is-pack">79,00 €</td></tr>
+          <tr class="is-total"><td>Économie</td><td>410,80 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pack-section" id="questions">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">06</span> Questions</p>
+        <h2 class="h2">Avant de commander.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Comment vais-je recevoir les fichiers ?</summary>
+          <p>Après le paiement, Gumroad affiche un lien de téléchargement et l'envoie par courriel. Les fichiers restent disponibles dans votre bibliothèque Gumroad. Vous pouvez les télécharger autant de fois que nécessaire.</p>
+        </details>
+        <details>
+          <summary>Les 28 volumes sont-ils vraiment inclus ?</summary>
+          <p>Oui, les 28 tomes de la collection. Vingt sont vendus à l'unité, deux sont offerts en Word, et six ne sont proposés qu'au sein du pack. Le pack donne accès aux 28, dans les trois formats.</p>
+        </details>
+        <details>
+          <summary>Puis-je acheter un seul tome ?</summary>
+          <p>Vingt tomes sont disponibles séparément, de 14,99 € à 34,99 €, depuis le catalogue. Les six autres ne sont pas vendus seuls.</p>
+        </details>
+        <details>
+          <summary>Les fichiers sont-ils verrouillés ?</summary>
+          <p>Non. Les PDF ne comportent pas de DRM et peuvent être imprimés pour un usage personnel. Le Word est modifiable. La revente et la diffusion publique des fichiers ne sont pas autorisées.</p>
+        </details>
+        <details>
+          <summary>Et si le pack ne me convient pas ?</summary>
+          <p>Gumroad applique une garantie de 30 jours. Le remboursement se demande depuis la page de commande, sans justification à fournir.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="pack-section">
+    <div class="wrap">
+      <div class="pack-close">
+        <p class="eyebrow"><span class="eyebrow__num">07</span> Dernier point</p>
+        <h2 class="display display--md">Le programme complet, pour le prix de deux tomes.</h2>
+        <div class="pack-close__actions">
+          <a class="btn" href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer">Acheter le pack — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="link-arrow" href="reader.html?book=01-lca">Lire un extrait d'abord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <script>
-    function toggleMobileDrawer() {
-      const drawer = document.getElementById('mobileDrawer');
-      const backdrop = document.getElementById('mobileDrawerBackdrop');
-      const toggle = document.getElementById('mobileMenuToggle');
-      const isOpen = drawer.classList.contains('active');
-      if (isOpen) {
-        closeMobileDrawer();
-      } else {
-        drawer.classList.add('active');
-        backdrop.classList.add('active');
-        toggle.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-    function closeMobileDrawer() {
-      const drawer = document.getElementById('mobileDrawer');
-      const backdrop = document.getElementById('mobileDrawerBackdrop');
-      const toggle = document.getElementById('mobileMenuToggle');
-      if (drawer) drawer.classList.remove('active');
-      if (backdrop) backdrop.classList.remove('active');
-      if (toggle) toggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
-  </script>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale">
+          <span class="wordmark__mark">EDN</span>
+          <span class="wordmark__sub">Référence<br>médicale</span>
+        </a>
+        <p class="footer__pitch">Les 28 référentiels des Collèges, composés comme un livre. Lecture en ligne, fichiers Word, PDF et ePub.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Collection</h3>
+        <ul>
+          <li><a href="catalogue.html">Les 28 volumes</a></li>
+          <li><a href="reader.html?book=01-lca">Le lecteur</a></li>
+          <li><a href="gratuit.html">Extraits offerts</a></li>
+          <li><a href="qcm.html">Questions corrigées</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Édition</h3>
+        <ul>
+          <li><a href="pack.html">Le pack intégral</a></li>
+          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html#questions">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="https://edgettrading.gumroad.com" target="_blank" rel="noopener noreferrer">Une question ? Gumroad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://edgettrading.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer">Programme affilié <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="reader.html">Ouvrir le lecteur</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__mark" aria-hidden="true">EDN</div>
+    <div class="footer__bottom">
+      <span>© 2026 EDN — Référence médicale. Collection indépendante, conforme aux référentiels des Collèges R2C 2026.</span>
+      <span>Édition 2026 · R2C / ECOS · <a href="pack.html">79 €</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
 </body>
 </html>

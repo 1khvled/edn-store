@@ -5,236 +5,6 @@
     "choices": [
       {
         "id": "A",
-        "text": "Le vitrée"
-      },
-      {
-        "id": "B",
-        "text": "La chambre postérieure."
-      },
-      {
-        "id": "C",
-        "text": "Le nerf optique"
-      },
-      {
-        "id": "D",
-        "text": "La rétine"
-      },
-      {
-        "id": "E",
-        "text": "Les vaisseaux rétiniens."
-      }
-    ],
-    "correct_answers": [
-      "A",
-      "C",
-      "D",
-      "E"
-    ],
-    "explanation": "Le globe oculaire est divisé en deux segments séparés par le cristallin et son appareil zonulaire : le segment antérieur en avant et le segment postérieur en arrière.\n\n- **A, C, D, E** — Les propositions A, C, D et E sont correctes car le corps vitré, la rétine, la vascularisation rétinienne ainsi que la tête du nerf optique (papille) sont tous situés en arrière de ce diaphragme cristallinien dans la cavité postérieure.\n- **B** — Le piège classique réside dans le distracteur B : la chambre postérieure appartient au segment antérieur de l'œil, étant délimitée en avant par l'iris et en arrière par le cristallin, et contenant de l'humeur aqueuse et non du vitré. Ne confondez donc pas la chambre postérieure, qui est une sous-division du segment antérieur, avec le segment postérieur du globe oculaire.",
-    "difficulty": "medium",
-    "tags": [
-      "Ophtalmologie",
-      "R2C"
-    ],
-    "id": 1
-  },
-  {
-    "specialty": "Ophtalmologie",
-    "question": "Quelles structures anatomiques appartiennent au segment postérieur de l'œil?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "le vitré"
-      },
-      {
-        "id": "B",
-        "text": "la chambre postérieure"
-      },
-      {
-        "id": "C",
-        "text": "le nerf optique"
-      },
-      {
-        "id": "D",
-        "text": "la rétine"
-      },
-      {
-        "id": "E",
-        "text": "les vaisseaux rétiniens"
-      }
-    ],
-    "correct_answers": [
-      "A",
-      "C",
-      "D",
-      "E"
-    ],
-    "explanation": "Sur le plan anatomique, le bulbe oculaire est subdivisé en deux grands segments séparés par le cristallin et son appareil zonulo-capsulaire.\n\n- **A, C, D, E** — Le segment postérieur s'étend en arrière du cristallin jusqu'au nerf optique et comprend la cavité vitréenne remplie du corps vitré (A), la rétine neurosensorielle (D) accompagnée de ses vaisseaux (E), la choroïde ainsi que la papille et les fibres du nerf optique (C), validant ainsi ces propositions.\n- **B** — Le piège classique réside dans le distracteur B : bien que qualifiée de « postérieure », la chambre postérieure fait partie intégrante du segment antérieur de l'œil, étant située entre la face postérieure de l'iris et la face antérieure du cristallin, et remplie d'humeur aqueuse et non de vitré. Confondre « chambre postérieure » et « segment postérieur » est une erreur fréquente de terminologie anatomique.",
-    "difficulty": "medium",
-    "tags": [
-      "Ophtalmologie",
-      "R2C"
-    ],
-    "id": 2
-  },
-  {
-    "specialty": "Ophtalmologie",
-    "question": "Que comporte l'examen ophtalmologique de base ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "un interrogatoire"
-      },
-      {
-        "id": "B",
-        "text": "June mesure d'acuité visuelle de près"
-      },
-      {
-        "id": "C",
-        "text": "une mesure d'acuité visuelle de loin"
-      },
-      {
-        "id": "D",
-        "text": "un examen par la lampe à fente"
-      },
-      {
-        "id": "E",
-        "text": "un examen du fond d'œil"
-      }
-    ],
-    "correct_answers": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E"
-    ],
-    "explanation": "L'examen ophtalmologique de base repose sur une démarche sémiologique standardisée visant à évaluer la fonction visuelle et l'intégrité anatomique des segments antérieur et postérieur de l'œil.\n\n- **C** — Les cinq items constituent l'ensemble des étapes incontournables de cette évaluation systématique en pratique courante.\n- **A** — L'interrogatoire (A) oriente le diagnostic étiologique et recherche les antécédents, tandis que la mesure de l'acuité visuelle de loin (C) et de près (B) quantifie précisément la fonction maculaire et réfractive de chaque œil.\n- **D** — L'examen à la lampe à fente ou biomicroscopie (D) permet une analyse optique détaillée sous fort grossissement des annexes et du segment antérieur.\n- **E** — Enfin, l'examen du fond d'œil (E), réalisé après dilatation ou sans préparation, explore la rétine, la papille et le vitré. Le piège classique de ce QCM consiste à penser à tort que l'acuité de près ou le fond d'œil relèvent d'explorations spécialisées secondaires, alors qu'ils font partie intégrante de l'examen de routine minimal.",
-    "difficulty": "medium",
-    "tags": [
-      "Ophtalmologie",
-      "R2C"
-    ],
-    "id": 3
-  },
-  {
-    "specialty": "Ophtalmologie",
-    "question": "Que visualisez-vous à la lampe à fente?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "conjonctive"
-      },
-      {
-        "id": "B",
-        "text": "cornée"
-      },
-      {
-        "id": "C",
-        "text": "chambre antérieure"
-      },
-      {
-        "id": "D",
-        "text": "1 iris"
-      },
-      {
-        "id": "E",
-        "text": "cristallin"
-      }
-    ],
-    "correct_answers": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E"
-    ],
-    "explanation": "La lampe à fente (biomicroscope) associe un système optique grossissant et une fente lumineuse focalisée permettant d'obtenir des coupes optiques des milieux transparents et des surfaces oculaires. Toutes les propositions (A, B, C, D, E) sont correctes car cet examen explore l'ensemble du segment antérieur, depuis la conjonctive bulbaire et palpébrale jusqu'à la face postérieure du cristallin, en passant par les couches cornéennes, l'humeur aqueuse de la chambre antérieure et le stroma irien.\n\n- **A** — Le piège classique pour la conjonctive (A) est d'oublier qu'elle s'examine à faible grossissement en éclairage diffus avant de focaliser la fente.\n- **C** — Pour la chambre antérieure (C), l'erreur fréquente est de croire qu'on ne peut pas l'observer à l'état normal, alors que la coupe optique permet précisément d'en apprécier la profondeur et de rechercher un effet Tyndall inflammatoire.\n- **D** — Enfin, le piège pour l'iris (D) et le cristallin (E) réside dans la confusion entre l'examen direct du segment antérieur, réalisable sans lentille additionnelle, et l'exploration du segment postérieur ou de l'angle irido-cornéen qui exigerait un verre à trois miroirs ou une lentille de gonioscopie.",
-    "difficulty": "medium",
-    "tags": [
-      "Ophtalmologie",
-      "R2C"
-    ],
-    "id": 4
-  },
-  {
-    "specialty": "Ophtalmologie",
-    "question": "Quel(s) examen(s) privilégié(s) renseigne (ent) sur l'état de transparence du cristallin?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Examen au biomicroscope"
-      },
-      {
-        "id": "B",
-        "text": "Tonométrie oculaire"
-      },
-      {
-        "id": "C",
-        "text": "Angiographie fluorescéinique"
-      },
-      {
-        "id": "D",
-        "text": "Radiographie des orbites"
-      },
-      {
-        "id": "E",
-        "text": "Echographie A"
-      }
-    ],
-    "correct_answers": [
-      "A"
-    ],
-    "explanation": "L'évaluation de la transparence du cristallin repose sur l'examen direct des milieux transparents de l'œil par une source lumineuse focalisée et grossissante. L'examen à la lampe à fente (biomicroscope) est l'examen de référence en consultation car il permet une coupe optique fine du cristallin pour localiser et caractériser toute perte de transparence ou opacité (cataracte).\n\n- **B** — La tonométrie oculaire (B) représente un piège fréquent en confondant transparence et pression intraoculaire (dépistage du glaucome).\n- **C** — L'angiographie à la fluorescéine (C) est un examen vasculaire ciblé sur la rétine et la choroïde, totalement inadapté à l'évaluation cristallinienne.\n- **D** — La radiographie des orbites (D) sert à la recherche de traumatismes ou de corps étrangers métalliques radio-opaques, sans résolution sur les tissus mous avasculaires.\n- **E** — Enfin, l'échographie A (E) sert à la biométrie pour mesurer la longueur axiale du globe et calculer la puissance d'un implant, mais ne renseigne pas directement sur la clarté optique du cristallin.",
-    "difficulty": "medium",
-    "tags": [
-      "Ophtalmologie",
-      "R2C"
-    ],
-    "id": 5
-  },
-  {
-    "specialty": "Ophtalmologie",
-    "question": "Dans quelle(s) affection(s) ne doit on jamais prescrire de collyre atropinique",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Iridocyclite"
-      },
-      {
-        "id": "B",
-        "text": "Kératite herpétique"
-      },
-      {
-        "id": "C",
-        "text": "glaucome aigu angle ferme"
-      },
-      {
-        "id": "D",
-        "text": "Glaucome chronique à angle ouvert"
-      },
-      {
-        "id": "E",
-        "text": "Glaucome malin"
-      }
-    ],
-    "correct_answers": [
-      "C"
-    ],
-    "explanation": "Les collyres atropiniques sont des parasympatholytiques induisant une mydriase et une cycloplégie par relâchement du sphincter irien.\n\n- **C** — Dans le glaucome aigu par fermeture de l'angle (réponse C), la mydriase provoque un refoulement et un épaississement de la racine de l'iris qui obstrue mécaniquement le trabéculum, ce qui aggrave brutalement le blocage pupillaire et déclenche une hypertonie oculaire majeure engageant le pronostic visuel.\n- **A** — Pour l'iridocyclite (A), le piège est d'y voir un risque hypertonique alors que l'atropine est au contraire le traitement clé pour lever le spasme ciliaire et prévenir les synéchies postérieures.\n- **B** — Dans la kératite herpétique (B), le piège réside dans la confusion avec les corticoïdes locaux formellement contre-indiqués, l'atropine restant quant à elle utile à visée antalgique.\n- **D** — Concernant le glaucome chronique à angle ouvert (D), le piège est d'assimiler les deux types de glaucome, l'angle restant ici anatomiquement ouvert sans risque d'occlusion aiguë par mydriase.\n- **E** — Enfin, pour le glaucome malin (E), le piège est de redouter la dilatation alors que les cycloplégiques comme l'atropine constituent paradoxalement le traitement de choix pour retendre la zonule et refouler le bloc irido-cristallinien vers l'arrière.",
-    "difficulty": "medium",
-    "tags": [
-      "Ophtalmologie",
-      "R2C"
-    ],
-    "id": 6
-  },
-  {
-    "specialty": "Ophtalmologie",
-    "question": "Quels structures anatomiques appartiennent au serment postérieur de l'œil",
-    "choices": [
-      {
-        "id": "A",
         "text": "Le vitré"
       },
       {
@@ -260,13 +30,13 @@
       "D",
       "E"
     ],
-    "explanation": "L'œil est anatomiquement divisé en deux segments distincts par le cristallin et la zonule de Zinn, qui constituent la frontière séparant le segment antérieur du segment postérieur.\n\n- **A, C** — Le segment postérieur correspond à l'ensemble de la cavité rétro-cristallinienne, logeant le corps vitré, la rétine, les vaisseaux rétiniens ainsi que la tête du nerf optique, ce qui confirme l'exactitude des propositions A, C, D et E.\n- **B, E** — L'unique distracteur est la proposition B, dont le piège repose sur une confusion terminologique classique entre « segment » et « chambre ». En effet, malgré l'adjectif « postérieure », la chambre postérieure est située entre la face postérieure de l'iris et la face antérieure du cristallin, contient de l'humeur aqueuse et appartient donc au segment antérieur de l'œil.",
+    "explanation": "Sur le plan anatomique, le bulbe oculaire est subdivisé en deux grands segments séparés par le cristallin et son appareil zonulo-capsulaire.\n\n- **A, C, D, E** — Le segment postérieur s'étend en arrière du cristallin jusqu'au nerf optique et comprend la cavité vitréenne remplie du corps vitré (A), la rétine neurosensorielle (D) accompagnée de ses vaisseaux (E), la choroïde ainsi que la papille et les fibres du nerf optique (C), validant ainsi ces propositions.\n- **B** — Le piège classique réside dans le distracteur B : bien que qualifiée de « postérieure », la chambre postérieure fait partie intégrante du segment antérieur de l'œil, étant située entre la face postérieure de l'iris et la face antérieure du cristallin, et remplie d'humeur aqueuse et non de vitré. Confondre « chambre postérieure » et « segment postérieur » est une erreur fréquente de terminologie anatomique.",
     "difficulty": "medium",
     "tags": [
       "Ophtalmologie",
       "R2C"
     ],
-    "id": 7
+    "id": 1
   },
   {
     "specialty": "Ophtalmologie",
@@ -306,11 +76,11 @@
       "Ophtalmologie",
       "R2C"
     ],
-    "id": 8
+    "id": 2
   },
   {
     "specialty": "Ophtalmologie",
-    "question": "Que visualisez-vous à la lampe a fente ?",
+    "question": "Que visualisez-vous à la lampe à fente ?",
     "choices": [
       {
         "id": "A",
@@ -346,7 +116,79 @@
       "Ophtalmologie",
       "R2C"
     ],
-    "id": 9
+    "id": 3
+  },
+  {
+    "specialty": "Ophtalmologie",
+    "question": "Quel(s) examen(s) privilégié(s) renseignent sur l'état de transparence du cristallin ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Examen au biomicroscope"
+      },
+      {
+        "id": "B",
+        "text": "Tonométrie oculaire"
+      },
+      {
+        "id": "C",
+        "text": "Angiographie fluorescéinique"
+      },
+      {
+        "id": "D",
+        "text": "Radiographie des orbites"
+      },
+      {
+        "id": "E",
+        "text": "Echographie A"
+      }
+    ],
+    "correct_answers": [
+      "A"
+    ],
+    "explanation": "L'évaluation de la transparence du cristallin repose sur l'examen direct des milieux transparents de l'œil par une source lumineuse focalisée et grossissante. L'examen à la lampe à fente (biomicroscope) est l'examen de référence en consultation car il permet une coupe optique fine du cristallin pour localiser et caractériser toute perte de transparence ou opacité (cataracte).\n\n- **B** — La tonométrie oculaire (B) représente un piège fréquent en confondant transparence et pression intraoculaire (dépistage du glaucome).\n- **C** — L'angiographie à la fluorescéine (C) est un examen vasculaire ciblé sur la rétine et la choroïde, totalement inadapté à l'évaluation cristallinienne.\n- **D** — La radiographie des orbites (D) sert à la recherche de traumatismes ou de corps étrangers métalliques radio-opaques, sans résolution sur les tissus mous avasculaires.\n- **E** — Enfin, l'échographie A (E) sert à la biométrie pour mesurer la longueur axiale du globe et calculer la puissance d'un implant, mais ne renseigne pas directement sur la clarté optique du cristallin.",
+    "difficulty": "medium",
+    "tags": [
+      "Ophtalmologie",
+      "R2C"
+    ],
+    "id": 4
+  },
+  {
+    "specialty": "Ophtalmologie",
+    "question": "Dans quelle(s) affection(s) ne doit-on jamais prescrire de collyre atropinique ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Iridocyclite"
+      },
+      {
+        "id": "B",
+        "text": "Kératite herpétique"
+      },
+      {
+        "id": "C",
+        "text": "Glaucome aigu à angle fermé"
+      },
+      {
+        "id": "D",
+        "text": "Glaucome chronique à angle ouvert"
+      },
+      {
+        "id": "E",
+        "text": "Glaucome malin"
+      }
+    ],
+    "correct_answers": [
+      "C"
+    ],
+    "explanation": "Les collyres atropiniques sont des parasympatholytiques induisant une mydriase et une cycloplégie par relâchement du sphincter irien.\n\n- **C** — Dans le glaucome aigu par fermeture de l'angle (réponse C), la mydriase provoque un refoulement et un épaississement de la racine de l'iris qui obstrue mécaniquement le trabéculum, ce qui aggrave brutalement le blocage pupillaire et déclenche une hypertonie oculaire majeure engageant le pronostic visuel.\n- **A** — Pour l'iridocyclite (A), le piège est d'y voir un risque hypertonique alors que l'atropine est au contraire le traitement clé pour lever le spasme ciliaire et prévenir les synéchies postérieures.\n- **B** — Dans la kératite herpétique (B), le piège réside dans la confusion avec les corticoïdes locaux formellement contre-indiqués, l'atropine restant quant à elle utile à visée antalgique.\n- **D** — Concernant le glaucome chronique à angle ouvert (D), le piège est d'assimiler les deux types de glaucome, l'angle restant ici anatomiquement ouvert sans risque d'occlusion aiguë par mydriase.\n- **E** — Enfin, pour le glaucome malin (E), le piège est de redouter la dilatation alors que les cycloplégiques comme l'atropine constituent paradoxalement le traitement de choix pour retendre la zonule et refouler le bloc irido-cristallinien vers l'arrière.",
+    "difficulty": "medium",
+    "tags": [
+      "Ophtalmologie",
+      "R2C"
+    ],
+    "id": 5
   },
   {
     "specialty": "Ophtalmologie",
@@ -385,19 +227,19 @@
       "Ophtalmologie",
       "R2C"
     ],
-    "id": 10
+    "id": 6
   },
   {
     "specialty": "Urgences & Réanimation",
-    "question": "En ce qui concerne les médicaments utilisables pendant la réanimation d'un arrêt cardiaque, quelle(s) affirmation(s) est(sont) correcte(s)?",
+    "question": "En ce qui concerne les médicaments utilisables pendant la réanimation d'un arrêt cardiaque, quelle(s) affirmation(s) est(sont) correcte(s) ?",
     "choices": [
       {
         "id": "A",
-        "text": "Le médicament de choix en cas de rythme non choquable est l'amiodarone."
+        "text": "Le médicament de choix en cas de rythme non choquable est l'amiodarone"
       },
       {
         "id": "B",
-        "text": "La dose initiale d'adrénaline est de 5 mg."
+        "text": "La dose initiale d'adrénaline est de 5 mg"
       },
       {
         "id": "C",
@@ -405,7 +247,7 @@
       },
       {
         "id": "D",
-        "text": "Il faut administrer systématiquement des bicarbonates de sodium lorsque la réanimation dure plus de 5 minutes."
+        "text": "Il faut administrer systématiquement des bicarbonates de sodium lorsque la réanimation dure plus de 5 minutes"
       }
     ],
     "correct_answers": [
@@ -417,7 +259,7 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 11
+    "id": 7
   },
   {
     "specialty": "Urgences & Réanimation",
@@ -425,19 +267,19 @@
     "choices": [
       {
         "id": "A",
-        "text": "L'immobilisation d'une fracture."
+        "text": "L'immobilisation d'une fracture"
       },
       {
         "id": "B",
-        "text": "L'administration d'oxygène."
+        "text": "L'administration d'oxygène"
       },
       {
         "id": "C",
-        "text": "L'intubation trachéale et la sédation-analgésie."
+        "text": "L'intubation trachéale et la sédation-analgésie"
       },
       {
         "id": "D",
-        "text": "Le massage cardiaque externe."
+        "text": "Le massage cardiaque externe"
       }
     ],
     "correct_answers": [
@@ -449,7 +291,7 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 12
+    "id": 8
   },
   {
     "specialty": "Urgences & Réanimation",
@@ -457,19 +299,19 @@
     "choices": [
       {
         "id": "A",
-        "text": "L'intubation orotrachéale."
+        "text": "L'intubation orotrachéale"
       },
       {
         "id": "B",
-        "text": "La défibrillation semi-automatique."
+        "text": "La défibrillation semi-automatique"
       },
       {
         "id": "C",
-        "text": "La pose de voie veineuse."
+        "text": "La pose de voie veineuse"
       },
       {
         "id": "D",
-        "text": "La cardioversion électrique."
+        "text": "La cardioversion électrique"
       }
     ],
     "correct_answers": [
@@ -481,7 +323,7 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 13
+    "id": 9
   },
   {
     "specialty": "Urgences & Réanimation",
@@ -489,19 +331,19 @@
     "choices": [
       {
         "id": "A",
-        "text": "La rapidité de transport à l'hôpital."
+        "text": "La rapidité de transport à l'hôpital"
       },
       {
         "id": "B",
-        "text": "La qualité du massage cardiaque et la défibrillation précoce."
+        "text": "La qualité du massage cardiaque et la défibrillation précoce"
       },
       {
         "id": "C",
-        "text": "La mise sous oxygène."
+        "text": "La mise sous oxygène"
       },
       {
         "id": "D",
-        "text": "La mise en PLS."
+        "text": "La mise en PLS"
       }
     ],
     "correct_answers": [
@@ -513,23 +355,23 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 14
+    "id": 10
   },
   {
     "specialty": "Urgences & Réanimation",
-    "question": "Dans l'arrêt cardiaque (AC), le Bicarbonate de sodium est réservé",
+    "question": "Dans l'arrêt cardiaque (AC), le bicarbonate de sodium est réservé :",
     "choices": [
       {
         "id": "A",
-        "text": "l'AC lié à une hypokaliémie"
+        "text": "L'AC lié à une hypokaliémie"
       },
       {
         "id": "B",
-        "text": "l'AC lie à l'intoxication par les benzodiazépines"
+        "text": "L'AC lié à l'intoxication par les benzodiazépines"
       },
       {
         "id": "C",
-        "text": "l'AC lie à l'hypercalcémie"
+        "text": "L'AC lié à l'hypercalcémie"
       },
       {
         "id": "D",
@@ -545,27 +387,27 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 15
+    "id": 11
   },
   {
     "specialty": "Urgences & Réanimation",
-    "question": "Dans l'arrêt cardiaque, la défibrillation précoce a permis d'améliorer la survie (entre 2006 et 2010)",
+    "question": "Dans l'arrêt cardiaque, la défibrillation précoce a permis d'améliorer la survie (entre 2006 et 2010) :",
     "choices": [
       {
         "id": "A",
-        "text": "De 10% à 20%"
+        "text": "De 10 % à 20 %"
       },
       {
         "id": "B",
-        "text": "De 23% à 30 %"
+        "text": "De 23 % à 30 %"
       },
       {
         "id": "C",
-        "text": "De 50% à 80%"
+        "text": "De 50 % à 80 %"
       },
       {
         "id": "D",
-        "text": "De 80% à 100 %"
+        "text": "De 80 % à 100 %"
       }
     ],
     "correct_answers": [
@@ -577,27 +419,27 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 16
+    "id": 12
   },
   {
     "specialty": "Urgences & Réanimation",
-    "question": "Dans l'arrêt cardiaque, Les lésions tissulaires surviennent",
+    "question": "Dans l'arrêt cardiaque, les lésions tissulaires surviennent :",
     "choices": [
       {
         "id": "A",
-        "text": "en 30 minute"
+        "text": "En 30 minutes"
       },
       {
         "id": "B",
-        "text": "en 3 minutes"
+        "text": "En 3 minutes"
       },
       {
         "id": "C",
-        "text": "en 30 secondes"
+        "text": "En 30 secondes"
       },
       {
         "id": "D",
-        "text": "en 30 heures"
+        "text": "En 30 heures"
       }
     ],
     "correct_answers": [
@@ -609,11 +451,11 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 17
+    "id": 13
   },
   {
     "specialty": "Urgences & Réanimation",
-    "question": "Durant la réanimation d'un arrêt cardiaque, le soluté de choix est :",
+    "question": "Le facteur le plus déterminant pour la survie en arrêt cardiaque est :",
     "choices": [
       {
         "id": "A",
@@ -625,7 +467,7 @@
       },
       {
         "id": "C",
-        "text": "Le serum glucose hypertonique"
+        "text": "Le sérum glucosé hypertonique"
       },
       {
         "id": "D",
@@ -641,11 +483,11 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 18
+    "id": 14
   },
   {
     "specialty": "Urgences & Réanimation",
-    "question": "Les défibrillateurs automatisés externes (DAE) peuvent être utilisés par",
+    "question": "Les défibrillateurs automatisés externes (DAE) peuvent être utilisés par :",
     "choices": [
       {
         "id": "A",
@@ -653,15 +495,15 @@
       },
       {
         "id": "B",
-        "text": "les infirmiers,"
+        "text": "Les infirmiers"
       },
       {
         "id": "C",
-        "text": "les secouristes"
+        "text": "Les secouristes"
       },
       {
         "id": "D",
-        "text": "le public"
+        "text": "Le public"
       }
     ],
     "correct_answers": [
@@ -676,27 +518,27 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 19
+    "id": 15
   },
   {
     "specialty": "Urgences & Réanimation",
-    "question": "un relais des secouristes effectuant la RCP, doit se faire si c'est possible",
+    "question": "Un relais des secouristes effectuant la RCP doit se faire, si possible :",
     "choices": [
       {
         "id": "A",
-        "text": "toutes les 5 minutes"
+        "text": "Toutes les 5 minutes"
       },
       {
         "id": "B",
-        "text": "toutes les 10 minutes"
+        "text": "Toutes les 10 minutes"
       },
       {
         "id": "C",
-        "text": "toutes les 2 minutes"
+        "text": "Toutes les 2 minutes"
       },
       {
         "id": "D",
-        "text": "toutes les 20 minutes"
+        "text": "Toutes les 20 minutes"
       }
     ],
     "correct_answers": [
@@ -708,7 +550,7 @@
       "Urgences & Réanimation",
       "R2C"
     ],
-    "id": 20
+    "id": 16
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -743,11 +585,11 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 21
+    "id": 17
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
-    "question": "Deux grands cadres nosologiques utilisant les indices humoraux permettant une classification pratique de l'IRA: - Hypoxémie avec hypocapnie   - Hypoxémie avec hypercapnie. Quel est le diagnostic à évoquer devant une hypoxémie sans hypercapnie ?",
+    "question": "Deux grands cadres nosologiques utilisant les indices humoraux permettant une classification pratique de l'IRA: - Hypoxémie avec hypocapnie - Hypoxémie avec hypercapnie. Quel est le diagnostic à évoquer devant une hypoxémie sans hypercapnie ?",
     "choices": [
       {
         "id": "A",
@@ -775,7 +617,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 22
+    "id": 18
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -783,19 +625,19 @@
     "choices": [
       {
         "id": "A",
-        "text": "L'hyperkaliémie."
+        "text": "L'hyperkaliémie"
       },
       {
         "id": "B",
-        "text": "L'hypercatabolisme azoté."
+        "text": "L'hypercatabolisme azoté"
       },
       {
         "id": "C",
-        "text": "Un œdème pulmonaire."
+        "text": "Un œdème pulmonaire"
       },
       {
         "id": "D",
-        "text": "Une acidose grave."
+        "text": "Une acidose grave"
       }
     ],
     "correct_answers": [
@@ -810,7 +652,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 23
+    "id": 19
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -818,19 +660,19 @@
     "choices": [
       {
         "id": "A",
-        "text": "Des vomissements abondants."
+        "text": "Des vomissements abondants"
       },
       {
         "id": "B",
-        "text": "Une diarrhée abondante."
+        "text": "Une diarrhée abondante"
       },
       {
         "id": "C",
-        "text": "Des sueurs abondantes."
+        "text": "Des sueurs abondantes"
       },
       {
         "id": "D",
-        "text": "Anesthésie générale."
+        "text": "Anesthésie générale"
       }
     ],
     "correct_answers": [
@@ -845,7 +687,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 24
+    "id": 20
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -853,19 +695,19 @@
     "choices": [
       {
         "id": "A",
-        "text": "Le bicarbonate de sodium."
+        "text": "Le bicarbonate de sodium"
       },
       {
         "id": "B",
-        "text": "Le gluconate de calcium."
+        "text": "Le gluconate de calcium"
       },
       {
         "id": "C",
-        "text": "Le kayaxalate de sodium."
+        "text": "Le kayaxalate de sodium"
       },
       {
         "id": "D",
-        "text": "L'épuration extra-rénale."
+        "text": "L'épuration extra-rénale"
       }
     ],
     "correct_answers": [
@@ -880,7 +722,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 25
+    "id": 21
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -915,7 +757,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 26
+    "id": 22
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -950,7 +792,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 27
+    "id": 23
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -985,7 +827,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 28
+    "id": 24
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -993,11 +835,11 @@
     "choices": [
       {
         "id": "A",
-        "text": "est un rythme avec durée de QRS inferieur à 0,08 s"
+        "text": "Est un rythme avec durée de QRS inferieur à 0,08 s"
       },
       {
         "id": "B",
-        "text": "est rythme avec durée de QRS supérieur à 0,10 s"
+        "text": "Est rythme avec durée de QRS supérieur à 0,10 s"
       },
       {
         "id": "C",
@@ -1019,7 +861,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 29
+    "id": 25
   },
   {
     "specialty": "Pneumologie & Équilibre Acido-Basique",
@@ -1027,19 +869,19 @@
     "choices": [
       {
         "id": "A",
-        "text": "la présence d'une asystolie est de meilleur pronostic que la fibrillation ventriculaire."
+        "text": "La présence d'une asystolie est de meilleur pronostic que la fibrillation ventriculaire"
       },
       {
         "id": "B",
-        "text": "la Cordarone IV est recommandée en cas de trouble de rythmes réfractaire au choc électrique externe"
+        "text": "La Cordarone IV est recommandée en cas de trouble de rythmes réfractaire au choc électrique externe"
       },
       {
         "id": "C",
-        "text": "la réanimation cardio-pulmonaire est toujours inutile avant d'administrer un choc électrique externe."
+        "text": "La réanimation cardio-pulmonaire est toujours inutile avant d'administrer un choc électrique externe"
       },
       {
         "id": "D",
-        "text": "la formation de la grande population aux gestes élémentaire de survie permet d'améliorer le pronostic de l'arrêt cardiaque"
+        "text": "La formation de la grande population aux gestes élémentaire de survie permet d'améliorer le pronostic de l'arrêt cardiaque"
       }
     ],
     "correct_answers": [
@@ -1051,7 +893,7 @@
       "Pneumologie & Équilibre Acido-Basique",
       "R2C"
     ],
-    "id": 30
+    "id": 26
   },
   {
     "specialty": "Neurologie",
@@ -1059,23 +901,23 @@
     "choices": [
       {
         "id": "A",
-        "text": "Prescrire une aspirine 300 mg per os avant tout examen complémentaire."
+        "text": "Prescrire une aspirine 300 mg per os avant tout examen complémentaire"
       },
       {
         "id": "B",
-        "text": "Réaliser une IRM cérébrale en urgence (séquences Diffusion, FLAIR, T2*, TOF) ou un scanner cérébral avec angioscanner."
+        "text": "Réaliser une IRM cérébrale en urgence (séquences Diffusion, FLAIR, T2*, TOF) ou un scanner cérébral avec angioscanner"
       },
       {
         "id": "C",
-        "text": "Faire baisser la pression artérielle immédiatement si elle dépasse 140/90 mmHg."
+        "text": "Faire baisser la pression artérielle immédiatement si elle dépasse 140/90 mmHg"
       },
       {
         "id": "D",
-        "text": "Envisager une thrombolyse intraveineuse par rt-PA si l'ischémie est confirmée et en l'absence de contre-indication."
+        "text": "Envisager une thrombolyse intraveineuse par rt-PA si l'ischémie est confirmée et en l'absence de contre-indication"
       },
       {
         "id": "E",
-        "text": "Indiquer une thrombectomie mécanique si une occlusion proximale de la circulation antérieure est identifiée (M1 ou carotide interne)."
+        "text": "Indiquer une thrombectomie mécanique si une occlusion proximale de la circulation antérieure est identifiée (M1 ou carotide interne)"
       }
     ],
     "correct_answers": [
@@ -1090,7 +932,7 @@
       "AVC",
       "R2C"
     ],
-    "id": 31
+    "id": 27
   },
   {
     "specialty": "Neurologie",
@@ -1098,23 +940,23 @@
     "choices": [
       {
         "id": "A",
-        "text": "Déficit moteur à prédominance proximale et axiale s'aggravant à l'effort (fatigabilité)."
+        "text": "Déficit moteur à prédominance proximale et axiale s'aggravant à l'effort (fatigabilité)"
       },
       {
         "id": "B",
-        "text": "Ptosis unilatéral ou bilatéral asymétrique fluctuant au cours de la journée."
+        "text": "Ptosis unilatéral ou bilatéral asymétrique fluctuant au cours de la journée"
       },
       {
         "id": "C",
-        "text": "Abolition précoce des réflexes ostéo-tendineux aux quatre membres."
+        "text": "Abolition précoce des réflexes ostéo-tendineux aux quatre membres"
       },
       {
         "id": "D",
-        "text": "Diplopie binoculaire sans atteinte pupillaire intrinsèque."
+        "text": "Diplopie binoculaire sans atteinte pupillaire intrinsèque"
       },
       {
         "id": "E",
-        "text": "Troubles sensitifs objectifs thermo-algiques distaux en chaussette."
+        "text": "Troubles sensitifs objectifs thermo-algiques distaux en chaussette"
       }
     ],
     "correct_answers": [
@@ -1129,7 +971,7 @@
       "Myasthénie",
       "R2C"
     ],
-    "id": 32
+    "id": 28
   },
   {
     "specialty": "Cardiologie",
@@ -1137,23 +979,23 @@
     "choices": [
       {
         "id": "A",
-        "text": "Une coronarographie immédiate (< 2 heures) est indiquée en cas d'instabilité hémodynamique, de choc cardiogénique ou d'angor réfractaire."
+        "text": "Une coronarographie immédiate (< 2 heures) est indiquée en cas d'instabilité hémodynamique, de choc cardiogénique ou d'angor réfractaire"
       },
       {
         "id": "B",
-        "text": "Un traitement par prasugrel ou ticagrelor doit être systématiquement débuté avant le passage en salle de coronarographie chez tous les patients."
+        "text": "Un traitement par prasugrel ou ticagrelor doit être systématiquement débuté avant le passage en salle de coronarographie chez tous les patients"
       },
       {
         "id": "C",
-        "text": "Une coronarographie précoce (< 24 heures) est recommandée pour les patients à haut risque (score GRACE > 140 ou élévation dynamique de la troponine)."
+        "text": "Une coronarographie précoce (< 24 heures) est recommandée pour les patients à haut risque (score GRACE > 140 ou élévation dynamique de la troponine)"
       },
       {
         "id": "D",
-        "text": "Une anticoagulation parentérale efficace (fondaparinux ou énoxaparine) est indiquée dès le diagnostic posé."
+        "text": "Une anticoagulation parentérale efficace (fondaparinux ou énoxaparine) est indiquée dès le diagnostic posé"
       },
       {
         "id": "E",
-        "text": "La thrombolyse intraveineuse par ténectéplase est indiquée en cas de délai de coronarographie supérieur à 120 minutes."
+        "text": "La thrombolyse intraveineuse par ténectéplase est indiquée en cas de délai de coronarographie supérieur à 120 minutes"
       }
     ],
     "correct_answers": [
@@ -1168,7 +1010,7 @@
       "SCA",
       "R2C"
     ],
-    "id": 33
+    "id": 29
   },
   {
     "specialty": "Cardiologie",
@@ -1176,23 +1018,23 @@
     "choices": [
       {
         "id": "A",
-        "text": "Inhibiteur de l'enzyme de conversion (IEC) ou ARA2 ou Sacubitril/Valsartan (ARNI)."
+        "text": "Inhibiteur de l'enzyme de conversion (IEC) ou ARA2 ou Sacubitril/Valsartan (ARNI)"
       },
       {
         "id": "B",
-        "text": "Bêta-bloquant cardio-sélectif validé (Bisoprolol, Métoprolol succinate, Carvédilol ou Nébivolol)."
+        "text": "Bêta-bloquant cardio-sélectif validé (Bisoprolol, Métoprolol succinate, Carvédilol ou Nébivolol)"
       },
       {
         "id": "C",
-        "text": "Antagoniste des récepteurs des minéralocorticoïdes (Spironolactone ou Éplérénone)."
+        "text": "Antagoniste des récepteurs des minéralocorticoïdes (Spironolactone ou Éplérénone)"
       },
       {
         "id": "D",
-        "text": "Inhibiteur du cotransporteur sodium-glucose de type 2 (iSGLT2 : Dapagliflozine ou Empagliflozine)."
+        "text": "Inhibiteur du cotransporteur sodium-glucose de type 2 (iSGLT2 : Dapagliflozine ou Empagliflozine)"
       },
       {
         "id": "E",
-        "text": "Digoxine à dose de charge systématique dès la phase stable."
+        "text": "Digoxine à dose de charge systématique dès la phase stable"
       }
     ],
     "correct_answers": [
@@ -1208,7 +1050,7 @@
       "Insuffisance Cardiaque",
       "R2C"
     ],
-    "id": 34
+    "id": 30
   },
   {
     "specialty": "LCA (Lecture Critique d'Article)",
@@ -1216,23 +1058,23 @@
     "choices": [
       {
         "id": "A",
-        "text": "Tous les patients randomisés sont analysés dans le groupe auquel ils ont été assignés, quel que soit le traitement effectivement reçu."
+        "text": "Tous les patients randomisés sont analysés dans le groupe auquel ils ont été assignés, quel que soit le traitement effectivement reçu"
       },
       {
         "id": "B",
-        "text": "Elle exclut les patients non observants ou perdus de vue pour évaluer l'efficacité pharmacologique pure du médicament."
+        "text": "Elle exclut les patients non observants ou perdus de vue pour évaluer l'efficacité pharmacologique pure du médicament"
       },
       {
         "id": "C",
-        "text": "Elle préserve la comparabilité initiale des groupes obtenue par la randomisation et protège contre les biais d'attrition."
+        "text": "Elle préserve la comparabilité initiale des groupes obtenue par la randomisation et protège contre les biais d'attrition"
       },
       {
         "id": "D",
-        "text": "Dans les essais de non-infériorité, l'analyse en intention de traiter est conservatrice et suffit à elle seule pour conclure."
+        "text": "Dans les essais de non-infériorité, l'analyse en intention de traiter est conservatrice et suffit à elle seule pour conclure"
       },
       {
         "id": "E",
-        "text": "Elle reflète l'efficacité en pratique clinique courante (stratégie pragmatique)."
+        "text": "Elle reflète l'efficacité en pratique clinique courante (stratégie pragmatique)"
       }
     ],
     "correct_answers": [
@@ -1247,7 +1089,7 @@
       "Méthodologie",
       "R2C"
     ],
-    "id": 35
+    "id": 31
   },
   {
     "specialty": "Infectiologie",
@@ -1255,23 +1097,23 @@
     "choices": [
       {
         "id": "A",
-        "text": "Réaliser une ponction lombaire immédiatement en l'absence de signes de focalisation neurologique, de crises convulsives ou de coma profond (Glasgow ≤ 11)."
+        "text": "Réaliser une ponction lombaire immédiatement en l'absence de signes de focalisation neurologique, de crises convulsives ou de coma profond (Glasgow ≤ 11)"
       },
       {
         "id": "B",
-        "text": "Administrer la dexaméthasone intraveineuse (10 mg) avant ou en même temps que la première injection d'antibiotique."
+        "text": "Administrer la dexaméthasone intraveineuse (10 mg) avant ou en même temps que la première injection d'antibiotique"
       },
       {
         "id": "C",
-        "text": "L'antibiothérapie probabiliste de première intention repose sur l'association Céfotaxime ou Ceftriaxone + Amoxicilline chez les patients de plus de 50 ans."
+        "text": "L'antibiothérapie probabiliste de première intention repose sur l'association Céfotaxime ou Ceftriaxone + Amoxicilline chez les patients de plus de 50 ans"
       },
       {
         "id": "D",
-        "text": "Attendre le résultat de la coloration de Gram du LCR avant d'injecter la moindre dose d'antibiotique."
+        "text": "Attendre le résultat de la coloration de Gram du LCR avant d'injecter la moindre dose d'antibiotique"
       },
       {
         "id": "E",
-        "text": "En présence d'un purpura fulminans, injecter immédiatement du Céfotaxime ou Ceftriaxone IV ou IM sans attendre l'hôpital ni réaliser de PL préalable."
+        "text": "En présence d'un purpura fulminans, injecter immédiatement du Céfotaxime ou Ceftriaxone IV ou IM sans attendre l'hôpital ni réaliser de PL préalable"
       }
     ],
     "correct_answers": [
@@ -1287,7 +1129,7 @@
       "Méningite",
       "R2C"
     ],
-    "id": 36
+    "id": 32
   },
   {
     "specialty": "Endocrinologie",
@@ -1295,23 +1137,23 @@
     "choices": [
       {
         "id": "A",
-        "text": "La réhydratation hydro-électrolytique par sérum salé isotonique 0,9% est la priorité absolue dès la première heure."
+        "text": "La réhydratation hydro-électrolytique par sérum salé isotonique 0,9 % est la priorité absolue dès la première heure"
       },
       {
         "id": "B",
-        "text": "L'insulinothérapie intraveineuse rapide à la seringue électrique doit être débutée immédiatement sans attendre le résultat de la kaliémie."
+        "text": "L'insulinothérapie intraveineuse rapide à la seringue électrique doit être débutée immédiatement sans attendre le résultat de la kaliémie"
       },
       {
         "id": "C",
-        "text": "Si la kaliémie est inférieure à 3,3 mmol/L, l'insulinothérapie doit être différée jusqu'à correction par apport de chlorure de potassium (KCl)."
+        "text": "Si la kaliémie est inférieure à 3,3 mmol/L, l'insulinothérapie doit être différée jusqu'à correction par apport de chlorure de potassium (KCl)"
       },
       {
         "id": "D",
-        "text": "Adjonction de sérum glucosé dès que la glycémie capillaire passe en dessous de 14 mmol/L (2,5 g/L)."
+        "text": "Adjonction de sérum glucosé dès que la glycémie capillaire passe en dessous de 14 mmol/L (2,5 g/L)"
       },
       {
         "id": "E",
-        "text": "Perfusion systématique de bicarbonate de sodium molaire dès l'admission pour corriger le pH."
+        "text": "Perfusion systématique de bicarbonate de sodium molaire dès l'admission pour corriger le pH"
       }
     ],
     "correct_answers": [
@@ -1326,28 +1168,28 @@
       "Diabète",
       "R2C"
     ],
-    "id": 37
+    "id": 33
   },
   {
-    "id": 38,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "1/ L'anomalie électrocardiographique la plus fréquemment rencontrée au cours de l'embolie pulmonaire est :",
+    "id": 34,
+    "specialty": "Urgences & Réanimation",
+    "question": "L'anomalie électrocardiographique la plus fréquemment rencontrée au cours de l'embolie pulmonaire est :",
     "choices": [
       {
         "id": "A",
-        "text": "La tachycardie sinusale."
+        "text": "La tachycardie sinusale"
       },
       {
         "id": "B",
-        "text": "L'aspect S1Q3T3."
+        "text": "L'aspect S1Q3T3"
       },
       {
         "id": "C",
-        "text": "Le bloc de branche droit complet."
+        "text": "Le bloc de branche droit complet"
       },
       {
         "id": "D",
-        "text": "L'inversion des ondes T en V1 V2 V3."
+        "text": "L'inversion des ondes T en V1 V2 V3"
       }
     ],
     "correct_answers": [
@@ -1363,25 +1205,25 @@
     ]
   },
   {
-    "id": 39,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "2/ La pierre angulaire du traitement de l'embolie pulmonaire est :",
+    "id": 35,
+    "specialty": "Urgences & Réanimation",
+    "question": "La pierre angulaire du traitement de l'embolie pulmonaire est :",
     "choices": [
       {
         "id": "A",
-        "text": "La fibrinolyse par voie systémique."
+        "text": "La fibrinolyse par voie systémique"
       },
       {
         "id": "B",
-        "text": "Le remplissage vasculaire."
+        "text": "Le remplissage vasculaire"
       },
       {
         "id": "C",
-        "text": "Les vasopresseurs."
+        "text": "Les vasopresseurs"
       },
       {
         "id": "D",
-        "text": "L'anticoagulation a dose efficace."
+        "text": "L'anticoagulation a dose efficace"
       }
     ],
     "correct_answers": [
@@ -1395,25 +1237,25 @@
     ]
   },
   {
-    "id": 40,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "3/ Lors de la prise en charge d'un SCA type STEMI la priorité est pour :",
+    "id": 36,
+    "specialty": "Urgences & Réanimation",
+    "question": "Lors de la prise en charge d'un SCA type STEMI la priorité est pour :",
     "choices": [
       {
         "id": "A",
-        "text": "La reperfusion coronaire."
+        "text": "La reperfusion coronaire"
       },
       {
         "id": "B",
-        "text": "L'évaluation du risque évolutif."
+        "text": "L'évaluation du risque évolutif"
       },
       {
         "id": "C",
-        "text": "La répétition de ECG."
+        "text": "La répétition de ECG"
       },
       {
         "id": "D",
-        "text": "La réalisation d'une cinétique des troponines."
+        "text": "La réalisation d'une cinétique des troponines"
       }
     ],
     "correct_answers": [
@@ -1427,25 +1269,25 @@
     ]
   },
   {
-    "id": 41,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "4/ L'infarctus du myocarde est défini par une augmentation au-delà du 99eme percentile de :",
+    "id": 37,
+    "specialty": "Urgences & Réanimation",
+    "question": "L'infarctus du myocarde est défini par une augmentation au-delà du 99eme percentile de :",
     "choices": [
       {
         "id": "A",
-        "text": "La troponine I quel que soit les circonstances."
+        "text": "La troponine I quel que soit les circonstances"
       },
       {
         "id": "B",
-        "text": "La troponine T quel que soit les circonstances."
+        "text": "La troponine T quel que soit les circonstances"
       },
       {
         "id": "C",
-        "text": "La troponine C quel que soit les circonstances."
+        "text": "La troponine C quel que soit les circonstances"
       },
       {
         "id": "D",
-        "text": "Aucune réponse n'est juste."
+        "text": "Aucune réponse n'est juste"
       }
     ],
     "correct_answers": [
@@ -1460,25 +1302,25 @@
     ]
   },
   {
-    "id": 42,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "5/ Quel est le facteur de risque majeur lié aux patients ?",
+    "id": 38,
+    "specialty": "Urgences & Réanimation",
+    "question": "Quel est le facteur de risque majeur lié aux patients ?",
     "choices": [
       {
         "id": "A",
-        "text": "La mauvaise observance."
+        "text": "La mauvaise observance"
       },
       {
         "id": "B",
-        "text": "L'âge avancé."
+        "text": "L'âge avancé"
       },
       {
         "id": "C",
-        "text": "L'automédication appropriée."
+        "text": "L'automédication appropriée"
       },
       {
         "id": "D",
-        "text": "Le suivi régulier des traitements."
+        "text": "Le suivi régulier des traitements"
       }
     ],
     "correct_answers": [
@@ -1492,25 +1334,25 @@
     ]
   },
   {
-    "id": 43,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "6/ Quels sont les facteurs associés à un risque iatrogène accru ?",
+    "id": 39,
+    "specialty": "Urgences & Réanimation",
+    "question": "Quels sont les facteurs associés à un risque iatrogène accru ?",
     "choices": [
       {
         "id": "A",
-        "text": "Prise de vitamines."
+        "text": "Prise de vitamines"
       },
       {
         "id": "B",
-        "text": "Automédication appropriée."
+        "text": "Automédication appropriée"
       },
       {
         "id": "C",
-        "text": "Arrêt brutal du traitement."
+        "text": "Arrêt brutal du traitement"
       },
       {
         "id": "D",
-        "text": "Bonne observance des prescriptions."
+        "text": "Bonne observance des prescriptions"
       }
     ],
     "correct_answers": [
@@ -1524,25 +1366,25 @@
     ]
   },
   {
-    "id": 44,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "7/ Quelles erreurs peuvent être liées aux effets indésirables dus au prescripteur ?",
+    "id": 40,
+    "specialty": "Urgences & Réanimation",
+    "question": "Quelles erreurs peuvent être liées aux effets indésirables dus au prescripteur ?",
     "choices": [
       {
         "id": "A",
-        "text": "Prise de médicaments en même temps."
+        "text": "Prise de médicaments en même temps"
       },
       {
         "id": "B",
-        "text": "Erreurs de prescription du dosage."
+        "text": "Erreurs de prescription du dosage"
       },
       {
         "id": "C",
-        "text": "Consultation de plusieurs médecins."
+        "text": "Consultation de plusieurs médecins"
       },
       {
         "id": "D",
-        "text": "Lecture des notices des médicaments."
+        "text": "Lecture des notices des médicaments"
       }
     ],
     "correct_answers": [
@@ -1556,25 +1398,25 @@
     ]
   },
   {
-    "id": 45,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "8/ Quel est le principal risque associé au paracétamol ?",
+    "id": 41,
+    "specialty": "Urgences & Réanimation",
+    "question": "Quel est le principal risque associé au paracétamol ?",
     "choices": [
       {
         "id": "A",
-        "text": "Allergies cutanées."
+        "text": "Allergies cutanées"
       },
       {
         "id": "B",
-        "text": "Hépatite aiguë grave."
+        "text": "Hépatite aiguë grave"
       },
       {
         "id": "C",
-        "text": "Insuffisance cardiaque."
+        "text": "Insuffisance cardiaque"
       },
       {
         "id": "D",
-        "text": "Hypoglycémie."
+        "text": "Hypoglycémie"
       }
     ],
     "correct_answers": [
@@ -1588,25 +1430,25 @@
     ]
   },
   {
-    "id": 46,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "9/ Quelle est la caractéristique principale de la douleur dans un syndrome coronarien aigu ?",
+    "id": 42,
+    "specialty": "Urgences & Réanimation",
+    "question": "Quelle est la caractéristique principale de la douleur dans un syndrome coronarien aigu ?",
     "choices": [
       {
         "id": "A",
-        "text": "Douleur en coup de poignard localisée à un côté de la poitrine."
+        "text": "Douleur en coup de poignard localisée à un côté de la poitrine"
       },
       {
         "id": "B",
-        "text": "Douleur constrictive ou oppression rétro-sternale irradiant vers le bras gauche ou la mâchoire."
+        "text": "Douleur constrictive ou oppression rétro-sternale irradiant vers le bras gauche ou la mâchoire"
       },
       {
         "id": "C",
-        "text": "Douleur améliorée par la position couchée."
+        "text": "Douleur améliorée par la position couchée"
       },
       {
         "id": "D",
-        "text": "Douleur liée uniquement à l'effort physique."
+        "text": "Douleur liée uniquement à l'effort physique"
       }
     ],
     "correct_answers": [
@@ -1620,25 +1462,25 @@
     ]
   },
   {
-    "id": 47,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "10/ Parmi les signes cliniques suivants, lequel est le plus évocateur d'un syndrome coronarien aigu ?",
+    "id": 43,
+    "specialty": "Urgences & Réanimation",
+    "question": "Parmi les signes cliniques suivants, lequel est le plus évocateur d'un syndrome coronarien aigu ?",
     "choices": [
       {
         "id": "A",
-        "text": "Douleur thoracique persistante au repos avec sueurs froides, nausées et mal-être."
+        "text": "Douleur thoracique persistante au repos avec sueurs froides, nausées et mal-être"
       },
       {
         "id": "B",
-        "text": "Douleur intense et brutale lors d'une respiration profonde."
+        "text": "Douleur intense et brutale lors d'une respiration profonde"
       },
       {
         "id": "C",
-        "text": "Douleur thoracique unilatérale augmentée à la palpation."
+        "text": "Douleur thoracique unilatérale augmentée à la palpation"
       },
       {
         "id": "D",
-        "text": "Douleur améliorée par la toux."
+        "text": "Douleur améliorée par la toux"
       }
     ],
     "correct_answers": [
@@ -1652,25 +1494,25 @@
     ]
   },
   {
-    "id": 48,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "/Quel est le symptôme le plus fréquent d'une embolie pulmonaire ?",
+    "id": 44,
+    "specialty": "Urgences & Réanimation",
+    "question": "Quel est le symptôme le plus fréquent d'une embolie pulmonaire ?",
     "choices": [
       {
         "id": "A",
-        "text": "Douleur thoracique en coup de poignard augmentée à la respiration."
+        "text": "Douleur thoracique en coup de poignard augmentée à la respiration"
       },
       {
         "id": "B",
-        "text": "Douleur constrictive irradiant vers le bras gauche."
+        "text": "Douleur constrictive irradiant vers le bras gauche"
       },
       {
         "id": "C",
-        "text": "Douleur thoracique soulagée par la position couchée."
+        "text": "Douleur thoracique soulagée par la position couchée"
       },
       {
         "id": "D",
-        "text": "Douleur thoracique uniquement à l'effort."
+        "text": "Douleur thoracique uniquement à l'effort"
       }
     ],
     "correct_answers": [
@@ -1684,25 +1526,25 @@
     ]
   },
   {
-    "id": 49,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "12/ Quel médicament est contre-indiqué en cas d'épilepsie ?",
+    "id": 45,
+    "specialty": "Urgences & Réanimation",
+    "question": "Quel médicament est contre-indiqué en cas d'épilepsie ?",
     "choices": [
       {
         "id": "A",
-        "text": "Paracétamol."
+        "text": "Paracétamol"
       },
       {
         "id": "B",
-        "text": "Nefopam."
+        "text": "Nefopam"
       },
       {
         "id": "C",
-        "text": "Codéine."
+        "text": "Codéine"
       },
       {
         "id": "D",
-        "text": "Tramadol."
+        "text": "Tramadol"
       }
     ],
     "correct_answers": [
@@ -1716,25 +1558,25 @@
     ]
   },
   {
-    "id": 50,
-    "specialty": "Médecine d'Urgence & Toxicologie",
-    "question": "13/ La douleur neuropathique répond mieux a :",
+    "id": 46,
+    "specialty": "Urgences & Réanimation",
+    "question": "La douleur neuropathique répond mieux a :",
     "choices": [
       {
         "id": "A",
-        "text": "Les AINS."
+        "text": "Les AINS"
       },
       {
         "id": "B",
-        "text": "Le paracétamol."
+        "text": "Le paracétamol"
       },
       {
         "id": "C",
-        "text": "Les antiépileptiques et antidépresseurs."
+        "text": "Les antiépileptiques et antidépresseurs"
       },
       {
         "id": "D",
-        "text": "Les corticoïdes."
+        "text": "Les corticoïdes"
       }
     ],
     "correct_answers": [
