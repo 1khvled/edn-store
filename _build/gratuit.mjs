@@ -1,6 +1,7 @@
 import {
   FREE_BOOKS,
   PACK_URL,
+  captureBlock,
   TOTAL_PAGES,
   cover,
   icon,
@@ -57,6 +58,8 @@ const body = `
       </div>
     </div>
   </section>
+
+  <div class="wrap">${captureBlock()}</div>
 
   <section class="section section--flush">
     <div class="wrap">

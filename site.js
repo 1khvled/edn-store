@@ -374,3 +374,33 @@
     }
   }
 })();
+
+/* --------------------------------------------------------------------------
+   Sticky buy bar — product pages, phones
+   -------------------------------------------------------------------------- */
+(() => {
+  const bar = document.querySelector("[data-buybar]");
+  if (!bar) return;
+
+  const footer = document.querySelector(".footer");
+  let queued = false;
+
+  const update = () => {
+    queued = false;
+    const passedHero = window.scrollY > 460;
+    const footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
+    const atFooter = footerTop < window.innerHeight - 30;
+    bar.classList.toggle("is-visible", passedHero && !atFooter);
+  };
+
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  update();
+})();
+

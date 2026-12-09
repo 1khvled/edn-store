@@ -89,6 +89,7 @@ const body = `
         ).join("")}
       </div>
       <span class="cat-count" data-cat-count>28 volumes</span>
+      <a class="cat-pack" href="pack.html" data-track="cta_pack">Les 28 tomes <b>79&nbsp;€</b> <span>84 % d'économie</span></a>
     </div>
   </div>
 

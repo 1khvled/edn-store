@@ -6,6 +6,28 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..");
 
 export const SITE = "https://edn-store.vercel.app";
+
+/* La capture d'email passe par Gumroad : c'est lui qui collecte l'adresse,
+   pas nous. Un seul endroit à changer le jour où un produit gratuit
+   « Guide ECOS » existe (0 €) : la constante ci-dessous. D'ici là, elle
+   pointe le profil, qui accepte les abonnés. */
+export const GUMROAD_PROFILE = "https://edgettrading.gumroad.com";
+export const NEWSLETTER_URL = GUMROAD_PROFILE;
+export const NEWSLETTER_LABEL = "Recevoir le guide ECOS";
+
+export function captureBlock({ compact = false } = {}) {
+  return `<aside class="capture${compact ? " capture--compact" : ""}">
+    <div class="capture__copy">
+      <p class="capture__kicker">Offert · sans inscription sur ce site</p>
+      <p class="capture__title">Le guide des 15 stations ECOS 2026.</p>
+      <p class="capture__text">Un fichier PDF de 12 pages : le déroulé de chaque station, les points qui éliminent, la grille d'évaluation. Envoyé par Gumroad — l'adresse ne sert qu'à cela.</p>
+    </div>
+    <div class="capture__actions">
+      <a class="btn btn--sm" href="${NEWSLETTER_URL}" target="_blank" rel="noopener noreferrer" data-track="newsletter">${NEWSLETTER_LABEL} ${icon("arrow")}</a>
+      <span class="capture__note">Gumroad · désabonnement en un clic</span>
+    </div>
+  </aside>`;
+}
 export const PACK_URL = "https://edgettrading.gumroad.com/l/ycfkfa";
 export const AFFILIATE_URL = "https://edgettrading.gumroad.com/affiliates";
 
@@ -274,6 +296,10 @@ export function footer() {
           <li><a href="reader.html">Ouvrir le lecteur</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer__capture">
+      <p><b>Le guide des 15 stations ECOS 2026</b> est offert — déroulé, points éliminatoires, grille.</p>
+      <a class="link-arrow" href="${NEWSLETTER_URL}" target="_blank" rel="noopener noreferrer" data-track="newsletter">${NEWSLETTER_LABEL} ${icon("arrow")}</a>
     </div>
     <div class="footer__mark" aria-hidden="true">EDN</div>
     <div class="footer__bottom">

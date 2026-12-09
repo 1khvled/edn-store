@@ -91,6 +91,24 @@ function ctaBlock(b) {
     </div>`;
 }
 
+function buyBar(b) {
+  const href = isFree(b) ? b.free_download_url : buyUrl(b);
+  const label = isFree(b) ? "Télécharger" : isPackOnly(b) ? "Voir le pack" : "Acheter";
+  const price = isFree(b) ? "Offert" : isPackOnly(b) ? "79 €" : priceLabel(b);
+  const attrs = isFree(b)
+    ? 'download data-track="free_download"'
+    : 'target="_blank" rel="noopener noreferrer" data-track="' + (isPackOnly(b) ? "cta_pack" : "cta_buy") + '"';
+  return `<div class="buybar" data-buybar>
+  <div class="buybar__inner">
+    <div class="buybar__meta">
+      <span class="buybar__price">${price}</span>
+      <span class="buybar__label">Tome ${pad(b.n)} · ${escapeHtml(b.title)}</span>
+    </div>
+    <a class="btn btn--sm buybar__cta" href="${href}" ${attrs} data-book="${b.slug}">${label}</a>
+  </div>
+</div>`;
+}
+
 function build(b) {
   const college = b.college || SHORT_COLLEGE[b.slug] || "";
   const canonical = `/livre-${b.slug}`;
@@ -215,7 +233,8 @@ function build(b) {
       </div>
     </div>
   </section>
-</main>`;
+</main>
+${buyBar(b)}`;
 
   return page({
     title,
