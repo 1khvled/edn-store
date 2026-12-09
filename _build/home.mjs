@@ -55,18 +55,18 @@ const homeSchema = JSON.stringify({
 
 const row = (b) => {
   const price = isFree(b) ? "Offert" : isPackOnly(b) ? "Au pack" : eur(b.price);
-  return `<a class="index__row" href="${readerUrl(b)}">
+  return `<a class="index__row" href="livre-${b.slug}.html">
     <span class="index__num">${pad(b.n)}</span>
     <span class="index__title">${escapeHtml(b.title)}</span>
     <span class="index__college" title="${escapeHtml(b.college || "")}">${escapeHtml(b.college || "")}</span>
     <span class="index__pages">${b.pages.toLocaleString("fr-FR")} p.</span>
     <span class="index__price${isFree(b) ? " is-free" : ""}">${price}</span>
-    <span class="index__action">Lire ${icon("arrow")}</span>
+    <span class="index__action">Voir ${icon("arrow")}</span>
   </a>`;
 };
 
 const shelf = BOOKS.map(
-  (b) => `<a class="shelf__item" href="${readerUrl(b)}">
+  (b) => `<a class="shelf__item" href="livre-${b.slug}.html">
     <span class="shelf__cover"><img src="${cover(b)}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">${pad(b.n)}</span><span class="shelf__name">${escapeHtml(b.title)}</span></span>
   </a>`

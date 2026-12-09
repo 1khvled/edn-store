@@ -93,6 +93,66 @@
   const searchHint = $("[data-rd-search-hint]");
   const resultsEl = $("[data-rd-results]");
 
+  const endCard = $("[data-rd-end]");
+  let endDismissed = false;
+
+  /* The reader has just finished page 8 of a 345-page book. That is the
+     warmest moment in the whole funnel, so it gets a real offer — the book
+     they are reading, at its price, plus the pack. */
+  function updateEndCard() {
+    if (!endCard) return;
+    const book = info.book;
+    const atEnd = total > 0 && page >= total && mode !== "scroll";
+    if (!book || !atEnd || endDismissed) {
+      endCard.hidden = true;
+      return;
+    }
+
+    const title = $("[data-rd-end-title]");
+    const text = $("[data-rd-end-text]");
+    const buy = $("[data-rd-end-buy]");
+    const pack = $("[data-rd-end-pack]");
+
+    if (title) title.textContent = `Il vous reste ${(book.pages - 8).toLocaleString("fr-FR")} pages du tome ${String(book.n).padStart(2, "0")}.`;
+    if (text) {
+      text.textContent = book.download
+        ? `Le volume complet fait ${book.pages.toLocaleString("fr-FR")} pages. Il est offert, en Word éditable.`
+        : `Le volume complet fait ${book.pages.toLocaleString("fr-FR")} pages, en Word, PDF et ePub. Téléchargement immédiat, remboursé sous 30 jours.`;
+    }
+
+    if (buy) {
+      if (book.download) {
+        buy.href = book.download;
+        buy.setAttribute("download", "");
+        buy.removeAttribute("target");
+        buy.textContent = "Télécharger le tome";
+        buy.dataset.track = "free_download";
+      } else if (book.packOnly) {
+        buy.href = book.buy;
+        buy.setAttribute("target", "_blank");
+        buy.setAttribute("rel", "noopener noreferrer");
+        buy.textContent = "Acheter le pack — 79 €";
+        buy.dataset.track = "cta_pack";
+      } else {
+        buy.href = book.buy;
+        buy.setAttribute("target", "_blank");
+        buy.setAttribute("rel", "noopener noreferrer");
+        buy.textContent = "Acheter ce tome — " + euro(book.price);
+        buy.dataset.track = "cta_buy";
+      }
+      buy.dataset.book = book.slug;
+    }
+
+    /* a free tome is the best place to sell the other 26 */
+    if (pack) pack.hidden = Boolean(book.packOnly);
+    endCard.hidden = false;
+  }
+
+  $("[data-rd-end-close]")?.addEventListener("click", () => {
+    endDismissed = true;
+    if (endCard) endCard.hidden = true;
+  });
+
   if (select) select.value = info.book ? info.book.slug : "";
   if (meta) meta.textContent = info.meta;
   if (footnote) footnote.textContent = info.note;
@@ -182,6 +242,7 @@
       $$(".rd-thumb", thumbsEl).forEach((b) => b.classList.toggle("is-active", Number(b.dataset.page) === page));
     }
     savePage();
+    updateEndCard();
   }
 
   function announce(message) {

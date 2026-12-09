@@ -29,6 +29,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    /* Vercel Web Analytics: inert until it is switched on in the dashboard,
+       and it never blocks a click. The event names are the funnel:
+       extract_open -> cta_buy / cta_pack -> free_download. */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest("[data-track], a[href]");
+      if (!el) return;
+      var name = el.getAttribute("data-track");
+      var href = el.getAttribute("href") || "";
+      if (!name) {
+        if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+        else if (href.indexOf("reader.html") > -1) name = "extract_open";
+        else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
+        else return;
+      }
+      try {
+        window.va("event", { name: name, data: { book: el.getAttribute("data-book") || "" } });
+      } catch (err) {}
+    }, true);
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg"},{"@type":"WebSite","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","inLanguage":"fr"},{"@type":"ItemList","name":"Les 28 référentiels EDN 2026","numberOfItems":28,"itemListElement":[{"@type":"ListItem","position":1,"name":"LCA - Lecture Critique d'Article","url":"https://edn-store.vercel.app/reader?book=01-lca"},{"@type":"ListItem","position":2,"name":"Neurologie","url":"https://edn-store.vercel.app/reader?book=02-neurologie"},{"@type":"ListItem","position":3,"name":"Infectiologie","url":"https://edn-store.vercel.app/reader?book=03-infectiologie"},{"@type":"ListItem","position":4,"name":"Cardiologie","url":"https://edn-store.vercel.app/reader?book=04-cardiologie"},{"@type":"ListItem","position":5,"name":"Pneumologie","url":"https://edn-store.vercel.app/reader?book=05-pneumologie"},{"@type":"ListItem","position":6,"name":"Urgences & Réanimation","url":"https://edn-store.vercel.app/reader?book=06-urgences"},{"@type":"ListItem","position":7,"name":"Médecine Interne","url":"https://edn-store.vercel.app/reader?book=07-medecine-interne"},{"@type":"ListItem","position":8,"name":"Hématologie","url":"https://edn-store.vercel.app/reader?book=08-hematologie"},{"@type":"ListItem","position":9,"name":"Dermatologie","url":"https://edn-store.vercel.app/reader?book=09-dermatologie"},{"@type":"ListItem","position":10,"name":"Gériatrie","url":"https://edn-store.vercel.app/reader?book=10-geriatrie"},{"@type":"ListItem","position":11,"name":"Hépato-Gastro-Entérologie","url":"https://edn-store.vercel.app/reader?book=11-digestif"},{"@type":"ListItem","position":12,"name":"Urologie","url":"https://edn-store.vercel.app/reader?book=12-urologie"}]}]}</script>
 </head>
@@ -141,88 +163,88 @@
         <p class="lede">De la LCA à la génétique. Chaque tome reprend les chapitres de la spécialité, dans l'ordre du programme R2C.</p>
       </div>
 
-      <div class="shelf" data-shelf><a class="shelf__item" href="reader.html?book=01-lca">
+      <div class="shelf" data-shelf><a class="shelf__item" href="livre-01-lca.html">
     <span class="shelf__cover"><img src="covers/01-lca.jpg" alt="Couverture — LCA - Lecture Critique d&#39;Article" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">01</span><span class="shelf__name">LCA - Lecture Critique d&#39;Article</span></span>
-  </a><a class="shelf__item" href="reader.html?book=02-neurologie">
+  </a><a class="shelf__item" href="livre-02-neurologie.html">
     <span class="shelf__cover"><img src="covers/02-neurologie.jpg" alt="Couverture — Neurologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">02</span><span class="shelf__name">Neurologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=03-infectiologie">
+  </a><a class="shelf__item" href="livre-03-infectiologie.html">
     <span class="shelf__cover"><img src="covers/03-infectiologie.jpg" alt="Couverture — Infectiologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">03</span><span class="shelf__name">Infectiologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=04-cardiologie">
+  </a><a class="shelf__item" href="livre-04-cardiologie.html">
     <span class="shelf__cover"><img src="covers/04-cardiologie.jpg" alt="Couverture — Cardiologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">04</span><span class="shelf__name">Cardiologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=05-pneumologie">
+  </a><a class="shelf__item" href="livre-05-pneumologie.html">
     <span class="shelf__cover"><img src="covers/05-pneumologie.jpg" alt="Couverture — Pneumologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">05</span><span class="shelf__name">Pneumologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=06-urgences">
+  </a><a class="shelf__item" href="livre-06-urgences.html">
     <span class="shelf__cover"><img src="covers/06-urgences.jpg" alt="Couverture — Urgences &amp; Réanimation" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">06</span><span class="shelf__name">Urgences &amp; Réanimation</span></span>
-  </a><a class="shelf__item" href="reader.html?book=07-medecine-interne">
+  </a><a class="shelf__item" href="livre-07-medecine-interne.html">
     <span class="shelf__cover"><img src="covers/07-medecine-interne.jpg" alt="Couverture — Médecine Interne" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">07</span><span class="shelf__name">Médecine Interne</span></span>
-  </a><a class="shelf__item" href="reader.html?book=08-hematologie">
+  </a><a class="shelf__item" href="livre-08-hematologie.html">
     <span class="shelf__cover"><img src="covers/08-hematologie.jpg" alt="Couverture — Hématologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">08</span><span class="shelf__name">Hématologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=09-dermatologie">
+  </a><a class="shelf__item" href="livre-09-dermatologie.html">
     <span class="shelf__cover"><img src="covers/09-dermatologie.jpg" alt="Couverture — Dermatologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">09</span><span class="shelf__name">Dermatologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=10-geriatrie">
+  </a><a class="shelf__item" href="livre-10-geriatrie.html">
     <span class="shelf__cover"><img src="covers/10-geriatrie.jpg" alt="Couverture — Gériatrie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">10</span><span class="shelf__name">Gériatrie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=11-digestif">
+  </a><a class="shelf__item" href="livre-11-digestif.html">
     <span class="shelf__cover"><img src="covers/11-digestif.jpg" alt="Couverture — Hépato-Gastro-Entérologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">11</span><span class="shelf__name">Hépato-Gastro-Entérologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=12-urologie">
+  </a><a class="shelf__item" href="livre-12-urologie.html">
     <span class="shelf__cover"><img src="covers/12-urologie.jpg" alt="Couverture — Urologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">12</span><span class="shelf__name">Urologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=13-nephrologie">
+  </a><a class="shelf__item" href="livre-13-nephrologie.html">
     <span class="shelf__cover"><img src="covers/13-nephrologie.jpg" alt="Couverture — Néphrologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">13</span><span class="shelf__name">Néphrologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=14-douleur-anesthesie">
+  </a><a class="shelf__item" href="livre-14-douleur-anesthesie.html">
     <span class="shelf__cover"><img src="covers/14-douleur-anesthesie.jpg" alt="Couverture — Douleur &amp; Anesthésie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">14</span><span class="shelf__name">Douleur &amp; Anesthésie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=15-endocrinologie">
+  </a><a class="shelf__item" href="livre-15-endocrinologie.html">
     <span class="shelf__cover"><img src="covers/15-endocrinologie.jpg" alt="Couverture — Endocrinologie - Diabète - Métabolisme" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">15</span><span class="shelf__name">Endocrinologie - Diabète - Métabolisme</span></span>
-  </a><a class="shelf__item" href="reader.html?book=16-nutrition-activite-physique">
+  </a><a class="shelf__item" href="livre-16-nutrition-activite-physique.html">
     <span class="shelf__cover"><img src="covers/16-nutrition-activite-physique.jpg" alt="Couverture — Nutrition &amp; Activité Physique" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">16</span><span class="shelf__name">Nutrition &amp; Activité Physique</span></span>
-  </a><a class="shelf__item" href="reader.html?book=17-rhumatologie">
+  </a><a class="shelf__item" href="livre-17-rhumatologie.html">
     <span class="shelf__cover"><img src="covers/17-rhumatologie.jpg" alt="Couverture — Rhumatologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">17</span><span class="shelf__name">Rhumatologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=18-orthopedie">
+  </a><a class="shelf__item" href="livre-18-orthopedie.html">
     <span class="shelf__cover"><img src="covers/18-orthopedie.jpg" alt="Couverture — Chirurgie Orthopédique &amp; Traumatologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">18</span><span class="shelf__name">Chirurgie Orthopédique &amp; Traumatologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=19-ophtalmologie">
+  </a><a class="shelf__item" href="livre-19-ophtalmologie.html">
     <span class="shelf__cover"><img src="covers/19-ophtalmologie.jpg" alt="Couverture — Ophtalmologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">19</span><span class="shelf__name">Ophtalmologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=20-mt-sp-ml-therapeutique">
+  </a><a class="shelf__item" href="livre-20-mt-sp-ml-therapeutique.html">
     <span class="shelf__cover"><img src="covers/20-mt-sp-ml-therapeutique.jpg" alt="Couverture — Santé Publique, Médecine Légale &amp; Thérapeutique" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">20</span><span class="shelf__name">Santé Publique, Médecine Légale &amp; Thérapeutique</span></span>
-  </a><a class="shelf__item" href="reader.html?book=21-oncologie">
+  </a><a class="shelf__item" href="livre-21-oncologie.html">
     <span class="shelf__cover"><img src="covers/21-oncologie.jpg" alt="Couverture — Oncologie &amp; Cancérologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">21</span><span class="shelf__name">Oncologie &amp; Cancérologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=22-mpr">
+  </a><a class="shelf__item" href="livre-22-mpr.html">
     <span class="shelf__cover"><img src="covers/22-mpr.jpg" alt="Couverture — Médecine Physique et de Réadaptation (MPR)" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">22</span><span class="shelf__name">Médecine Physique et de Réadaptation (MPR)</span></span>
-  </a><a class="shelf__item" href="reader.html?book=23-psychiatrie">
+  </a><a class="shelf__item" href="livre-23-psychiatrie.html">
     <span class="shelf__cover"><img src="covers/23-psychiatrie.jpg" alt="Couverture — Psychiatrie &amp; Addictologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">23</span><span class="shelf__name">Psychiatrie &amp; Addictologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=24-orl">
+  </a><a class="shelf__item" href="livre-24-orl.html">
     <span class="shelf__cover"><img src="covers/24-orl.jpg" alt="Couverture — Oto-Rhino-Laryngologie (ORL)" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">24</span><span class="shelf__name">Oto-Rhino-Laryngologie (ORL)</span></span>
-  </a><a class="shelf__item" href="reader.html?book=25-cmf">
+  </a><a class="shelf__item" href="livre-25-cmf.html">
     <span class="shelf__cover"><img src="covers/25-cmf.jpg" alt="Couverture — Chirurgie Maxillo-Faciale &amp; Stomatologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">25</span><span class="shelf__name">Chirurgie Maxillo-Faciale &amp; Stomatologie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=26-gynecologie">
+  </a><a class="shelf__item" href="livre-26-gynecologie.html">
     <span class="shelf__cover"><img src="covers/26-gynecologie.jpg" alt="Couverture — Gynécologie &amp; Obstétrique" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">26</span><span class="shelf__name">Gynécologie &amp; Obstétrique</span></span>
-  </a><a class="shelf__item" href="reader.html?book=27-pediatrie">
+  </a><a class="shelf__item" href="livre-27-pediatrie.html">
     <span class="shelf__cover"><img src="covers/27-pediatrie.jpg" alt="Couverture — Pédiatrie" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">27</span><span class="shelf__name">Pédiatrie</span></span>
-  </a><a class="shelf__item" href="reader.html?book=28-genetique">
+  </a><a class="shelf__item" href="livre-28-genetique.html">
     <span class="shelf__cover"><img src="covers/28-genetique.jpg" alt="Couverture — Génétique Médicale" width="1600" height="2560" loading="lazy" decoding="async"></span>
     <span class="shelf__meta"><span class="shelf__num">28</span><span class="shelf__name">Génétique Médicale</span></span>
   </a></div>
@@ -249,202 +271,202 @@
         <div class="index__head" aria-hidden="true">
           <span>N°</span><span>Volume</span><span>Collège</span><span>Pages</span><span>Prix</span><span></span>
         </div>
-        <a class="index__row" href="reader.html?book=01-lca">
+        <a class="index__row" href="livre-01-lca.html">
     <span class="index__num">01</span>
     <span class="index__title">LCA - Lecture Critique d&#39;Article</span>
     <span class="index__college" title="Collège Universitaire des Enseignants de Santé Publique (CUESP)">Collège Universitaire des Enseignants de Santé Publique (CUESP)</span>
     <span class="index__pages">345 p.</span>
     <span class="index__price is-free">Offert</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=02-neurologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-02-neurologie.html">
     <span class="index__num">02</span>
     <span class="index__title">Neurologie</span>
     <span class="index__college" title="Collège des Enseignants de Neurologie (CEN)">Collège des Enseignants de Neurologie (CEN)</span>
     <span class="index__pages">845 p.</span>
     <span class="index__price is-free">Offert</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=03-infectiologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-03-infectiologie.html">
     <span class="index__num">03</span>
     <span class="index__title">Infectiologie</span>
     <span class="index__college" title="Collège des Universitaires de Maladies Infectieuses (CMIT)">Collège des Universitaires de Maladies Infectieuses (CMIT)</span>
     <span class="index__pages">432 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=04-cardiologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-04-cardiologie.html">
     <span class="index__num">04</span>
     <span class="index__title">Cardiologie</span>
     <span class="index__college" title="Collège National des Enseignants de Cardiologie (CNEC)">Collège National des Enseignants de Cardiologie (CNEC)</span>
     <span class="index__pages">653 p.</span>
     <span class="index__price">34,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=05-pneumologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-05-pneumologie.html">
     <span class="index__num">05</span>
     <span class="index__title">Pneumologie</span>
     <span class="index__college" title="Collège des Enseignants de Pneumologie (CEP)">Collège des Enseignants de Pneumologie (CEP)</span>
     <span class="index__pages">362 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=06-urgences">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-06-urgences.html">
     <span class="index__num">06</span>
     <span class="index__title">Urgences &amp; Réanimation</span>
     <span class="index__college" title="Collège Français de Médecine d&#39;Urgence &amp; Réanimation (CFMU)">Collège Français de Médecine d&#39;Urgence &amp; Réanimation (CFMU)</span>
     <span class="index__pages">337 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=07-medecine-interne">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-07-medecine-interne.html">
     <span class="index__num">07</span>
     <span class="index__title">Médecine Interne</span>
     <span class="index__college" title="Collège National des Enseignants de Médecine Interne (CEMI)">Collège National des Enseignants de Médecine Interne (CEMI)</span>
     <span class="index__pages">368 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=08-hematologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-08-hematologie.html">
     <span class="index__num">08</span>
     <span class="index__title">Hématologie</span>
     <span class="index__college" title="Société Française d&#39;Hématologie (SFH)">Société Française d&#39;Hématologie (SFH)</span>
     <span class="index__pages">445 p.</span>
     <span class="index__price">29,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=09-dermatologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-09-dermatologie.html">
     <span class="index__num">09</span>
     <span class="index__title">Dermatologie</span>
     <span class="index__college" title="Collège des Enseignants en Dermatologie de France (CEDF)">Collège des Enseignants en Dermatologie de France (CEDF)</span>
     <span class="index__pages">414 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=10-geriatrie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-10-geriatrie.html">
     <span class="index__num">10</span>
     <span class="index__title">Gériatrie</span>
     <span class="index__college" title="Collège National des Enseignants de Gériatrie (CNEG)">Collège National des Enseignants de Gériatrie (CNEG)</span>
     <span class="index__pages">53 p.</span>
     <span class="index__price">14,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=11-digestif">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-11-digestif.html">
     <span class="index__num">11</span>
     <span class="index__title">Hépato-Gastro-Entérologie</span>
     <span class="index__college" title="Collège des Enseignants d&#39;Hépato-Gastro-Entérologie (CDU-HGE)">Collège des Enseignants d&#39;Hépato-Gastro-Entérologie (CDU-HGE)</span>
     <span class="index__pages">626 p.</span>
     <span class="index__price">34,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=12-urologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-12-urologie.html">
     <span class="index__num">12</span>
     <span class="index__title">Urologie</span>
     <span class="index__college" title="Collège Français des Enseignants d&#39;Urologie (CFEU)">Collège Français des Enseignants d&#39;Urologie (CFEU)</span>
     <span class="index__pages">286 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=13-nephrologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-13-nephrologie.html">
     <span class="index__num">13</span>
     <span class="index__title">Néphrologie</span>
     <span class="index__college" title="Collège Universitaire des Enseignants de Néphrologie (CUEN)">Collège Universitaire des Enseignants de Néphrologie (CUEN)</span>
     <span class="index__pages">342 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=14-douleur-anesthesie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-14-douleur-anesthesie.html">
     <span class="index__num">14</span>
     <span class="index__title">Douleur &amp; Anesthésie</span>
     <span class="index__college" title="Collège des Enseignants d&#39;Anesthésie-Réanimation &amp; Douleur (CNEAR/SFETD)">Collège des Enseignants d&#39;Anesthésie-Réanimation &amp; Douleur (CNEAR/SFETD)</span>
     <span class="index__pages">277 p.</span>
     <span class="index__price">19,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=15-endocrinologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-15-endocrinologie.html">
     <span class="index__num">15</span>
     <span class="index__title">Endocrinologie - Diabète - Métabolisme</span>
     <span class="index__college" title="Collège des Enseignants d&#39;Endocrinologie &amp; Métabolisme (CEEDMM)">Collège des Enseignants d&#39;Endocrinologie &amp; Métabolisme (CEEDMM)</span>
     <span class="index__pages">266 p.</span>
     <span class="index__price">19,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=16-nutrition-activite-physique">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-16-nutrition-activite-physique.html">
     <span class="index__num">16</span>
     <span class="index__title">Nutrition &amp; Activité Physique</span>
     <span class="index__college" title="Collège des Enseignants de Nutrition &amp; Diététique">Collège des Enseignants de Nutrition &amp; Diététique</span>
     <span class="index__pages">152 p.</span>
     <span class="index__price">14,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=17-rhumatologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-17-rhumatologie.html">
     <span class="index__num">17</span>
     <span class="index__title">Rhumatologie</span>
     <span class="index__college" title="Collège Français des Enseignants en Rhumatologie (COFER)">Collège Français des Enseignants en Rhumatologie (COFER)</span>
     <span class="index__pages">327 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=18-orthopedie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-18-orthopedie.html">
     <span class="index__num">18</span>
     <span class="index__title">Chirurgie Orthopédique &amp; Traumatologie</span>
     <span class="index__college" title="Collège Français de Chirurgie Orthopédique &amp; Traumatologie (CFCOT)">Collège Français de Chirurgie Orthopédique &amp; Traumatologie (CFCOT)</span>
     <span class="index__pages">273 p.</span>
     <span class="index__price">19,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=19-ophtalmologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-19-ophtalmologie.html">
     <span class="index__num">19</span>
     <span class="index__title">Ophtalmologie</span>
     <span class="index__college" title="Collège des Ophtalmologistes Universitaires de France (COUF)">Collège des Ophtalmologistes Universitaires de France (COUF)</span>
     <span class="index__pages">161 p.</span>
     <span class="index__price">19,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=20-mt-sp-ml-therapeutique">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-20-mt-sp-ml-therapeutique.html">
     <span class="index__num">20</span>
     <span class="index__title">Santé Publique, Médecine Légale &amp; Thérapeutique</span>
     <span class="index__college" title="Collèges CUESP / Thérapeutique / Médecine Légale">Collèges CUESP / Thérapeutique / Médecine Légale</span>
     <span class="index__pages">686 p.</span>
     <span class="index__price">Au pack</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=21-oncologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-21-oncologie.html">
     <span class="index__num">21</span>
     <span class="index__title">Oncologie &amp; Cancérologie</span>
     <span class="index__college" title="Collège National des Enseignants de Cancérologie (CNEC)">Collège National des Enseignants de Cancérologie (CNEC)</span>
     <span class="index__pages">211 p.</span>
     <span class="index__price">Au pack</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=22-mpr">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-22-mpr.html">
     <span class="index__num">22</span>
     <span class="index__title">Médecine Physique et de Réadaptation (MPR)</span>
     <span class="index__college" title="Collège Français des Enseignants Universitaires de MPR (COFEMER)">Collège Français des Enseignants Universitaires de MPR (COFEMER)</span>
     <span class="index__pages">152 p.</span>
     <span class="index__price">Au pack</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=23-psychiatrie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-23-psychiatrie.html">
     <span class="index__num">23</span>
     <span class="index__title">Psychiatrie &amp; Addictologie</span>
     <span class="index__college" title="Collège National des Enseignants de Psychiatrie (CNUP)">Collège National des Enseignants de Psychiatrie (CNUP)</span>
     <span class="index__pages">571 p.</span>
     <span class="index__price">Au pack</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=24-orl">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-24-orl.html">
     <span class="index__num">24</span>
     <span class="index__title">Oto-Rhino-Laryngologie (ORL)</span>
     <span class="index__college" title="Collège Français d&#39;ORL et de Chirurgie Cervico-Faciale">Collège Français d&#39;ORL et de Chirurgie Cervico-Faciale</span>
     <span class="index__pages">298 p.</span>
     <span class="index__price">24,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=25-cmf">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-25-cmf.html">
     <span class="index__num">25</span>
     <span class="index__title">Chirurgie Maxillo-Faciale &amp; Stomatologie</span>
     <span class="index__college" title="Collège des Enseignants de Chirurgie Maxillo-Faciale">Collège des Enseignants de Chirurgie Maxillo-Faciale</span>
     <span class="index__pages">185 p.</span>
     <span class="index__price">19,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=26-gynecologie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-26-gynecologie.html">
     <span class="index__num">26</span>
     <span class="index__title">Gynécologie &amp; Obstétrique</span>
     <span class="index__college" title="Collège National des Gynécologues et Obstétriciens (CNGOF)">Collège National des Gynécologues et Obstétriciens (CNGOF)</span>
     <span class="index__pages">724 p.</span>
     <span class="index__price">34,99 €</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=27-pediatrie">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-27-pediatrie.html">
     <span class="index__num">27</span>
     <span class="index__title">Pédiatrie</span>
     <span class="index__college" title="Collège des Enseignants de Pédiatrie">Collège des Enseignants de Pédiatrie</span>
     <span class="index__pages">610 p.</span>
     <span class="index__price">Au pack</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a><a class="index__row" href="reader.html?book=28-genetique">
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a><a class="index__row" href="livre-28-genetique.html">
     <span class="index__num">28</span>
     <span class="index__title">Génétique Médicale</span>
     <span class="index__college" title="Collège des Enseignants de Génétique Médicale">Collège des Enseignants de Génétique Médicale</span>
     <span class="index__pages">89 p.</span>
     <span class="index__price">Au pack</span>
-    <span class="index__action">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="index__action">Voir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a>
       </div>
 

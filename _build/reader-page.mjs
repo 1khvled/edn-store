@@ -9,6 +9,10 @@ const bookMap = BOOKS.map((b) => ({
   file: b.preview_pdf || `previews/preview-${pad(b.n)}.pdf`,
   buy: b.gumroad_url,
   free: Boolean(b.free_download_url),
+  price: b.price,
+  packOnly: !b.free_download_url && b.gumroad_url === PACK_URL,
+  download: b.free_download_url || "",
+  page: `livre-${b.slug}.html`,
 }));
 
 const options = BOOKS.map(
@@ -94,6 +98,21 @@ const body = `
 
     <div class="rd-stage" data-rd-stage>
       <div class="rd-pages" data-rd-pages></div>
+
+      <div class="rd-end" data-rd-end hidden>
+        <div class="rd-end__inner">
+          <p class="rd-end__kicker">Fin de l'extrait</p>
+          <p class="rd-end__title" data-rd-end-title>La suite est dans le volume complet.</p>
+          <p class="rd-end__text" data-rd-end-text></p>
+          <div class="rd-end__actions">
+            <a class="btn btn--sm" data-rd-end-buy href="#">Acheter le tome</a>
+            <a class="rd-end__pack" data-rd-end-pack href="pack.html">Les 28 tomes — 79 €</a>
+            <button class="rd-end__close" type="button" data-rd-end-close aria-label="Masquer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
       <div class="rd-loading" data-rd-loading>
         <span class="rd-loading__mark">EDN</span>
         <span data-rd-loading-text>Ouverture du volume…</span>

@@ -29,6 +29,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    /* Vercel Web Analytics: inert until it is switched on in the dashboard,
+       and it never blocks a click. The event names are the funnel:
+       extract_open -> cta_buy / cta_pack -> free_download. */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest("[data-track], a[href]");
+      if (!el) return;
+      var name = el.getAttribute("data-track");
+      var href = el.getAttribute("href") || "";
+      if (!name) {
+        if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+        else if (href.indexOf("reader.html") > -1) name = "extract_open";
+        else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
+        else return;
+      }
+      try {
+        window.va("event", { name: name, data: { book: el.getAttribute("data-book") || "" } });
+      } catch (err) {}
+    }, true);
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
   
   
 </head>

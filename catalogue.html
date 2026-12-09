@@ -29,6 +29,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    /* Vercel Web Analytics: inert until it is switched on in the dashboard,
+       and it never blocks a click. The event names are the funnel:
+       extract_open -> cta_buy / cta_pack -> free_download. */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest("[data-track], a[href]");
+      if (!el) return;
+      var name = el.getAttribute("data-track");
+      var href = el.getAttribute("href") || "";
+      if (!name) {
+        if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+        else if (href.indexOf("reader.html") > -1) name = "extract_open";
+        else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
+        else return;
+      }
+      try {
+        window.va("event", { name: name, data: { book: el.getAttribute("data-book") || "" } });
+      } catch (err) {}
+    }, true);
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
   
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Les 28 référentiels EDN 2026","url":"https://edn-store.vercel.app/catalogue","hasPart":[{"@type":"Book","name":"LCA - Lecture Critique d'Article","numberOfPages":345,"image":"https://edn-store.vercel.app/covers/01-lca.jpg"},{"@type":"Book","name":"Neurologie","numberOfPages":845,"image":"https://edn-store.vercel.app/covers/02-neurologie.jpg"},{"@type":"Book","name":"Infectiologie","numberOfPages":432,"image":"https://edn-store.vercel.app/covers/03-infectiologie.jpg"},{"@type":"Book","name":"Cardiologie","numberOfPages":653,"image":"https://edn-store.vercel.app/covers/04-cardiologie.jpg"},{"@type":"Book","name":"Pneumologie","numberOfPages":362,"image":"https://edn-store.vercel.app/covers/05-pneumologie.jpg"},{"@type":"Book","name":"Urgences & Réanimation","numberOfPages":337,"image":"https://edn-store.vercel.app/covers/06-urgences.jpg"},{"@type":"Book","name":"Médecine Interne","numberOfPages":368,"image":"https://edn-store.vercel.app/covers/07-medecine-interne.jpg"},{"@type":"Book","name":"Hématologie","numberOfPages":445,"image":"https://edn-store.vercel.app/covers/08-hematologie.jpg"},{"@type":"Book","name":"Dermatologie","numberOfPages":414,"image":"https://edn-store.vercel.app/covers/09-dermatologie.jpg"},{"@type":"Book","name":"Gériatrie","numberOfPages":53,"image":"https://edn-store.vercel.app/covers/10-geriatrie.jpg"},{"@type":"Book","name":"Hépato-Gastro-Entérologie","numberOfPages":626,"image":"https://edn-store.vercel.app/covers/11-digestif.jpg"},{"@type":"Book","name":"Urologie","numberOfPages":286,"image":"https://edn-store.vercel.app/covers/12-urologie.jpg"},{"@type":"Book","name":"Néphrologie","numberOfPages":342,"image":"https://edn-store.vercel.app/covers/13-nephrologie.jpg"},{"@type":"Book","name":"Douleur & Anesthésie","numberOfPages":277,"image":"https://edn-store.vercel.app/covers/14-douleur-anesthesie.jpg"},{"@type":"Book","name":"Endocrinologie - Diabète - Métabolisme","numberOfPages":266,"image":"https://edn-store.vercel.app/covers/15-endocrinologie.jpg"},{"@type":"Book","name":"Nutrition & Activité Physique","numberOfPages":152,"image":"https://edn-store.vercel.app/covers/16-nutrition-activite-physique.jpg"},{"@type":"Book","name":"Rhumatologie","numberOfPages":327,"image":"https://edn-store.vercel.app/covers/17-rhumatologie.jpg"},{"@type":"Book","name":"Chirurgie Orthopédique & Traumatologie","numberOfPages":273,"image":"https://edn-store.vercel.app/covers/18-orthopedie.jpg"},{"@type":"Book","name":"Ophtalmologie","numberOfPages":161,"image":"https://edn-store.vercel.app/covers/19-ophtalmologie.jpg"},{"@type":"Book","name":"Santé Publique, Médecine Légale & Thérapeutique","numberOfPages":686,"image":"https://edn-store.vercel.app/covers/20-mt-sp-ml-therapeutique.jpg"},{"@type":"Book","name":"Oncologie & Cancérologie","numberOfPages":211,"image":"https://edn-store.vercel.app/covers/21-oncologie.jpg"},{"@type":"Book","name":"Médecine Physique et de Réadaptation (MPR)","numberOfPages":152,"image":"https://edn-store.vercel.app/covers/22-mpr.jpg"},{"@type":"Book","name":"Psychiatrie & Addictologie","numberOfPages":571,"image":"https://edn-store.vercel.app/covers/23-psychiatrie.jpg"},{"@type":"Book","name":"Oto-Rhino-Laryngologie (ORL)","numberOfPages":298,"image":"https://edn-store.vercel.app/covers/24-orl.jpg"},{"@type":"Book","name":"Chirurgie Maxillo-Faciale & Stomatologie","numberOfPages":185,"image":"https://edn-store.vercel.app/covers/25-cmf.jpg"},{"@type":"Book","name":"Gynécologie & Obstétrique","numberOfPages":724,"image":"https://edn-store.vercel.app/covers/26-gynecologie.jpg"},{"@type":"Book","name":"Pédiatrie","numberOfPages":610,"image":"https://edn-store.vercel.app/covers/27-pediatrie.jpg"},{"@type":"Book","name":"Génétique Médicale","numberOfPages":89,"image":"https://edn-store.vercel.app/covers/28-genetique.jpg"}]}</script>
 </head>
@@ -98,7 +120,7 @@
   <div class="wrap">
     <div class="cat-layout">
       <div>
-        <div class="cat-list" data-cat-list><a class="cat-row" href="reader.html?book=01-lca" data-book="01-lca" data-cat="free" data-search="1 lca - lecture critique d&#39;article collège universitaire des enseignants de santé publique (cuesp)">
+        <div class="cat-list" data-cat-list><a class="cat-row" href="livre-01-lca.html" data-book="01-lca" data-cat="free" data-search="1 lca - lecture critique d&#39;article collège universitaire des enseignants de santé publique (cuesp)">
     <span class="cat-row__num">01</span>
     <span class="cat-row__body">
       <span class="cat-row__title">LCA - Lecture Critique d&#39;Article</span>
@@ -108,7 +130,7 @@
       <span class="cat-row__price is-free">Offert</span>
       <span class="cat-row__pages">345 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=02-neurologie" data-book="02-neurologie" data-cat="free" data-search="2 neurologie collège des enseignants de neurologie (cen)">
+  </a><a class="cat-row" href="livre-02-neurologie.html" data-book="02-neurologie" data-cat="free" data-search="2 neurologie collège des enseignants de neurologie (cen)">
     <span class="cat-row__num">02</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Neurologie</span>
@@ -118,7 +140,7 @@
       <span class="cat-row__price is-free">Offert</span>
       <span class="cat-row__pages">845 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=03-infectiologie" data-book="03-infectiologie" data-cat="medecine" data-search="3 infectiologie collège des universitaires de maladies infectieuses (cmit)">
+  </a><a class="cat-row" href="livre-03-infectiologie.html" data-book="03-infectiologie" data-cat="medecine" data-search="3 infectiologie collège des universitaires de maladies infectieuses (cmit)">
     <span class="cat-row__num">03</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Infectiologie</span>
@@ -128,7 +150,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">432 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=04-cardiologie" data-book="04-cardiologie" data-cat="medecine" data-search="4 cardiologie collège national des enseignants de cardiologie (cnec)">
+  </a><a class="cat-row" href="livre-04-cardiologie.html" data-book="04-cardiologie" data-cat="medecine" data-search="4 cardiologie collège national des enseignants de cardiologie (cnec)">
     <span class="cat-row__num">04</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Cardiologie</span>
@@ -138,7 +160,7 @@
       <span class="cat-row__price">34,99 €</span>
       <span class="cat-row__pages">653 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=05-pneumologie" data-book="05-pneumologie" data-cat="medecine" data-search="5 pneumologie collège des enseignants de pneumologie (cep)">
+  </a><a class="cat-row" href="livre-05-pneumologie.html" data-book="05-pneumologie" data-cat="medecine" data-search="5 pneumologie collège des enseignants de pneumologie (cep)">
     <span class="cat-row__num">05</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Pneumologie</span>
@@ -148,7 +170,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">362 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=06-urgences" data-book="06-urgences" data-cat="medecine" data-search="6 urgences &amp; réanimation collège français de médecine d&#39;urgence &amp; réanimation (cfmu)">
+  </a><a class="cat-row" href="livre-06-urgences.html" data-book="06-urgences" data-cat="medecine" data-search="6 urgences &amp; réanimation collège français de médecine d&#39;urgence &amp; réanimation (cfmu)">
     <span class="cat-row__num">06</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Urgences &amp; Réanimation</span>
@@ -158,7 +180,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">337 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=07-medecine-interne" data-book="07-medecine-interne" data-cat="medecine" data-search="7 médecine interne collège national des enseignants de médecine interne (cemi)">
+  </a><a class="cat-row" href="livre-07-medecine-interne.html" data-book="07-medecine-interne" data-cat="medecine" data-search="7 médecine interne collège national des enseignants de médecine interne (cemi)">
     <span class="cat-row__num">07</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Médecine Interne</span>
@@ -168,7 +190,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">368 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=08-hematologie" data-book="08-hematologie" data-cat="medecine" data-search="8 hématologie société française d&#39;hématologie (sfh)">
+  </a><a class="cat-row" href="livre-08-hematologie.html" data-book="08-hematologie" data-cat="medecine" data-search="8 hématologie société française d&#39;hématologie (sfh)">
     <span class="cat-row__num">08</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Hématologie</span>
@@ -178,7 +200,7 @@
       <span class="cat-row__price">29,99 €</span>
       <span class="cat-row__pages">445 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=09-dermatologie" data-book="09-dermatologie" data-cat="medecine" data-search="9 dermatologie collège des enseignants en dermatologie de france (cedf)">
+  </a><a class="cat-row" href="livre-09-dermatologie.html" data-book="09-dermatologie" data-cat="medecine" data-search="9 dermatologie collège des enseignants en dermatologie de france (cedf)">
     <span class="cat-row__num">09</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Dermatologie</span>
@@ -188,7 +210,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">414 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=10-geriatrie" data-book="10-geriatrie" data-cat="medecine" data-search="10 gériatrie collège national des enseignants de gériatrie (cneg)">
+  </a><a class="cat-row" href="livre-10-geriatrie.html" data-book="10-geriatrie" data-cat="medecine" data-search="10 gériatrie collège national des enseignants de gériatrie (cneg)">
     <span class="cat-row__num">10</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Gériatrie</span>
@@ -198,7 +220,7 @@
       <span class="cat-row__price">14,99 €</span>
       <span class="cat-row__pages">53 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=11-digestif" data-book="11-digestif" data-cat="medecine" data-search="11 hépato-gastro-entérologie collège des enseignants d&#39;hépato-gastro-entérologie (cdu-hge)">
+  </a><a class="cat-row" href="livre-11-digestif.html" data-book="11-digestif" data-cat="medecine" data-search="11 hépato-gastro-entérologie collège des enseignants d&#39;hépato-gastro-entérologie (cdu-hge)">
     <span class="cat-row__num">11</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Hépato-Gastro-Entérologie</span>
@@ -208,7 +230,7 @@
       <span class="cat-row__price">34,99 €</span>
       <span class="cat-row__pages">626 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=12-urologie" data-book="12-urologie" data-cat="chirurgie" data-search="12 urologie collège français des enseignants d&#39;urologie (cfeu)">
+  </a><a class="cat-row" href="livre-12-urologie.html" data-book="12-urologie" data-cat="chirurgie" data-search="12 urologie collège français des enseignants d&#39;urologie (cfeu)">
     <span class="cat-row__num">12</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Urologie</span>
@@ -218,7 +240,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">286 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=13-nephrologie" data-book="13-nephrologie" data-cat="medecine" data-search="13 néphrologie collège universitaire des enseignants de néphrologie (cuen)">
+  </a><a class="cat-row" href="livre-13-nephrologie.html" data-book="13-nephrologie" data-cat="medecine" data-search="13 néphrologie collège universitaire des enseignants de néphrologie (cuen)">
     <span class="cat-row__num">13</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Néphrologie</span>
@@ -228,7 +250,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">342 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=14-douleur-anesthesie" data-book="14-douleur-anesthesie" data-cat="medecine" data-search="14 douleur &amp; anesthésie collège des enseignants d&#39;anesthésie-réanimation &amp; douleur (cnear/sfetd)">
+  </a><a class="cat-row" href="livre-14-douleur-anesthesie.html" data-book="14-douleur-anesthesie" data-cat="medecine" data-search="14 douleur &amp; anesthésie collège des enseignants d&#39;anesthésie-réanimation &amp; douleur (cnear/sfetd)">
     <span class="cat-row__num">14</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Douleur &amp; Anesthésie</span>
@@ -238,7 +260,7 @@
       <span class="cat-row__price">19,99 €</span>
       <span class="cat-row__pages">277 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=15-endocrinologie" data-book="15-endocrinologie" data-cat="medecine" data-search="15 endocrinologie - diabète - métabolisme collège des enseignants d&#39;endocrinologie &amp; métabolisme (ceedmm)">
+  </a><a class="cat-row" href="livre-15-endocrinologie.html" data-book="15-endocrinologie" data-cat="medecine" data-search="15 endocrinologie - diabète - métabolisme collège des enseignants d&#39;endocrinologie &amp; métabolisme (ceedmm)">
     <span class="cat-row__num">15</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Endocrinologie - Diabète - Métabolisme</span>
@@ -248,7 +270,7 @@
       <span class="cat-row__price">19,99 €</span>
       <span class="cat-row__pages">266 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=16-nutrition-activite-physique" data-book="16-nutrition-activite-physique" data-cat="medecine" data-search="16 nutrition &amp; activité physique collège des enseignants de nutrition &amp; diététique">
+  </a><a class="cat-row" href="livre-16-nutrition-activite-physique.html" data-book="16-nutrition-activite-physique" data-cat="medecine" data-search="16 nutrition &amp; activité physique collège des enseignants de nutrition &amp; diététique">
     <span class="cat-row__num">16</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Nutrition &amp; Activité Physique</span>
@@ -258,7 +280,7 @@
       <span class="cat-row__price">14,99 €</span>
       <span class="cat-row__pages">152 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=17-rhumatologie" data-book="17-rhumatologie" data-cat="medecine" data-search="17 rhumatologie collège français des enseignants en rhumatologie (cofer)">
+  </a><a class="cat-row" href="livre-17-rhumatologie.html" data-book="17-rhumatologie" data-cat="medecine" data-search="17 rhumatologie collège français des enseignants en rhumatologie (cofer)">
     <span class="cat-row__num">17</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Rhumatologie</span>
@@ -268,7 +290,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">327 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=18-orthopedie" data-book="18-orthopedie" data-cat="chirurgie" data-search="18 chirurgie orthopédique &amp; traumatologie collège français de chirurgie orthopédique &amp; traumatologie (cfcot)">
+  </a><a class="cat-row" href="livre-18-orthopedie.html" data-book="18-orthopedie" data-cat="chirurgie" data-search="18 chirurgie orthopédique &amp; traumatologie collège français de chirurgie orthopédique &amp; traumatologie (cfcot)">
     <span class="cat-row__num">18</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Chirurgie Orthopédique &amp; Traumatologie</span>
@@ -278,7 +300,7 @@
       <span class="cat-row__price">19,99 €</span>
       <span class="cat-row__pages">273 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=19-ophtalmologie" data-book="19-ophtalmologie" data-cat="chirurgie" data-search="19 ophtalmologie collège des ophtalmologistes universitaires de france (couf)">
+  </a><a class="cat-row" href="livre-19-ophtalmologie.html" data-book="19-ophtalmologie" data-cat="chirurgie" data-search="19 ophtalmologie collège des ophtalmologistes universitaires de france (couf)">
     <span class="cat-row__num">19</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Ophtalmologie</span>
@@ -288,7 +310,7 @@
       <span class="cat-row__price">19,99 €</span>
       <span class="cat-row__pages">161 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=20-mt-sp-ml-therapeutique" data-book="20-mt-sp-ml-therapeutique" data-cat="transversal" data-search="20 santé publique, médecine légale &amp; thérapeutique collèges cuesp / thérapeutique / médecine légale">
+  </a><a class="cat-row" href="livre-20-mt-sp-ml-therapeutique.html" data-book="20-mt-sp-ml-therapeutique" data-cat="transversal" data-search="20 santé publique, médecine légale &amp; thérapeutique collèges cuesp / thérapeutique / médecine légale">
     <span class="cat-row__num">20</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Santé Publique, Médecine Légale &amp; Thérapeutique</span>
@@ -298,7 +320,7 @@
       <span class="cat-row__price">Au pack</span>
       <span class="cat-row__pages">686 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=21-oncologie" data-book="21-oncologie" data-cat="medecine" data-search="21 oncologie &amp; cancérologie collège national des enseignants de cancérologie (cnec)">
+  </a><a class="cat-row" href="livre-21-oncologie.html" data-book="21-oncologie" data-cat="medecine" data-search="21 oncologie &amp; cancérologie collège national des enseignants de cancérologie (cnec)">
     <span class="cat-row__num">21</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Oncologie &amp; Cancérologie</span>
@@ -308,7 +330,7 @@
       <span class="cat-row__price">Au pack</span>
       <span class="cat-row__pages">211 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=22-mpr" data-book="22-mpr" data-cat="medecine" data-search="22 médecine physique et de réadaptation (mpr) collège français des enseignants universitaires de mpr (cofemer)">
+  </a><a class="cat-row" href="livre-22-mpr.html" data-book="22-mpr" data-cat="medecine" data-search="22 médecine physique et de réadaptation (mpr) collège français des enseignants universitaires de mpr (cofemer)">
     <span class="cat-row__num">22</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Médecine Physique et de Réadaptation (MPR)</span>
@@ -318,7 +340,7 @@
       <span class="cat-row__price">Au pack</span>
       <span class="cat-row__pages">152 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=23-psychiatrie" data-book="23-psychiatrie" data-cat="medecine" data-search="23 psychiatrie &amp; addictologie collège national des enseignants de psychiatrie (cnup)">
+  </a><a class="cat-row" href="livre-23-psychiatrie.html" data-book="23-psychiatrie" data-cat="medecine" data-search="23 psychiatrie &amp; addictologie collège national des enseignants de psychiatrie (cnup)">
     <span class="cat-row__num">23</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Psychiatrie &amp; Addictologie</span>
@@ -328,7 +350,7 @@
       <span class="cat-row__price">Au pack</span>
       <span class="cat-row__pages">571 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=24-orl" data-book="24-orl" data-cat="chirurgie" data-search="24 oto-rhino-laryngologie (orl) collège français d&#39;orl et de chirurgie cervico-faciale">
+  </a><a class="cat-row" href="livre-24-orl.html" data-book="24-orl" data-cat="chirurgie" data-search="24 oto-rhino-laryngologie (orl) collège français d&#39;orl et de chirurgie cervico-faciale">
     <span class="cat-row__num">24</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Oto-Rhino-Laryngologie (ORL)</span>
@@ -338,7 +360,7 @@
       <span class="cat-row__price">24,99 €</span>
       <span class="cat-row__pages">298 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=25-cmf" data-book="25-cmf" data-cat="chirurgie" data-search="25 chirurgie maxillo-faciale &amp; stomatologie collège des enseignants de chirurgie maxillo-faciale">
+  </a><a class="cat-row" href="livre-25-cmf.html" data-book="25-cmf" data-cat="chirurgie" data-search="25 chirurgie maxillo-faciale &amp; stomatologie collège des enseignants de chirurgie maxillo-faciale">
     <span class="cat-row__num">25</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Chirurgie Maxillo-Faciale &amp; Stomatologie</span>
@@ -348,7 +370,7 @@
       <span class="cat-row__price">19,99 €</span>
       <span class="cat-row__pages">185 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=26-gynecologie" data-book="26-gynecologie" data-cat="femme" data-search="26 gynécologie &amp; obstétrique collège national des gynécologues et obstétriciens (cngof)">
+  </a><a class="cat-row" href="livre-26-gynecologie.html" data-book="26-gynecologie" data-cat="femme" data-search="26 gynécologie &amp; obstétrique collège national des gynécologues et obstétriciens (cngof)">
     <span class="cat-row__num">26</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Gynécologie &amp; Obstétrique</span>
@@ -358,7 +380,7 @@
       <span class="cat-row__price">34,99 €</span>
       <span class="cat-row__pages">724 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=27-pediatrie" data-book="27-pediatrie" data-cat="femme" data-search="27 pédiatrie collège des enseignants de pédiatrie">
+  </a><a class="cat-row" href="livre-27-pediatrie.html" data-book="27-pediatrie" data-cat="femme" data-search="27 pédiatrie collège des enseignants de pédiatrie">
     <span class="cat-row__num">27</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Pédiatrie</span>
@@ -368,7 +390,7 @@
       <span class="cat-row__price">Au pack</span>
       <span class="cat-row__pages">610 p.</span>
     </span>
-  </a><a class="cat-row" href="reader.html?book=28-genetique" data-book="28-genetique" data-cat="medecine" data-search="28 génétique médicale collège des enseignants de génétique médicale">
+  </a><a class="cat-row" href="livre-28-genetique.html" data-book="28-genetique" data-cat="medecine" data-search="28 génétique médicale collège des enseignants de génétique médicale">
     <span class="cat-row__num">28</span>
     <span class="cat-row__body">
       <span class="cat-row__title">Génétique Médicale</span>

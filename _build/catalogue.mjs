@@ -38,7 +38,7 @@ const catData = BOOKS.map((b) => ({
 
 const rows = BOOKS.map((b) => {
   const price = isFree(b) ? "Offert" : isPackOnly(b) ? "Au pack" : eur(b.price);
-  return `<a class="cat-row" href="${readerUrl(b)}" data-book="${b.slug}" data-cat="${catOf(b)}" data-search="${escapeHtml(
+  return `<a class="cat-row" href="livre-${b.slug}.html" data-book="${b.slug}" data-cat="${catOf(b)}" data-search="${escapeHtml(
     `${b.n} ${b.title} ${b.college || ""}`.toLowerCase()
   )}">
     <span class="cat-row__num">${pad(b.n)}</span>

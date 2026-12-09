@@ -798,6 +798,116 @@ body.reader::after {
   }
 }
 
+
+/* --------------------------------------------------------------------------
+   End of extract — the one moment the reader is inside the book
+   -------------------------------------------------------------------------- */
+
+.rd-end {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 28px));
+  z-index: 12;
+}
+
+.rd-end__inner {
+  position: relative;
+  padding: 20px 54px 20px 22px;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 26px 54px -26px rgba(23, 19, 15, 0.65);
+}
+
+.rd-end__kicker {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #c8b7a4;
+}
+
+.rd-end__title {
+  margin: 7px 0 5px;
+  font-family: var(--serif-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.rd-end__text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #d8ccbc;
+  max-width: 60ch;
+}
+
+.rd-end__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 16px;
+}
+
+.rd-end__actions .btn {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
+
+.rd-end__actions .btn:hover {
+  background: #fff;
+  border-color: #fff;
+}
+
+.rd-end__pack {
+  font-size: 0.8125rem;
+  color: #e8ddcd;
+  border-bottom: 1px solid rgba(244, 240, 231, 0.35);
+}
+
+.rd-end__pack:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+.rd-end__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #c8b7a4;
+}
+
+.rd-end__close:hover {
+  color: #fff;
+}
+
+.rd-end__close svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 620px) {
+  .rd-end {
+    bottom: 8px;
+    width: calc(100% - 16px);
+  }
+
+  .rd-end__inner {
+    padding: 16px 44px 16px 16px;
+  }
+
+  .rd-end__text {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rd-side,
   .rd-loading,
