@@ -3512,6 +3512,13 @@ body.menu-open {
   color: var(--ink-2);
 }
 
+.cmp-provenance {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-4);
+}
+
 .cmp-saving b {
   color: var(--ink);
   font-weight: 500;

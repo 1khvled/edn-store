@@ -30,6 +30,22 @@ import {
    vient de books_data.json, pas d'une liste écrite à la main. */
 
 const SAVING = Math.round((1 - 79 / SOLO_VALUE) * 100);
+
+/* Provenance des prix : la date du dernier relevé sur la boutique.
+   Si le relevé manque, on n'invente pas de date — on n'affiche rien. */
+let priceNote = "";
+try {
+  const audit = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "_audit", "gumroad.json"), "utf8")
+  );
+  const d = new Date(audit.checkedAt);
+  const date = d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  priceNote = audit.priceMismatch
+    ? `Prix affichés ici : ceux de l'édition 2026. Relevé boutique du ${date} — l'écart éventuel est suivi et publié sur /bilan.`
+    : `Prix vérifiés sur la boutique Gumroad le ${date}.`;
+} catch (err) {
+  priceNote = "";
+}
 const SOLO_PRICES = SOLO_BOOKS.map((b) => b.price).sort((a, b) => a - b);
 const PRICE_MIN = eur(SOLO_PRICES[0]);
 const PRICE_MAX = eur(SOLO_PRICES[SOLO_PRICES.length - 1]);
@@ -173,6 +189,7 @@ const body = `
       </div>
 
       <p class="cmp-saving"><b>${SAVING} % d'économie</b> — ${eur(SOLO_VALUE - 79)} gardés, pour ${TOTAL_PAGES.toLocaleString("fr-FR")} pages et ${TOTAL_TABLES.toLocaleString("fr-FR")} tableaux.</p>
+      ${priceNote ? `<p class="cmp-provenance">${escapeHtml(priceNote)}</p>` : ""}
     </div>
   </section>
 

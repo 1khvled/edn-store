@@ -1,18 +1,38 @@
 import fs from "node:fs";
 import path from "node:path";
 import { BOOKS, ROOT, SITE } from "./core.mjs";
+import { checkGate, reportGate } from "./gate.mjs";
 
-import "./home.mjs";
-import "./catalogue.mjs";
-import "./book-pages.mjs";
-import "./guides.mjs";
-import "./why-pack.mjs";
-import "./bilan.mjs";
-import "./pack.mjs";
-import "./gratuit.mjs";
-import "./qcm.mjs";
-import "./reader-page.mjs";
-import "./notfound.mjs";
+/* --strict : refuse de construire si la boutique Gumroad a dérivé du site
+   (prix, fichiers, publication). Sans --strict : construit, mais écrit le
+   verdict dans _audit/gate.json et l'affiche. */
+if (process.argv.includes("--strict")) {
+  const g = checkGate();
+  if (!g.ok) {
+    console.error("\nConstruction refusée — la boutique ne correspond plus au site :");
+    for (const r of g.reasons) console.error("  · " + r);
+    console.error("\nRelancer node _build/verify-gumroad.mjs, corriger Gumroad, ou construire sans --strict.");
+    process.exit(1);
+  }
+}
+
+/* Les pages sont générées à l'import : elles doivent donc être chargées
+   APRÈS le portier, sinon --strict écrirait les fichiers avant de refuser. */
+for (const mod of [
+  "./home.mjs",
+  "./catalogue.mjs",
+  "./book-pages.mjs",
+  "./guides.mjs",
+  "./why-pack.mjs",
+  "./bilan.mjs",
+  "./pack.mjs",
+  "./gratuit.mjs",
+  "./qcm.mjs",
+  "./reader-page.mjs",
+  "./notfound.mjs",
+]) {
+  await import(mod);
+}
 
 const pages = [
   ["/", "1.0"],
@@ -57,3 +77,12 @@ Sitemap: ${SITE}/sitemap.xml
 `;
 fs.writeFileSync(path.join(ROOT, "robots.txt"), robots, "utf8");
 console.log("wrote robots.txt");
+
+const gate = reportGate();
+if (!gate.ok) {
+  console.log("");
+  console.log("⚠ boutique non alignée (" + gate.reasons.join(" ; ") + ")");
+  console.log("  verdict : _audit/gate.json — build --strict refusera de construire");
+} else {
+  console.log("boutique alignée (audit du " + String(gate.auditDate).slice(0, 10) + ")");
+}

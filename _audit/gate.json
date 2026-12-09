@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-09T22:19:00.682Z",
+  "ok": false,
+  "auditDate": "2026-12-09T22:14:47.124Z",
+  "ageDays": 0,
+  "products": 23,
+  "priceMismatch": 22,
+  "staleFiles": 23,
+  "publishedFalse": 23,
+  "reasons": [
+    "22/23 prix différents du site",
+    "23/23 fichiers antérieurs aux PDF",
+    "23/23 produits non publiés"
+  ]
+}
