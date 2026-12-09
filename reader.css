@@ -873,6 +873,18 @@ body.reader::after {
   border-color: #fff;
 }
 
+.rd-end__guide {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #b8a894;
+  border-bottom: 1px solid transparent;
+}
+
+.rd-end__guide:hover {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
 .rd-end__close {
   position: absolute;
   top: 8px;

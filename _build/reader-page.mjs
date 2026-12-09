@@ -1,4 +1,4 @@
-import { BOOKS, PACK_URL, icon, pageBare, pad, writePage } from "./core.mjs";
+import { BOOKS, NEWSLETTER_URL, PACK_URL, icon, pageBare, pad, writePage } from "./core.mjs";
 
 const bookMap = BOOKS.map((b) => ({
   slug: b.slug,
@@ -107,6 +107,7 @@ const body = `
           <div class="rd-end__actions">
             <a class="btn btn--sm" data-rd-end-buy href="#">Acheter le tome</a>
             <a class="rd-end__pack" data-rd-end-pack href="pack.html">Les 28 tomes — 79 €</a>
+            <a class="rd-end__guide" href="${NEWSLETTER_URL}" target="_blank" rel="noopener noreferrer" data-track="newsletter">Guide ECOS offert</a>
             <button class="rd-end__close" type="button" data-rd-end-close aria-label="Masquer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>
             </button>
