@@ -112,9 +112,15 @@ const body = `
           </div>
         </div>
         <figure class="hero__plate">
-          <img class="cover cover--back" src="covers/04-cardiologie.jpg" alt="Tome 04 — Cardiologie" width="1600" height="2560">
-          <img class="cover cover--front" src="covers/01-lca.jpg" alt="Tome 01 — LCA" width="1600" height="2560">
-          <figcaption>Tome 01 — LCA<br>Tome 04 — Cardiologie</figcaption>
+          <div class="hero__stack">
+            <img class="cover cover--back" src="covers/04-cardiologie.jpg" alt="Tome 04 — Cardiologie" width="1600" height="2560">
+            <img class="cover cover--front" src="covers/01-lca.jpg" alt="Tome 01 — LCA" width="1600" height="2560">
+          </div>
+          <figcaption class="hero__caption">
+            <span><b>Tome 01</b> LCA</span>
+            <span><b>Tome 04</b> Cardiologie</span>
+            <span class="hero__caption-note">Édition 2026</span>
+          </figcaption>
         </figure>
       </div>
 

@@ -46,8 +46,10 @@ const body = `
         <p class="eyebrow"><span class="eyebrow__num">01</span> Ressources offertes</p>
         <p class="caption">Sans inscription · sans carte bancaire</p>
       </div>
-      <h1 class="display display--md page-hero__title">Ce que vous pouvez lire avant d'acheter.</h1>
-      <p class="lede page-hero__lede">Deux tomes complets, un guide ECOS, une banque de QCM et trois outils de méthode. Tous les fichiers sont téléchargeables directement, sans formulaire.</p>
+      <div class="page-hero__grid">
+        <h1 class="display display--md page-hero__title">Ce que vous pouvez lire avant d'acheter.</h1>
+        <p class="lede page-hero__lede">Deux tomes complets, un guide ECOS, une banque de QCM et trois outils de méthode. Tous les fichiers sont téléchargeables directement, sans formulaire.</p>
+      </div>
       <div class="page-hero__meta">
         <span><b>2</b> tomes complets</span>
         <span><b>7</b> ressources</span>

@@ -161,6 +161,10 @@
           </div>
           <div class="quiz__result-text">${formatExplanation(q.explanation)}</div>
         </div>`;
+      /* The button that moves on belongs under the correction: the reader
+         finishes the explanation, then advances — not the other way round. */
+      const actions = body.querySelector(".quiz__actions");
+      if (actions) answer.appendChild(actions);
       answer.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
 

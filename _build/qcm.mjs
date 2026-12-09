@@ -32,8 +32,10 @@ const body = `
         <p class="eyebrow"><span class="eyebrow__num">01</span> Entraînement</p>
         <p class="caption">Questions à réponses multiples · correction argumentée</p>
       </div>
-      <h1 class="display display--md page-hero__title">${countLabel} questions, corrigées.</h1>
-      <p class="lede page-hero__lede">Un entraînement court, sur les points qui tombent. Chaque réponse est justifiée, y compris les distracteurs : c'est là que se joue la différence.</p>
+      <div class="page-hero__grid">
+        <h1 class="display display--md page-hero__title">${countLabel} questions, corrigées.</h1>
+        <p class="lede page-hero__lede">Un entraînement court, sur les points qui tombent. Chaque réponse est justifiée, y compris les distracteurs : c'est là que se joue la différence.</p>
+      </div>
       <div class="page-hero__meta page-hero__meta--qcm">
         <span><b>${QCMS.length}</b> questions</span>
         <span><b>${specialties.length}</b> spécialités</span>

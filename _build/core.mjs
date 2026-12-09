@@ -284,8 +284,12 @@ ${extraHead}
 }
 
 export function writePage(name, html) {
-  // Typographie : un prix ne se coupe jamais avant son symbole.
-  const out = html.replace(/(\d)[ \u202f]€/g, "$1\u00a0€");
+  // Typographie française : un prix ne se coupe jamais avant son symbole, et
+  // le séparateur de milliers garde une espace insécable assez large pour se
+  // voir dans un titre (« 10 490 », pas « 10490 »).
+  const out = html
+    .replace(/(\d)[ \u202f]€/g, "$1\u00a0€")
+    .replace(/(\d)\u202f(\d{3})/g, "$1\u00a0$2");
   fs.writeFileSync(path.join(ROOT, name), out, "utf8");
   console.log(`wrote ${name} (${(Buffer.byteLength(out) / 1024).toFixed(0)} KB)`);
 }

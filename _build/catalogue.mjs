@@ -63,8 +63,10 @@ const body = `
         <p class="eyebrow"><span class="eyebrow__num">01</span> La collection</p>
         <p class="caption">Édition 2026 · R2C & ECOS</p>
       </div>
-      <h1 class="display display--md page-hero__title">Vingt-huit volumes. Une table des matières.</h1>
-      <p class="lede page-hero__lede">Chaque spécialité du programme, composée en volume autonome. Survolez un titre pour voir la couverture et les premiers chapitres ; cliquez pour ouvrir l'extrait dans le lecteur.</p>
+      <div class="page-hero__grid">
+        <h1 class="display display--md page-hero__title">Vingt-huit volumes. Une table des matières.</h1>
+        <p class="lede page-hero__lede">Chaque spécialité du programme, composée en volume autonome. Survolez un titre pour voir la couverture et les premiers chapitres ; cliquez pour ouvrir l'extrait dans le lecteur.</p>
+      </div>
       <div class="page-hero__meta">
         <span><b>28</b> volumes</span>
         <span><b>${TOTAL_PAGES.toLocaleString("fr-FR")}</b> pages</span>
@@ -145,7 +147,7 @@ writePage(
   page({
     title: "Les 28 référentiels EDN 2026 — Catalogue | EDN",
     description:
-      "Le catalogue complet des 28 référentiels des Collèges pour les EDN et les ECOS : 8 168 pages, 8 141 tableaux, extraits en ligne et fichiers Word, PDF, ePub.",
+      `Le catalogue complet des 28 référentiels des Collèges pour les EDN et les ECOS : ${TOTAL_PAGES.toLocaleString("fr-FR")} pages, ${TOTAL_TABLES.toLocaleString("fr-FR")} tableaux, extraits en ligne et fichiers Word, PDF, ePub.`,
     canonical: "/catalogue",
     active: "catalogue",
     body,

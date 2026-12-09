@@ -60,7 +60,7 @@ const body = `
     </div>
   </header>
 
-  <div class="rd-main">
+  <div class="rd-main" id="main">
     <aside class="rd-side" data-rd-side>
       <div class="rd-tabs" role="tablist">
         <button class="rd-tab is-active" type="button" role="tab" data-rd-tab="outline" aria-selected="true">Sommaire</button>

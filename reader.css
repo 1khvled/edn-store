@@ -31,6 +31,7 @@ body.reader::after {
 
 .rd-app {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 60px minmax(0, 1fr) 34px;
   height: 100dvh;
   min-height: 0;
@@ -725,18 +726,46 @@ body.reader::after {
 }
 
 @media (max-width: 620px) {
-  .rd-doc {
-    max-width: 42vw;
+  .rd-bar {
+    gap: 4px;
+    padding: 0 6px;
   }
 
+  .rd-bar__left {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .rd-doc {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .rd-select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* the volume selector takes the slack; everything else keeps its size */
   .rd-select select {
-    max-width: 42vw;
+    width: 100%;
+    max-width: 100%;
     font-size: 0.75rem;
     padding-left: 2px;
   }
 
+  .rd-bar__right {
+    flex: 0 0 auto;
+    gap: 0;
+  }
+
+  [data-rd-mode] {
+    display: none;
+  }
+
   .rd-bar__center {
     gap: 0;
+    flex: none;
   }
 
   .rd-pageinput {
