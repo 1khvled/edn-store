@@ -3089,6 +3089,332 @@ body.menu-open {
   }
 }
 
+
+/* --------------------------------------------------------------------------
+   Guides — the acquisition hub
+   -------------------------------------------------------------------------- */
+
+.guide-hero .eyebrow {
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+
+.guide-title {
+  max-width: 18ch;
+}
+
+.guide-standfirst {
+  margin-top: 20px;
+  max-width: 60ch;
+  font-size: 1.08rem;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(240px, 3.2fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+}
+
+.guide-body {
+  max-width: 68ch;
+  font-family: var(--serif-text);
+  font-size: 1.06rem;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+
+.guide-body .guide-lede {
+  font-size: 1.16rem;
+  line-height: 1.62;
+  color: var(--ink);
+  margin-bottom: 1.6em;
+}
+
+.guide-body h2 {
+  margin: 1.9em 0 0.5em;
+  font-family: var(--serif-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.guide-body p {
+  margin: 0 0 1em;
+}
+
+.guide-body a {
+  color: var(--oxblood);
+  border-bottom: 1px solid rgba(106, 28, 28, 0.28);
+}
+
+.guide-body a:hover {
+  border-bottom-color: var(--oxblood);
+}
+
+.guide-list {
+  margin: 0 0 1.2em;
+  padding-left: 1.2em;
+  list-style: decimal;
+  display: grid;
+  gap: 0.5em;
+}
+
+.guide-list li {
+  padding-left: 0.2em;
+}
+
+.guide-cta {
+  margin: 2em 0 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.guide-cta p {
+  margin-bottom: 14px;
+  color: var(--ink-2);
+}
+
+.guide-cta b {
+  color: var(--ink);
+}
+
+.guide-aside {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  font-size: 0.875rem;
+}
+
+.guide-aside__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.guide-aside__list {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 26px;
+}
+
+.guide-aside__list a {
+  font-family: var(--serif-text);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.guide-aside__list a:hover {
+  color: var(--oxblood);
+}
+
+.guide-aside__pack {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+
+.guide-aside__pack p {
+  margin-bottom: 8px;
+}
+
+.faq__title {
+  margin-bottom: 22px;
+}
+
+.faq {
+  border-top: 1px solid var(--ink);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq__item summary {
+  padding: 16px 0;
+  font-family: var(--serif-text);
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--sans);
+  color: var(--oxblood);
+}
+
+.faq__item[open] summary::after {
+  content: "−";
+}
+
+.faq__a {
+  padding: 0 0 18px;
+  max-width: 68ch;
+  font-family: var(--serif-text);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+/* hub */
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+}
+
+.guide-card {
+  display: grid;
+  gap: 8px;
+  padding: 24px 22px 22px;
+  border: 1px solid var(--rule);
+  background: var(--cream);
+  transition: border-color 0.25s, transform 0.35s var(--ease);
+}
+
+.guide-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.guide-card__n {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--oxblood);
+}
+
+.guide-card__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.guide-card__title {
+  font-family: var(--serif-display);
+  font-size: clamp(1.4rem, 1.9vw, 1.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.guide-card__text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.guide-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.guide-card__more svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* the 28-row index inside a guide */
+.guide-index {
+  display: grid;
+  border-top: 1px solid var(--ink);
+  margin: 0 0 1.4em;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+}
+
+.guide-index li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.guide-index a {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 120px 70px;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border: 0;
+  color: var(--ink);
+}
+
+.guide-index a:hover {
+  color: var(--oxblood);
+}
+
+.guide-index__n {
+  font-size: 0.75rem;
+  color: var(--oxblood);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-index__t {
+  font-family: var(--serif-text);
+  font-size: 1.02rem;
+}
+
+.guide-index__c,
+.guide-index__p {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.guide-index__p {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-aside {
+    position: static;
+    order: 2;
+  }
+
+  .guide-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-index a {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+
+  .guide-index__c {
+    display: none;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */

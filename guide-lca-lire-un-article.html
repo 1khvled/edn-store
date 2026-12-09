@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCA : lire un article scientifique en douze minutes | EDN — Référence médicale</title>
+  <meta name="description" content="Méthode de lecture critique d&#39;article : la structure IMRAD, les six questions à se poser, les biais à repérer, et comment répondre vite.">
+  <meta name="author" content="EDN — Référence médicale">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://edn-store.vercel.app/guide-lca-lire-un-article">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="covers/01-lca.jpg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EDN — Référence médicale">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://edn-store.vercel.app/guide-lca-lire-un-article">
+  <meta property="og:title" content="LCA : lire un article scientifique en douze minutes | EDN — Référence médicale">
+  <meta property="og:description" content="Méthode de lecture critique d&#39;article : la structure IMRAD, les six questions à se poser, les biais à repérer, et comment répondre vite.">
+  <meta property="og:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LCA : lire un article scientifique en douze minutes | EDN — Référence médicale">
+  <meta name="twitter:description" content="Méthode de lecture critique d&#39;article : la structure IMRAD, les six questions à se poser, les biais à repérer, et comment répondre vite.">
+  <meta name="twitter:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
+
+  <!-- Les trois familles sont hébergées ici, et leurs @font-face sont
+       inlinés : plus de DNS vers fonts.gstatic.com, plus de requête CSS
+       bloquante pour les polices. Les woff2 se chargent en swap. -->
+  <style>@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-italic-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-italic-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-normal-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-normal-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/inter-tight-normal-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/inter-tight-normal-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-italic-300_500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-italic-300_500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-normal-300_500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-normal-300_500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Deux compteurs, un seul point d'entrée.
+       1. Vercel Web Analytics (window.va) : inerte tant qu'il n'est pas
+          activé dans le dashboard.
+       2. Un journal local (localStorage) qui compte les mêmes événements
+          sur l'appareil du visiteur, pour pouvoir lire le tunnel sans
+          backend : window.ednReport() dans la console, ou window.ednEvents()
+          pour le détail. Plafonné à 300 lignes. */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+
+    (function () {
+      var KEY = "edn:events";
+      function log(name, book) {
+        try {
+          var list = JSON.parse(localStorage.getItem(KEY) || "[]");
+          list.push({ t: Date.now(), n: name, b: book || "", p: location.pathname });
+          if (list.length > 300) list = list.slice(-300);
+          localStorage.setItem(KEY, JSON.stringify(list));
+        } catch (err) {}
+      }
+      window.ednEvents = function () {
+        try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (err) { return []; }
+      };
+      window.ednReport = function () {
+        var out = {}, list = window.ednEvents();
+        for (var i = 0; i < list.length; i++) out[list[i].n] = (out[list[i].n] || 0) + 1;
+        return { since: list.length ? new Date(list[0].t).toISOString() : null, total: list.length, counts: out };
+      };
+
+      log("view", "");
+
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest && e.target.closest("[data-track], a[href]");
+        if (!el) return;
+        var name = el.getAttribute("data-track");
+        var href = el.getAttribute("href") || "";
+        if (!name) {
+          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          else if (href.indexOf("reader.html") > -1) name = "extract_open";
+          else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
+          else return;
+        }
+        var book = el.getAttribute("data-book") || "";
+        log(name, book);
+        try {
+          window.va("event", { name: name, data: { book: book } });
+        } catch (err) {}
+      }, true);
+    })();
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LCA : lire un article scientifique en douze minutes","description":"Méthode de lecture critique d'article : la structure IMRAD, les six questions à se poser, les biais à repérer, et comment répondre vite.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-lca-lire-un-article","author":{"@type":"Organization","name":"EDN — Référence médicale"},"publisher":{"@type":"Organization","name":"EDN — Référence médicale"},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"LCA"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Faut-il lire les résultats en détail ?","acceptedAnswer":{"@type":"Answer","text":"Oui, mais après les tableaux : ce sont eux qui donnent les effectifs et les critères, et ils contredisent parfois le texte."}},{"@type":"Question","name":"Comment repérer un biais de sélection ?","acceptedAnswer":{"@type":"Answer","text":"En regardant qui est inclus, qui est exclu et comment les groupes ont été constitués. Si la constitution n'est pas décrite, le biais ne peut pas être écarté."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"LCA : lire un article scientifique en douze minutes","item":"https://edn-store.vercel.app/guide-lca-lire-un-article"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="masthead" data-masthead>
+  <div class="masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale, accueil">
+      <span class="wordmark__mark">EDN</span>
+      <span class="wordmark__sub">Référence<br>médicale</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__link" href="catalogue.html">La collection</a><a class="nav__link" href="reader.html?book=01-lca">Le lecteur</a><a class="nav__link" href="qcm.html">Questions</a><a class="nav__link" href="guides.html" aria-current="page">Guides</a><a class="nav__link" href="gratuit.html">Extraits offerts</a>
+      <a class="nav__cta" href="pack.html">Le pack — 79 €</a>
+    </nav>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="drawer">
+      <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+      <span data-menu-label>Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-drawer aria-hidden="true">
+  <nav class="drawer__links" aria-label="Navigation mobile">
+    <a class="drawer__link" href="catalogue.html"><span>01</span>La collection</a><a class="drawer__link" href="reader.html?book=01-lca"><span>02</span>Le lecteur</a><a class="drawer__link" href="qcm.html"><span>03</span>Questions</a><a class="drawer__link" href="guides.html" aria-current="page"><span>04</span>Guides</a><a class="drawer__link" href="gratuit.html"><span>05</span>Extraits offerts</a>
+  </nav>
+  <div class="drawer__foot">
+    <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="caption">28 volumes · 10 490 pages · Word, PDF, ePub</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="page-hero guide-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane">
+        <a href="index.html">Accueil</a><span aria-hidden="true">/</span>
+        <a href="guides.html">Guides</a><span aria-hidden="true">/</span>
+        <span aria-current="page">LCA</span>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow__num">Guide</span> LCA</p>
+      <h1 class="display display--md guide-title">LCA : lire un article scientifique en douze minutes</h1>
+      <p class="lede guide-standfirst">Méthode de lecture critique d&#39;article : la structure IMRAD, les six questions à se poser, les biais à repérer, et comment répondre vite.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap guide-layout">
+      <article class="guide-body">
+      <p class="guide-lede">Une LCA ne demande pas de comprendre toute la biostatistique : elle demande de savoir si la conclusion tient. Douze minutes suffisent si vous lisez dans le bon ordre — qui n'est jamais l'ordre de la page.</p>
+
+      <h2>Lire dans cet ordre</h2>
+      <ol class="guide-list">
+        <li><b>Le titre et le résumé</b> : quel type d'étude, quelle population, quel critère de jugement ?</li>
+        <li><b>Les tableaux</b> : les effectifs, les caractéristiques de base, les résultats principaux. C'est là que se cachent les incohérences.</li>
+        <li><b>La méthode</b> : randomisation, aveugle, perdus de vue, analyse en intention de traiter.</li>
+        <li><b>La discussion</b> : ce que les auteurs admettent eux-mêmes comme limites.</li>
+      </ol>
+
+      <h2>Les six questions qui suffisent</h2>
+      <p>Quelle est la question posée ? La population est-elle celle de l'énoncé ? Le critère de jugement est-il dur ou intermédiaire ? Les groupes sont-ils comparables ? Les perdus de vue changent-ils la conclusion ? Le résultat est-il significatif et cliniquement utile ?</p>
+
+      <h2>Le piège du critère intermédiaire</h2>
+      <p>Un article peut démontrer une baisse de la pression artérielle sans démontrer une baisse des événements cardiovasculaires. Ce n'est pas une erreur de l'article, c'est une erreur de lecture. Repérez toujours si le critère principal est un événement ou un marqueur.</p>
+
+      <h2>Les annexes valent le détour</h2>
+      <p>Le protocole, les critères d'inclusion détaillés et les analyses en sous-groupes sont souvent relégués en annexe — et c'est là que se trouvent les réserves que la discussion minimise. Si un sous-groupe est mis en avant dans l'article alors qu'il n'était pas prévu au protocole, c'est une analyse exploratoire, pas une démonstration.</p>
+
+      <h2>Répondre sans se noyer</h2>
+      <p>Une question de LCA se traite en trois temps : ce que montre l'étude, ce qui limite la conclusion, ce qu'on peut en faire. Deux phrases par temps, appuyées sur un chiffre du tableau, suffisent. Les copies qui perdent des points sont celles qui racontent l'article au lieu de le juger.</p>
+
+      <div class="guide-cta">
+        <p><b>Le tome 01 est offert en entier</b> — 345 pages, méthode, types d'étude, biais, NSN.</p>
+        <a class="btn btn--sm" href="livre-01-lca.html">Voir le tome <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div></article>
+      <aside class="guide-aside">
+        <p class="guide-aside__label">À lire ensuite</p>
+        <ul class="guide-aside__list">
+          <li><a href="guide-reviser-les-edn.html">Réviser les EDN : la méthode qui tient sur douze mois</a></li><li><a href="guide-rangs-a-et-b.html">Rangs A et rangs B : ce que ça change vraiment dans vos révisions</a></li><li><a href="guide-preparer-les-ecos.html">ECOS : préparer les stations sans y passer l&#39;année</a></li><li><a href="guide-28-referentiels-des-colleges.html">Les 28 référentiels des Collèges, dans l&#39;ordre du programme</a></li>
+        </ul>
+        <div class="guide-aside__pack">
+          <p><b>Les 28 tomes, 79 €.</b> Word, PDF, ePub.</p>
+          <a class="link-arrow" href="pack.html">Voir le pack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <h2 class="h3 faq__title">Questions fréquentes</h2>
+      <div class="faq"><details class="faq__item">
+        <summary>Faut-il lire les résultats en détail ?</summary>
+        <div class="faq__a"><p>Oui, mais après les tableaux : ce sont eux qui donnent les effectifs et les critères, et ils contredisent parfois le texte.</p></div>
+      </details><details class="faq__item">
+        <summary>Comment repérer un biais de sélection ?</summary>
+        <div class="faq__a"><p>En regardant qui est inclus, qui est exclu et comment les groupes ont été constitués. Si la constitution n&#39;est pas décrite, le biais ne peut pas être écarté.</p></div>
+      </details></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">Tomes</span> Liés à ce guide</p>
+        <h2 class="h2">Trois volumes pour aller plus loin.</h2>
+      </div>
+      <div class="shelf shelf--static"><a class="shelf__item" href="livre-01-lca.html">
+        <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/01-lca-640.webp 640w, covers/01-lca-960.webp 960w" sizes="200px"><img src="covers/01-lca.jpg" alt="Couverture — LCA - Lecture Critique d&#39;Article" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
+        <span class="shelf__meta"><span class="shelf__num">01</span><span class="shelf__name">LCA - Lecture Critique d&#39;Article</span></span>
+      </a><a class="shelf__item" href="livre-20-mt-sp-ml-therapeutique.html">
+        <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/20-mt-sp-ml-therapeutique-640.webp 640w, covers/20-mt-sp-ml-therapeutique-960.webp 960w" sizes="200px"><img src="covers/20-mt-sp-ml-therapeutique.jpg" alt="Couverture — Santé Publique, Médecine Légale &amp; Thérapeutique" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
+        <span class="shelf__meta"><span class="shelf__num">20</span><span class="shelf__name">Santé Publique, Médecine Légale &amp; Thérapeutique</span></span>
+      </a><a class="shelf__item" href="livre-03-infectiologie.html">
+        <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/03-infectiologie-640.webp 640w, covers/03-infectiologie-960.webp 960w" sizes="200px"><img src="covers/03-infectiologie.jpg" alt="Couverture — Infectiologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
+        <span class="shelf__meta"><span class="shelf__num">03</span><span class="shelf__name">Infectiologie</span></span>
+      </a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale">
+          <span class="wordmark__mark">EDN</span>
+          <span class="wordmark__sub">Référence<br>médicale</span>
+        </a>
+        <p class="footer__pitch">Les 28 référentiels des Collèges, composés comme un livre. Lecture en ligne, fichiers Word, PDF et ePub.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Collection</h3>
+        <ul>
+          <li><a href="catalogue.html">Les 28 volumes</a></li>
+          <li><a href="reader.html?book=01-lca">Le lecteur</a></li>
+          <li><a href="gratuit.html">Extraits offerts</a></li>
+          <li><a href="qcm.html">Questions corrigées</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Édition</h3>
+        <ul>
+          <li><a href="pack.html">Le pack intégral</a></li>
+          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html#questions">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="https://edgettrading.gumroad.com" target="_blank" rel="noopener noreferrer">Une question ? Gumroad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://edgettrading.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer">Programme affilié <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="reader.html">Ouvrir le lecteur</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__capture">
+      <p><b>Le guide des 15 stations ECOS 2026</b> est offert — déroulé, points éliminatoires, grille.</p>
+      <a class="link-arrow" href="https://edgettrading.gumroad.com" target="_blank" rel="noopener noreferrer" data-track="newsletter">Recevoir le guide ECOS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="footer__mark" aria-hidden="true">EDN</div>
+    <div class="footer__bottom">
+      <span>© 2026 EDN — Référence médicale. Collection indépendante, conforme aux référentiels des Collèges R2C 2026.</span>
+      <span>Édition 2026 · R2C / ECOS · <a href="pack.html">79 €</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

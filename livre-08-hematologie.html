@@ -120,25 +120,54 @@
 </style>
   <link rel="stylesheet" href="style.css">
   <script>
-    /* Vercel Web Analytics: inert until it is switched on in the dashboard,
-       and it never blocks a click. The event names are the funnel:
-       extract_open -> cta_buy / cta_pack -> free_download. */
+    /* Deux compteurs, un seul point d'entrée.
+       1. Vercel Web Analytics (window.va) : inerte tant qu'il n'est pas
+          activé dans le dashboard.
+       2. Un journal local (localStorage) qui compte les mêmes événements
+          sur l'appareil du visiteur, pour pouvoir lire le tunnel sans
+          backend : window.ednReport() dans la console, ou window.ednEvents()
+          pour le détail. Plafonné à 300 lignes. */
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    document.addEventListener("click", function (e) {
-      var el = e.target.closest && e.target.closest("[data-track], a[href]");
-      if (!el) return;
-      var name = el.getAttribute("data-track");
-      var href = el.getAttribute("href") || "";
-      if (!name) {
-        if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
-        else if (href.indexOf("reader.html") > -1) name = "extract_open";
-        else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
-        else return;
+
+    (function () {
+      var KEY = "edn:events";
+      function log(name, book) {
+        try {
+          var list = JSON.parse(localStorage.getItem(KEY) || "[]");
+          list.push({ t: Date.now(), n: name, b: book || "", p: location.pathname });
+          if (list.length > 300) list = list.slice(-300);
+          localStorage.setItem(KEY, JSON.stringify(list));
+        } catch (err) {}
       }
-      try {
-        window.va("event", { name: name, data: { book: el.getAttribute("data-book") || "" } });
-      } catch (err) {}
-    }, true);
+      window.ednEvents = function () {
+        try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (err) { return []; }
+      };
+      window.ednReport = function () {
+        var out = {}, list = window.ednEvents();
+        for (var i = 0; i < list.length; i++) out[list[i].n] = (out[list[i].n] || 0) + 1;
+        return { since: list.length ? new Date(list[0].t).toISOString() : null, total: list.length, counts: out };
+      };
+
+      log("view", "");
+
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest && e.target.closest("[data-track], a[href]");
+        if (!el) return;
+        var name = el.getAttribute("data-track");
+        var href = el.getAttribute("href") || "";
+        if (!name) {
+          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          else if (href.indexOf("reader.html") > -1) name = "extract_open";
+          else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
+          else return;
+        }
+        var book = el.getAttribute("data-book") || "";
+        log(name, book);
+        try {
+          window.va("event", { name: name, data: { book: book } });
+        } catch (err) {}
+      }, true);
+    })();
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   
@@ -154,7 +183,7 @@
       <span class="wordmark__sub">Référence<br>médicale</span>
     </a>
     <nav class="nav" aria-label="Navigation principale">
-      <a class="nav__link" href="catalogue.html" aria-current="page">La collection</a><a class="nav__link" href="reader.html?book=01-lca">Le lecteur</a><a class="nav__link" href="qcm.html">Questions</a><a class="nav__link" href="gratuit.html">Extraits offerts</a>
+      <a class="nav__link" href="catalogue.html" aria-current="page">La collection</a><a class="nav__link" href="reader.html?book=01-lca">Le lecteur</a><a class="nav__link" href="qcm.html">Questions</a><a class="nav__link" href="guides.html">Guides</a><a class="nav__link" href="gratuit.html">Extraits offerts</a>
       <a class="nav__cta" href="pack.html">Le pack — 79 €</a>
     </nav>
     <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="drawer">
@@ -166,7 +195,7 @@
 
 <div class="drawer" id="drawer" data-drawer aria-hidden="true">
   <nav class="drawer__links" aria-label="Navigation mobile">
-    <a class="drawer__link" href="catalogue.html" aria-current="page"><span>01</span>La collection</a><a class="drawer__link" href="reader.html?book=01-lca"><span>02</span>Le lecteur</a><a class="drawer__link" href="qcm.html"><span>03</span>Questions</a><a class="drawer__link" href="gratuit.html"><span>04</span>Extraits offerts</a>
+    <a class="drawer__link" href="catalogue.html" aria-current="page"><span>01</span>La collection</a><a class="drawer__link" href="reader.html?book=01-lca"><span>02</span>Le lecteur</a><a class="drawer__link" href="qcm.html"><span>03</span>Questions</a><a class="drawer__link" href="guides.html"><span>04</span>Guides</a><a class="drawer__link" href="gratuit.html"><span>05</span>Extraits offerts</a>
   </nav>
   <div class="drawer__foot">
     <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

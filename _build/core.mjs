@@ -20,7 +20,7 @@ export function captureBlock({ compact = false } = {}) {
     <div class="capture__copy">
       <p class="capture__kicker">Offert · sans inscription sur ce site</p>
       <p class="capture__title">Le guide des 15 stations ECOS 2026.</p>
-      <p class="capture__text">Un fichier PDF de 12 pages : le déroulé de chaque station, les points qui éliminent, la grille d'évaluation. Envoyé par Gumroad — l'adresse ne sert qu'à cela.</p>
+      <p class="capture__text">Un fichier PDF de 17 pages : le déroulé de chaque station, les points qui éliminent, la grille d'évaluation. Envoyé par Gumroad — l'adresse ne sert qu'à cela.</p>
     </div>
     <div class="capture__actions">
       <a class="btn btn--sm" href="${NEWSLETTER_URL}" target="_blank" rel="noopener noreferrer" data-track="newsletter">${NEWSLETTER_LABEL} ${icon("arrow")}</a>
@@ -196,25 +196,54 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
   <style>${FONTS_CSS}</style>
   <link rel="stylesheet" href="style.css">
   <script>
-    /* Vercel Web Analytics: inert until it is switched on in the dashboard,
-       and it never blocks a click. The event names are the funnel:
-       extract_open -> cta_buy / cta_pack -> free_download. */
+    /* Deux compteurs, un seul point d'entrée.
+       1. Vercel Web Analytics (window.va) : inerte tant qu'il n'est pas
+          activé dans le dashboard.
+       2. Un journal local (localStorage) qui compte les mêmes événements
+          sur l'appareil du visiteur, pour pouvoir lire le tunnel sans
+          backend : window.ednReport() dans la console, ou window.ednEvents()
+          pour le détail. Plafonné à 300 lignes. */
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    document.addEventListener("click", function (e) {
-      var el = e.target.closest && e.target.closest("[data-track], a[href]");
-      if (!el) return;
-      var name = el.getAttribute("data-track");
-      var href = el.getAttribute("href") || "";
-      if (!name) {
-        if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
-        else if (href.indexOf("reader.html") > -1) name = "extract_open";
-        else if (/\.(docx|pdf|epub)$/i.test(href)) name = "free_download";
-        else return;
+
+    (function () {
+      var KEY = "edn:events";
+      function log(name, book) {
+        try {
+          var list = JSON.parse(localStorage.getItem(KEY) || "[]");
+          list.push({ t: Date.now(), n: name, b: book || "", p: location.pathname });
+          if (list.length > 300) list = list.slice(-300);
+          localStorage.setItem(KEY, JSON.stringify(list));
+        } catch (err) {}
       }
-      try {
-        window.va("event", { name: name, data: { book: el.getAttribute("data-book") || "" } });
-      } catch (err) {}
-    }, true);
+      window.ednEvents = function () {
+        try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (err) { return []; }
+      };
+      window.ednReport = function () {
+        var out = {}, list = window.ednEvents();
+        for (var i = 0; i < list.length; i++) out[list[i].n] = (out[list[i].n] || 0) + 1;
+        return { since: list.length ? new Date(list[0].t).toISOString() : null, total: list.length, counts: out };
+      };
+
+      log("view", "");
+
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest && e.target.closest("[data-track], a[href]");
+        if (!el) return;
+        var name = el.getAttribute("data-track");
+        var href = el.getAttribute("href") || "";
+        if (!name) {
+          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          else if (href.indexOf("reader.html") > -1) name = "extract_open";
+          else if (/\.(docx|pdf|epub)$/i.test(href)) name = "free_download";
+          else return;
+        }
+        var book = el.getAttribute("data-book") || "";
+        log(name, book);
+        try {
+          window.va("event", { name: name, data: { book: book } });
+        } catch (err) {}
+      }, true);
+    })();
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   ${extraCss}
@@ -229,6 +258,7 @@ export function header(active = "") {
     ["catalogue", "La collection", "catalogue.html"],
     ["reader", "Le lecteur", "reader.html?book=01-lca"],
     ["qcm", "Questions", "qcm.html"],
+    ["guides", "Guides", "guides.html"],
     ["gratuit", "Extraits offerts", "gratuit.html"],
   ];
   const nav = links
