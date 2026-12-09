@@ -33,6 +33,9 @@ export const AFFILIATE_URL = "https://edgettrading.gumroad.com/affiliates";
 
 export const BOOKS = JSON.parse(fs.readFileSync(path.join(ROOT, "books_data.json"), "utf8"));
 
+/* the @font-face block, read once and inlined into every page */
+export const FONTS_CSS = fs.readFileSync(path.join(ROOT, "fonts.css"), "utf8");
+
 export const TOTAL_PAGES = BOOKS.reduce((a, b) => a + b.pages, 0);
 export const TOTAL_TABLES = 8141;
 export const TOTAL_FIGURES = 1406;
@@ -145,6 +148,16 @@ const ICONS = {
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H12v18H6.5A2.5 2.5 0 004 18.5v-13zM20 5.5A2.5 2.5 0 0017.5 3H12v18h5.5a2.5 2.5 0 012.5-2.5v-13z" stroke-linejoin="round"/></svg>',
 };
 
+/* Responsive cover: WebP at 640/960 for every browser that reads srcset,
+   the 1600 px JPEG as the fallback. The biggest slot on the site is 340 px. */
+export function coverPic(book, { sizes = "200px", eager = false } = {}) {
+  const base = `covers/${book.slug}`;
+  return `<picture class="cover-pic">
+    <source type="image/webp" srcset="${base}-640.webp 640w, ${base}-960.webp 960w" sizes="${sizes}">
+    <img src="${base}.jpg" alt="Couverture — ${escapeHtml(book.title)}" width="1600" height="2560" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+  </picture>`;
+}
+
 export function icon(name) {
   return ICONS[name] || "";
 }
@@ -177,9 +190,10 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${SITE}/covers/01-lca.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <!-- Les trois familles sont hébergées ici, et leurs @font-face sont
+       inlinés : plus de DNS vers fonts.gstatic.com, plus de requête CSS
+       bloquante pour les polices. Les woff2 se chargent en swap. -->
+  <style>${FONTS_CSS}</style>
   <link rel="stylesheet" href="style.css">
   <script>
     /* Vercel Web Analytics: inert until it is switched on in the dashboard,

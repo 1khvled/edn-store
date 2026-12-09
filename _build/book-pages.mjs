@@ -64,9 +64,10 @@ function related(b) {
 function ctaBlock(b) {
   if (isFree(b)) {
     return `
-      <div class="book-buy__price"><b>Offert</b><span>tome complet</span></div>
-      <a class="btn book-buy__cta" href="${b.free_download_url}" download data-track="free_download" data-book="${b.slug}">Télécharger le tome ${icon("arrow")}</a>
-      <p class="book-buy__note">Word éditable, ${b.pages.toLocaleString("fr-FR")} pages. Sans inscription.</p>
+      <div class="book-buy__price"><b>Offert</b><span>tome complet · ${b.pages.toLocaleString("fr-FR")} pages</span></div>
+      <a class="btn book-buy__cta" href="${b.free_pdf || b.free_download_url}" download data-track="free_download" data-book="${b.slug}">Télécharger le PDF complet ${icon("arrow")}</a>
+      <p class="book-buy__note">Le tome entier — pas un extrait — sans inscription ni carte bancaire. Word éditable et ePub disponibles aussi.</p>
+      ${b.free_pdf ? `<a class="link-arrow book-buy__second" href="${b.free_download_url}" download>Télécharger le Word</a>` : ""}
       <a class="link-arrow book-buy__second" href="${readerUrl(b)}">Lire l'extrait en ligne ${icon("arrow")}</a>
       <div class="book-buy__pack">
         <p>Les 26 autres tomes, <b>79 €</b> au lieu de ${eur(SOLO_VALUE)}</p>
@@ -107,6 +108,20 @@ function buyBar(b) {
     <a class="btn btn--sm buybar__cta" href="${href}" ${attrs} data-book="${b.slug}">${label}</a>
   </div>
 </div>`;
+}
+
+function lookStrip(b) {
+  const pages = [1, 2, 3]
+    .map(
+      (n) => `<a class="look__page" href="${readerUrl(b)}&p=${n}" data-track="extract_open" data-book="${b.slug}">
+        <img src="previews/pages/${b.slug}-${n}.webp" alt="Page ${n} du tome ${pad(b.n)}" width="560" height="792" loading="lazy" decoding="async">
+        <span class="look__num">p. ${n}</span>
+      </a>`
+    )
+    .join("");
+  return `<div class="look" data-look>${pages}<a class="look__more" href="${readerUrl(b)}" data-track="extract_open" data-book="${b.slug}">
+    <span>Lire les<br>8 pages</span>
+  </a></div>`;
 }
 
 function build(b) {
@@ -174,7 +189,10 @@ function build(b) {
           </div>
         </div>
         <figure class="book-hero__cover">
-          <img src="${cover(b)}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560">
+          <picture class="cover-pic">
+            <source type="image/webp" srcset="${cover(b).replace(/\.jpg$/, "")}-640.webp 640w, ${cover(b).replace(/\.jpg$/, "")}-960.webp 960w" sizes="(min-width: 900px) 340px, 260px">
+            <img src="${cover(b)}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" fetchpriority="high" decoding="async">
+          </picture>
         </figure>
       </div>
     </div>
@@ -201,10 +219,10 @@ function build(b) {
         </div>
 
         <div class="book-block">
-          <p class="eyebrow"><span class="eyebrow__num">03</span> Avant d'acheter</p>
-          <h2 class="h3">Lisez les huit premières pages</h2>
-          <p class="book-note">L'extrait reprend la présentation du référentiel, la table des matières et un chapitre complet — de quoi juger la mise en page.</p>
-          <a class="btn btn--sm" href="${readerUrl(b)}" data-track="extract_open" data-book="${b.slug}">Ouvrir l'extrait ${icon("arrow")}</a>
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Feuilleter</p>
+          <h2 class="h3">Les premières pages, avant d'acheter.</h2>
+          <p class="book-note">Comme en librairie : la présentation du référentiel, la table des matières et le début d'un chapitre. Cliquez sur une page pour l'ouvrir en grand.</p>
+          ${lookStrip(b)}
         </div>
       </div>
 

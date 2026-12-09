@@ -233,7 +233,8 @@
     "free_download_url": "EDN-Tome-01-LCA-Offert.docx",
     "preview_pdf": "previews/preview-01-lca.pdf",
     "cover": "covers/01-lca.jpg",
-    "college": "Collège Universitaire des Enseignants de Santé Publique (CUESP)"
+    "college": "Collège Universitaire des Enseignants de Santé Publique (CUESP)",
+    "free_pdf": "EDN-Tome-01-LCA-Offert.pdf"
   },
   {
     "n": 2,
@@ -469,7 +470,8 @@
     "free_download_url": "EDN-Tome-02-Neurologie-Offert.docx",
     "preview_pdf": "previews/preview-02-neurologie.pdf",
     "cover": "covers/02-neurologie.jpg",
-    "college": "Collège des Enseignants de Neurologie (CEN)"
+    "college": "Collège des Enseignants de Neurologie (CEN)",
+    "free_pdf": "EDN-Tome-02-Neurologie-Offert.pdf"
   },
   {
     "n": 3,

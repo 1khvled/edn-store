@@ -12,6 +12,7 @@ const bookMap = BOOKS.map((b) => ({
   price: b.price,
   packOnly: !b.free_download_url && b.gumroad_url === PACK_URL,
   download: b.free_download_url || "",
+  pdf: b.free_pdf || "",
   page: `livre-${b.slug}.html`,
 }));
 

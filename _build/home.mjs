@@ -67,7 +67,7 @@ const row = (b) => {
 
 const shelf = BOOKS.map(
   (b) => `<a class="shelf__item" href="livre-${b.slug}.html">
-    <span class="shelf__cover"><img src="${cover(b)}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="${cover(b).replace(/\.jpg$/, "")}-640.webp 640w, ${cover(b).replace(/\.jpg$/, "")}-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="${cover(b)}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">${pad(b.n)}</span><span class="shelf__name">${escapeHtml(b.title)}</span></span>
   </a>`
 ).join("");
@@ -80,18 +80,19 @@ const freeCards = FREE_BOOKS.map(
         <h3 class="free-item__title">${escapeHtml(b.title)}</h3>
         <span class="tag tag--oxblood">Offert</span>
       </div>
-      <p class="free-item__desc">Le volume complet, en Word éditable. ${b.pages.toLocaleString("fr-FR")} pages, ${chaptersOf(b, 2).length ? "chapitres et tableaux des Collèges" : "tableaux des Collèges"} — pour juger la mise en page avant d'acheter.</p>
+      <p class="free-item__desc">Le tome entier — pas un extrait — en PDF et en Word éditable. ${b.pages.toLocaleString("fr-FR")} pages, ${chaptersOf(b, 2).length ? "chapitres et tableaux des Collèges" : "tableaux des Collèges"} : de quoi juger la mise en page avant d'acheter le reste.</p>
       <div class="free-item__meta">
         <span>${b.pages.toLocaleString("fr-FR")} pages</span>
+        <span>PDF complet</span>
         <span>Word .docx</span>
-        <span>Extrait PDF de 8 pages</span>
+        <span>0 €</span>
       </div>
     </div>
     <div class="free-item__actions">
       <a class="btn btn--sm" href="reader.html?book=${b.slug}">Lire l'extrait ${icon("arrow")}</a>
       <div class="free-item__links">
+        <a href="${b.free_pdf || preview(b)}" download data-track="free_download">${b.free_pdf ? "Le tome entier en PDF" : "L'extrait en PDF"}</a>
         <a href="${b.free_download_url}" download>Télécharger le Word</a>
-        <a href="${preview(b)}" download>PDF</a>
       </div>
     </div>
   </article>`
@@ -113,8 +114,8 @@ const body = `
         </div>
         <figure class="hero__plate">
           <div class="hero__stack">
-            <img class="cover cover--back" src="covers/04-cardiologie.jpg" alt="Tome 04 — Cardiologie" width="1600" height="2560">
-            <img class="cover cover--front" src="covers/01-lca.jpg" alt="Tome 01 — LCA" width="1600" height="2560">
+            <picture class="cover cover--back"><source type="image/webp" srcset="covers/04-cardiologie-640.webp 640w, covers/04-cardiologie-960.webp 960w" sizes="(min-width: 900px) 30vw, 46vw"><img src="covers/04-cardiologie.jpg" alt="Tome 04 — Cardiologie" width="1600" height="2560" decoding="async" fetchpriority="low"></picture>
+            <picture class="cover cover--front"><source type="image/webp" srcset="covers/01-lca-640.webp 640w, covers/01-lca-960.webp 960w" sizes="(min-width: 900px) 34vw, 52vw"><img src="covers/01-lca.jpg" alt="Tome 01 — LCA" width="1600" height="2560" decoding="async" fetchpriority="high"></picture>
           </div>
           <figcaption class="hero__caption">
             <span><b>Tome 01</b> LCA</span>

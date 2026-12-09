@@ -32,8 +32,10 @@ const volumes = FREE_BOOKS.map(
     <div class="free-item__actions">
       <a class="btn btn--sm" href="${readerUrl(b)}">Lire l'extrait ${icon("arrow")}</a>
       <div class="free-item__links">
+        ${b.free_pdf
+          ? `<a href="${b.free_pdf}" download data-track="free_download">Le tome entier en PDF — ${b.pages.toLocaleString("fr-FR")} pages</a>`
+          : `<a href="${preview(b)}" download>L'extrait en PDF</a>`}
         <a href="${b.free_download_url}" download>Télécharger le Word</a>
-        <a href="${preview(b)}" download>Le PDF</a>
       </div>
     </div>
   </article>`

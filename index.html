@@ -25,9 +25,99 @@
   <meta name="twitter:description" content="Les 28 référentiels des Collèges pour les EDN et les ECOS. 10 490 pages, 8 141 tableaux, un lecteur PDF intégré. Pack complet à 79 €.">
   <meta name="twitter:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <!-- Les trois familles sont hébergées ici, et leurs @font-face sont
+       inlinés : plus de DNS vers fonts.gstatic.com, plus de requête CSS
+       bloquante pour les polices. Les woff2 se chargent en swap. -->
+  <style>@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-italic-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-italic-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-normal-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-normal-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/inter-tight-normal-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/inter-tight-normal-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-italic-300_500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-italic-300_500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-normal-300_500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-normal-300_500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
   <link rel="stylesheet" href="style.css">
   <script>
     /* Vercel Web Analytics: inert until it is switched on in the dashboard,
@@ -99,8 +189,8 @@
         </div>
         <figure class="hero__plate">
           <div class="hero__stack">
-            <img class="cover cover--back" src="covers/04-cardiologie.jpg" alt="Tome 04 — Cardiologie" width="1600" height="2560">
-            <img class="cover cover--front" src="covers/01-lca.jpg" alt="Tome 01 — LCA" width="1600" height="2560">
+            <picture class="cover cover--back"><source type="image/webp" srcset="covers/04-cardiologie-640.webp 640w, covers/04-cardiologie-960.webp 960w" sizes="(min-width: 900px) 30vw, 46vw"><img src="covers/04-cardiologie.jpg" alt="Tome 04 — Cardiologie" width="1600" height="2560" decoding="async" fetchpriority="low"></picture>
+            <picture class="cover cover--front"><source type="image/webp" srcset="covers/01-lca-640.webp 640w, covers/01-lca-960.webp 960w" sizes="(min-width: 900px) 34vw, 52vw"><img src="covers/01-lca.jpg" alt="Tome 01 — LCA" width="1600" height="2560" decoding="async" fetchpriority="high"></picture>
           </div>
           <figcaption class="hero__caption">
             <span><b>Tome 01</b> LCA</span>
@@ -164,88 +254,88 @@
       </div>
 
       <div class="shelf" data-shelf><a class="shelf__item" href="livre-01-lca.html">
-    <span class="shelf__cover"><img src="covers/01-lca.jpg" alt="Couverture — LCA - Lecture Critique d&#39;Article" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/01-lca-640.webp 640w, covers/01-lca-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/01-lca.jpg" alt="Couverture — LCA - Lecture Critique d&#39;Article" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">01</span><span class="shelf__name">LCA - Lecture Critique d&#39;Article</span></span>
   </a><a class="shelf__item" href="livre-02-neurologie.html">
-    <span class="shelf__cover"><img src="covers/02-neurologie.jpg" alt="Couverture — Neurologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/02-neurologie-640.webp 640w, covers/02-neurologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/02-neurologie.jpg" alt="Couverture — Neurologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">02</span><span class="shelf__name">Neurologie</span></span>
   </a><a class="shelf__item" href="livre-03-infectiologie.html">
-    <span class="shelf__cover"><img src="covers/03-infectiologie.jpg" alt="Couverture — Infectiologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/03-infectiologie-640.webp 640w, covers/03-infectiologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/03-infectiologie.jpg" alt="Couverture — Infectiologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">03</span><span class="shelf__name">Infectiologie</span></span>
   </a><a class="shelf__item" href="livre-04-cardiologie.html">
-    <span class="shelf__cover"><img src="covers/04-cardiologie.jpg" alt="Couverture — Cardiologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/04-cardiologie-640.webp 640w, covers/04-cardiologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/04-cardiologie.jpg" alt="Couverture — Cardiologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">04</span><span class="shelf__name">Cardiologie</span></span>
   </a><a class="shelf__item" href="livre-05-pneumologie.html">
-    <span class="shelf__cover"><img src="covers/05-pneumologie.jpg" alt="Couverture — Pneumologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/05-pneumologie-640.webp 640w, covers/05-pneumologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/05-pneumologie.jpg" alt="Couverture — Pneumologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">05</span><span class="shelf__name">Pneumologie</span></span>
   </a><a class="shelf__item" href="livre-06-urgences.html">
-    <span class="shelf__cover"><img src="covers/06-urgences.jpg" alt="Couverture — Urgences &amp; Réanimation" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/06-urgences-640.webp 640w, covers/06-urgences-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/06-urgences.jpg" alt="Couverture — Urgences &amp; Réanimation" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">06</span><span class="shelf__name">Urgences &amp; Réanimation</span></span>
   </a><a class="shelf__item" href="livre-07-medecine-interne.html">
-    <span class="shelf__cover"><img src="covers/07-medecine-interne.jpg" alt="Couverture — Médecine Interne" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/07-medecine-interne-640.webp 640w, covers/07-medecine-interne-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/07-medecine-interne.jpg" alt="Couverture — Médecine Interne" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">07</span><span class="shelf__name">Médecine Interne</span></span>
   </a><a class="shelf__item" href="livre-08-hematologie.html">
-    <span class="shelf__cover"><img src="covers/08-hematologie.jpg" alt="Couverture — Hématologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/08-hematologie-640.webp 640w, covers/08-hematologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/08-hematologie.jpg" alt="Couverture — Hématologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">08</span><span class="shelf__name">Hématologie</span></span>
   </a><a class="shelf__item" href="livre-09-dermatologie.html">
-    <span class="shelf__cover"><img src="covers/09-dermatologie.jpg" alt="Couverture — Dermatologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/09-dermatologie-640.webp 640w, covers/09-dermatologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/09-dermatologie.jpg" alt="Couverture — Dermatologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">09</span><span class="shelf__name">Dermatologie</span></span>
   </a><a class="shelf__item" href="livre-10-geriatrie.html">
-    <span class="shelf__cover"><img src="covers/10-geriatrie.jpg" alt="Couverture — Gériatrie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/10-geriatrie-640.webp 640w, covers/10-geriatrie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/10-geriatrie.jpg" alt="Couverture — Gériatrie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">10</span><span class="shelf__name">Gériatrie</span></span>
   </a><a class="shelf__item" href="livre-11-digestif.html">
-    <span class="shelf__cover"><img src="covers/11-digestif.jpg" alt="Couverture — Hépato-Gastro-Entérologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/11-digestif-640.webp 640w, covers/11-digestif-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/11-digestif.jpg" alt="Couverture — Hépato-Gastro-Entérologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">11</span><span class="shelf__name">Hépato-Gastro-Entérologie</span></span>
   </a><a class="shelf__item" href="livre-12-urologie.html">
-    <span class="shelf__cover"><img src="covers/12-urologie.jpg" alt="Couverture — Urologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/12-urologie-640.webp 640w, covers/12-urologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/12-urologie.jpg" alt="Couverture — Urologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">12</span><span class="shelf__name">Urologie</span></span>
   </a><a class="shelf__item" href="livre-13-nephrologie.html">
-    <span class="shelf__cover"><img src="covers/13-nephrologie.jpg" alt="Couverture — Néphrologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/13-nephrologie-640.webp 640w, covers/13-nephrologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/13-nephrologie.jpg" alt="Couverture — Néphrologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">13</span><span class="shelf__name">Néphrologie</span></span>
   </a><a class="shelf__item" href="livre-14-douleur-anesthesie.html">
-    <span class="shelf__cover"><img src="covers/14-douleur-anesthesie.jpg" alt="Couverture — Douleur &amp; Anesthésie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/14-douleur-anesthesie-640.webp 640w, covers/14-douleur-anesthesie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/14-douleur-anesthesie.jpg" alt="Couverture — Douleur &amp; Anesthésie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">14</span><span class="shelf__name">Douleur &amp; Anesthésie</span></span>
   </a><a class="shelf__item" href="livre-15-endocrinologie.html">
-    <span class="shelf__cover"><img src="covers/15-endocrinologie.jpg" alt="Couverture — Endocrinologie - Diabète - Métabolisme" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/15-endocrinologie-640.webp 640w, covers/15-endocrinologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/15-endocrinologie.jpg" alt="Couverture — Endocrinologie - Diabète - Métabolisme" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">15</span><span class="shelf__name">Endocrinologie - Diabète - Métabolisme</span></span>
   </a><a class="shelf__item" href="livre-16-nutrition-activite-physique.html">
-    <span class="shelf__cover"><img src="covers/16-nutrition-activite-physique.jpg" alt="Couverture — Nutrition &amp; Activité Physique" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/16-nutrition-activite-physique-640.webp 640w, covers/16-nutrition-activite-physique-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/16-nutrition-activite-physique.jpg" alt="Couverture — Nutrition &amp; Activité Physique" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">16</span><span class="shelf__name">Nutrition &amp; Activité Physique</span></span>
   </a><a class="shelf__item" href="livre-17-rhumatologie.html">
-    <span class="shelf__cover"><img src="covers/17-rhumatologie.jpg" alt="Couverture — Rhumatologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/17-rhumatologie-640.webp 640w, covers/17-rhumatologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/17-rhumatologie.jpg" alt="Couverture — Rhumatologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">17</span><span class="shelf__name">Rhumatologie</span></span>
   </a><a class="shelf__item" href="livre-18-orthopedie.html">
-    <span class="shelf__cover"><img src="covers/18-orthopedie.jpg" alt="Couverture — Chirurgie Orthopédique &amp; Traumatologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/18-orthopedie-640.webp 640w, covers/18-orthopedie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/18-orthopedie.jpg" alt="Couverture — Chirurgie Orthopédique &amp; Traumatologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">18</span><span class="shelf__name">Chirurgie Orthopédique &amp; Traumatologie</span></span>
   </a><a class="shelf__item" href="livre-19-ophtalmologie.html">
-    <span class="shelf__cover"><img src="covers/19-ophtalmologie.jpg" alt="Couverture — Ophtalmologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/19-ophtalmologie-640.webp 640w, covers/19-ophtalmologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/19-ophtalmologie.jpg" alt="Couverture — Ophtalmologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">19</span><span class="shelf__name">Ophtalmologie</span></span>
   </a><a class="shelf__item" href="livre-20-mt-sp-ml-therapeutique.html">
-    <span class="shelf__cover"><img src="covers/20-mt-sp-ml-therapeutique.jpg" alt="Couverture — Santé Publique, Médecine Légale &amp; Thérapeutique" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/20-mt-sp-ml-therapeutique-640.webp 640w, covers/20-mt-sp-ml-therapeutique-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/20-mt-sp-ml-therapeutique.jpg" alt="Couverture — Santé Publique, Médecine Légale &amp; Thérapeutique" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">20</span><span class="shelf__name">Santé Publique, Médecine Légale &amp; Thérapeutique</span></span>
   </a><a class="shelf__item" href="livre-21-oncologie.html">
-    <span class="shelf__cover"><img src="covers/21-oncologie.jpg" alt="Couverture — Oncologie &amp; Cancérologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/21-oncologie-640.webp 640w, covers/21-oncologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/21-oncologie.jpg" alt="Couverture — Oncologie &amp; Cancérologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">21</span><span class="shelf__name">Oncologie &amp; Cancérologie</span></span>
   </a><a class="shelf__item" href="livre-22-mpr.html">
-    <span class="shelf__cover"><img src="covers/22-mpr.jpg" alt="Couverture — Médecine Physique et de Réadaptation (MPR)" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/22-mpr-640.webp 640w, covers/22-mpr-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/22-mpr.jpg" alt="Couverture — Médecine Physique et de Réadaptation (MPR)" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">22</span><span class="shelf__name">Médecine Physique et de Réadaptation (MPR)</span></span>
   </a><a class="shelf__item" href="livre-23-psychiatrie.html">
-    <span class="shelf__cover"><img src="covers/23-psychiatrie.jpg" alt="Couverture — Psychiatrie &amp; Addictologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/23-psychiatrie-640.webp 640w, covers/23-psychiatrie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/23-psychiatrie.jpg" alt="Couverture — Psychiatrie &amp; Addictologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">23</span><span class="shelf__name">Psychiatrie &amp; Addictologie</span></span>
   </a><a class="shelf__item" href="livre-24-orl.html">
-    <span class="shelf__cover"><img src="covers/24-orl.jpg" alt="Couverture — Oto-Rhino-Laryngologie (ORL)" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/24-orl-640.webp 640w, covers/24-orl-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/24-orl.jpg" alt="Couverture — Oto-Rhino-Laryngologie (ORL)" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">24</span><span class="shelf__name">Oto-Rhino-Laryngologie (ORL)</span></span>
   </a><a class="shelf__item" href="livre-25-cmf.html">
-    <span class="shelf__cover"><img src="covers/25-cmf.jpg" alt="Couverture — Chirurgie Maxillo-Faciale &amp; Stomatologie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/25-cmf-640.webp 640w, covers/25-cmf-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/25-cmf.jpg" alt="Couverture — Chirurgie Maxillo-Faciale &amp; Stomatologie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">25</span><span class="shelf__name">Chirurgie Maxillo-Faciale &amp; Stomatologie</span></span>
   </a><a class="shelf__item" href="livre-26-gynecologie.html">
-    <span class="shelf__cover"><img src="covers/26-gynecologie.jpg" alt="Couverture — Gynécologie &amp; Obstétrique" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/26-gynecologie-640.webp 640w, covers/26-gynecologie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/26-gynecologie.jpg" alt="Couverture — Gynécologie &amp; Obstétrique" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">26</span><span class="shelf__name">Gynécologie &amp; Obstétrique</span></span>
   </a><a class="shelf__item" href="livre-27-pediatrie.html">
-    <span class="shelf__cover"><img src="covers/27-pediatrie.jpg" alt="Couverture — Pédiatrie" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/27-pediatrie-640.webp 640w, covers/27-pediatrie-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/27-pediatrie.jpg" alt="Couverture — Pédiatrie" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">27</span><span class="shelf__name">Pédiatrie</span></span>
   </a><a class="shelf__item" href="livre-28-genetique.html">
-    <span class="shelf__cover"><img src="covers/28-genetique.jpg" alt="Couverture — Génétique Médicale" width="1600" height="2560" loading="lazy" decoding="async"></span>
+    <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="covers/28-genetique-640.webp 640w, covers/28-genetique-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="covers/28-genetique.jpg" alt="Couverture — Génétique Médicale" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
     <span class="shelf__meta"><span class="shelf__num">28</span><span class="shelf__name">Génétique Médicale</span></span>
   </a></div>
 
@@ -562,18 +652,19 @@
         <h3 class="free-item__title">LCA - Lecture Critique d&#39;Article</h3>
         <span class="tag tag--oxblood">Offert</span>
       </div>
-      <p class="free-item__desc">Le volume complet, en Word éditable. 345 pages, chapitres et tableaux des Collèges — pour juger la mise en page avant d'acheter.</p>
+      <p class="free-item__desc">Le tome entier — pas un extrait — en PDF et en Word éditable. 345 pages, chapitres et tableaux des Collèges : de quoi juger la mise en page avant d'acheter le reste.</p>
       <div class="free-item__meta">
         <span>345 pages</span>
+        <span>PDF complet</span>
         <span>Word .docx</span>
-        <span>Extrait PDF de 8 pages</span>
+        <span>0 €</span>
       </div>
     </div>
     <div class="free-item__actions">
       <a class="btn btn--sm" href="reader.html?book=01-lca">Lire l'extrait <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="free-item__links">
+        <a href="EDN-Tome-01-LCA-Offert.pdf" download data-track="free_download">Le tome entier en PDF</a>
         <a href="EDN-Tome-01-LCA-Offert.docx" download>Télécharger le Word</a>
-        <a href="previews/preview-01-lca.pdf" download>PDF</a>
       </div>
     </div>
   </article><article class="free-item">
@@ -583,18 +674,19 @@
         <h3 class="free-item__title">Neurologie</h3>
         <span class="tag tag--oxblood">Offert</span>
       </div>
-      <p class="free-item__desc">Le volume complet, en Word éditable. 845 pages, chapitres et tableaux des Collèges — pour juger la mise en page avant d'acheter.</p>
+      <p class="free-item__desc">Le tome entier — pas un extrait — en PDF et en Word éditable. 845 pages, chapitres et tableaux des Collèges : de quoi juger la mise en page avant d'acheter le reste.</p>
       <div class="free-item__meta">
         <span>845 pages</span>
+        <span>PDF complet</span>
         <span>Word .docx</span>
-        <span>Extrait PDF de 8 pages</span>
+        <span>0 €</span>
       </div>
     </div>
     <div class="free-item__actions">
       <a class="btn btn--sm" href="reader.html?book=02-neurologie">Lire l'extrait <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="free-item__links">
+        <a href="EDN-Tome-02-Neurologie-Offert.pdf" download data-track="free_download">Le tome entier en PDF</a>
         <a href="EDN-Tome-02-Neurologie-Offert.docx" download>Télécharger le Word</a>
-        <a href="previews/preview-02-neurologie.pdf" download>PDF</a>
       </div>
     </div>
   </article></div>

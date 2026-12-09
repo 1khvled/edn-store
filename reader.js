@@ -116,16 +116,16 @@
     if (title) title.textContent = `Il vous reste ${(book.pages - 8).toLocaleString("fr-FR")} pages du tome ${String(book.n).padStart(2, "0")}.`;
     if (text) {
       text.textContent = book.download
-        ? `Le volume complet fait ${book.pages.toLocaleString("fr-FR")} pages. Il est offert, en Word éditable.`
+        ? `Le volume complet fait ${book.pages.toLocaleString("fr-FR")} pages — et il est offert en entier, en PDF et en Word.`
         : `Le volume complet fait ${book.pages.toLocaleString("fr-FR")} pages, en Word, PDF et ePub. Téléchargement immédiat, remboursé sous 30 jours.`;
     }
 
     if (buy) {
       if (book.download) {
-        buy.href = book.download;
+        buy.href = book.pdf || book.download;
         buy.setAttribute("download", "");
         buy.removeAttribute("target");
-        buy.textContent = "Télécharger le tome";
+        buy.textContent = book.pdf ? "Télécharger le PDF complet" : "Télécharger le tome";
         buy.dataset.track = "free_download";
       } else if (book.packOnly) {
         buy.href = book.buy;
