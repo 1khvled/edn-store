@@ -53,6 +53,7 @@ const body = `
           <div class="pack-price__actions">
             <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Acheter le pack ${icon("arrow")}</a>
             <a class="link-arrow" href="#contenu">Voir les 28 volumes ${icon("arrow")}</a>
+            <a class="link-arrow" href="pourquoi-le-pack.html">Pourquoi 79 € — le calcul ${icon("arrow")}</a>
           </div>
         </aside>
       </div>

@@ -72,6 +72,7 @@ function ctaBlock(b) {
       <div class="book-buy__pack">
         <p>Les 26 autres tomes, <b>79 €</b> au lieu de ${eur(SOLO_VALUE)}</p>
         <a class="link-arrow" href="pack.html" data-track="cta_pack" data-book="${b.slug}">Voir le pack — ${SAVING} % d'économie ${icon("arrow")}</a>
+      <a class="link-arrow book-buy__calc" href="pourquoi-le-pack.html">Le calcul, tome par tome ${icon("arrow")}</a>
       </div>`;
   }
   if (isPackOnly(b)) {
@@ -89,6 +90,7 @@ function ctaBlock(b) {
     <div class="book-buy__pack">
       <p>Ou les 28 tomes, <b>79 €</b> au lieu de ${eur(SOLO_VALUE)}</p>
       <a class="link-arrow" href="pack.html" data-track="cta_pack" data-book="${b.slug}">Voir le pack — ${SAVING} % d'économie ${icon("arrow")}</a>
+      <a class="link-arrow book-buy__calc" href="pourquoi-le-pack.html">Le calcul, tome par tome ${icon("arrow")}</a>
     </div>`;
 }
 

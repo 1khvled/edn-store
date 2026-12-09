@@ -6,6 +6,7 @@ import "./home.mjs";
 import "./catalogue.mjs";
 import "./book-pages.mjs";
 import "./guides.mjs";
+import "./why-pack.mjs";
 import "./pack.mjs";
 import "./gratuit.mjs";
 import "./qcm.mjs";
@@ -22,6 +23,7 @@ const pages = [
   /* one URL per tome: 28 doors instead of one */
   ...BOOKS.map((b) => [`/livre-${b.slug}`, "0.8"]),
   /* the acquisition hub */
+  ["/pourquoi-le-pack", "0.8"],
   ["/guides", "0.7"],
   ...["reviser-les-edn", "rangs-a-et-b", "preparer-les-ecos", "28-referentiels-des-colleges", "lca-lire-un-article"].map(
     (s) => [`/guide-${s}`, "0.7"]

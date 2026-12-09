@@ -310,6 +310,7 @@ function articlePage(a) {
         <div class="guide-aside__pack">
           <p><b>Les 28 tomes, 79 €.</b> Word, PDF, ePub.</p>
           <a class="link-arrow" href="pack.html">Voir le pack ${icon("arrow")}</a>
+          <a class="link-arrow guide-aside__calc" href="pourquoi-le-pack.html">Pourquoi 79 € ${icon("arrow")}</a>
         </div>
       </aside>
     </div>
