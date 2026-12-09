@@ -404,6 +404,77 @@
   update();
 })();
 
+
+/* --------------------------------------------------------------------------
+   Catalogue — quick view dialog
+   -------------------------------------------------------------------------- */
+(() => {
+  const dlg = document.querySelector("[data-qv]");
+  const dataEl = document.getElementById("cat-data");
+  if (!dlg || !dataEl) return;
+
+  let books = [];
+  try { books = JSON.parse(dataEl.textContent); } catch (err) { return; }
+  const bySlug = new Map(books.map((b) => [b.slug, b]));
+  const price = (b) => (b.free ? "Offert" : b.packOnly ? "Au pack — 79 €" : b.price.toFixed(2).replace(".", ",") + " €");
+
+  const $ = (sel) => dlg.querySelector(sel);
+
+  const open = (slug) => {
+    const b = bySlug.get(slug);
+    if (!b) return;
+
+    $("[data-qv-cover]").src = b.cover;
+    $("[data-qv-cover]").alt = "Couverture — " + b.title;
+    $("[data-qv-num]").textContent = "Tome " + String(b.n).padStart(2, "0");
+    $("[data-qv-title]").textContent = b.title;
+    $("[data-qv-college]").textContent = b.college || "";
+    $("[data-qv-pages]").textContent = b.pages.toLocaleString("fr-FR") + " pages";
+    $("[data-qv-price]").textContent = price(b);
+
+    const list = $("[data-qv-chapters]");
+    list.innerHTML = "";
+    const chapters = (b.chapters || []).slice(0, 7);
+    if (!chapters.length) {
+      const li = document.createElement("li");
+      li.textContent = "Le sommaire détaillé se découvre dans l'extrait.";
+      list.append(li);
+    } else {
+      chapters.forEach((c, i) => {
+        const li = document.createElement("li");
+        const n = document.createElement("span");
+        n.textContent = String(i + 1).padStart(2, "0");
+        const t = document.createElement("span");
+        t.textContent = c.replace(/^chapitre\s+\d+\s*[:—–-]\s*/i, "");
+        li.append(n, t);
+        list.append(li);
+      });
+    }
+
+    $("[data-qv-read]").href = b.reader;
+    $("[data-qv-book]").href = "livre-" + b.slug + ".html";
+    const buy = $("[data-qv-buy]");
+    buy.href = b.buy || "pack.html";
+    buy.textContent = b.free ? "Télécharger" : b.packOnly ? "Voir le pack" : "Acheter ce tome";
+
+    dlg.showModal();
+    $("[data-qv-close]").focus();
+  };
+
+  document.querySelector("[data-cat-list]")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-peek]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(btn.dataset.peek);
+  });
+
+  $("[data-qv-close]").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+})();
+
 /* --------------------------------------------------------------------------
    Polish runtime — image fade-in, hero parallax
    -------------------------------------------------------------------------- */

@@ -38,19 +38,20 @@ const catData = BOOKS.map((b) => ({
 
 const rows = BOOKS.map((b) => {
   const price = isFree(b) ? "Offert" : isPackOnly(b) ? "Au pack" : eur(b.price);
-  return `<a class="cat-row" href="livre-${b.slug}.html" data-book="${b.slug}" data-cat="${catOf(b)}" data-search="${escapeHtml(
+  return `<div class="cat-row" data-book="${b.slug}" data-cat="${catOf(b)}" data-search="${escapeHtml(
     `${b.n} ${b.title} ${b.college || ""}`.toLowerCase()
   )}">
     <span class="cat-row__num">${pad(b.n)}</span>
     <span class="cat-row__body">
-      <span class="cat-row__title">${escapeHtml(b.title)}</span>
+      <a class="cat-row__title" href="livre-${b.slug}.html">${escapeHtml(b.title)}</a>
       <span class="cat-row__meta"><span>${escapeHtml(b.college || "")}</span></span>
     </span>
     <span class="cat-row__right">
       <span class="cat-row__price${isFree(b) ? " is-free" : ""}">${price}</span>
       <span class="cat-row__pages">${b.pages.toLocaleString("fr-FR")} p.</span>
     </span>
-  </a>`;
+    <button class="cat-row__peek" type="button" data-peek="${b.slug}" aria-haspopup="dialog">Aperçu</button>
+  </div>`;
 }).join("");
 
 const first = catData[0];
@@ -140,6 +141,32 @@ const body = `
     </div>
   </section>
 </main>
+
+<dialog class="qv" data-qv aria-labelledby="qv-title">
+  <div class="qv__panel">
+    <button class="qv__close" type="button" data-qv-close aria-label="Fermer l'aperçu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>
+    </button>
+    <figure class="qv__cover"><img data-qv-cover src="" alt="" width="1600" height="2560"></figure>
+    <div class="qv__body">
+      <p class="qv__num" data-qv-num></p>
+      <h2 class="qv__title" id="qv-title" data-qv-title></h2>
+      <p class="qv__college" data-qv-college></p>
+      <div class="qv__facts">
+        <span data-qv-pages></span>
+        <span data-qv-price></span>
+        <span data-qv-format>Word · PDF · ePub</span>
+      </div>
+      <h3 class="qv__label">Premiers chapitres</h3>
+      <ol class="qv__chapters" data-qv-chapters></ol>
+      <div class="qv__actions">
+        <a class="btn btn--sm" data-qv-read>Lire l'extrait</a>
+        <a class="link-arrow" data-qv-book>Voir le tome</a>
+        <a class="link-arrow" data-qv-buy target="_blank" rel="noopener noreferrer">Acheter</a>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <script type="application/json" id="cat-data">${JSON.stringify(catData).replace(/</g, "\\u003c")}</script>`;
 

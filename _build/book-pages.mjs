@@ -20,6 +20,7 @@ import {
   pad,
   preview,
   readerUrl,
+  trustRow,
 } from "./core.mjs";
 
 /* One indexable page per tome.
@@ -66,6 +67,7 @@ function ctaBlock(b) {
     return `
       <div class="book-buy__price"><b>Offert</b><span>tome complet · ${b.pages.toLocaleString("fr-FR")} pages</span></div>
       <a class="btn book-buy__cta" href="${b.free_pdf || b.free_download_url}" download data-track="free_download" data-book="${b.slug}">Télécharger le PDF complet ${icon("arrow")}</a>
+      ${trustRow({ refund: false })}
       <p class="book-buy__note">Le tome entier — pas un extrait — sans inscription ni carte bancaire. Word éditable et ePub disponibles aussi.</p>
       ${b.free_pdf ? `<a class="link-arrow book-buy__second" href="${b.free_download_url}" download>Télécharger le Word</a>` : ""}
       <a class="link-arrow book-buy__second" href="${readerUrl(b)}">Lire l'extrait en ligne ${icon("arrow")}</a>
@@ -85,7 +87,8 @@ function ctaBlock(b) {
   return `
     <div class="book-buy__price"><b>${priceLabel(b)}</b><span>le tome</span></div>
     <a class="btn book-buy__cta" href="${b.gumroad_url}" target="_blank" rel="noopener noreferrer" data-track="cta_buy" data-book="${b.slug}">Acheter ce tome ${icon("arrow")}</a>
-    <p class="book-buy__note">Word, PDF et ePub · téléchargement immédiat par Gumroad · paiement unique.</p>
+    ${trustRow()}
+    <p class="book-buy__note">Paiement unique, TVA incluse.</p>
     <a class="link-arrow book-buy__second" href="${readerUrl(b)}">Lire l'extrait en ligne ${icon("arrow")}</a>
     <div class="book-buy__pack">
       <p>Ou les 28 tomes, <b>79 €</b> au lieu de ${eur(SOLO_VALUE)}</p>

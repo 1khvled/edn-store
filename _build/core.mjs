@@ -15,6 +15,19 @@ export const GUMROAD_PROFILE = "https://edgettrading.gumroad.com";
 export const NEWSLETTER_URL = GUMROAD_PROFILE;
 export const NEWSLETTER_LABEL = "Recevoir le guide ECOS";
 
+/* La réassurance au moment de décider : formats, remboursement, immédiateté.
+   Placée juste sous le bouton d'achat, pas dans une FAQ à trois écrans. */
+export function trustRow({ refund = true } = {}) {
+  const items = [
+    ["Word · PDF · ePub", "trois formats"],
+    refund ? ["30 jours", "remboursé"] : ["Sans inscription", "0 €"],
+    ["Immédiat", "par Gumroad"],
+  ];
+  return `<ul class="trust">
+    ${items.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("")}
+  </ul>`;
+}
+
 export function captureBlock({ compact = false } = {}) {
   return `<aside class="capture${compact ? " capture--compact" : ""}">
     <div class="capture__copy">

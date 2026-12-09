@@ -12,6 +12,7 @@ import {
   isPackOnly,
   page,
   pad,
+  trustRow,
   writePage,
   escapeHtml,
 } from "./core.mjs";
@@ -50,6 +51,7 @@ const body = `
         <aside class="pack-price">
           <p class="pack-price__value">79 <small>€</small></p>
           <p class="pack-price__note">Paiement unique · TVA incluse · fichiers livrés immédiatement par Gumroad.</p>
+          ${trustRow()}
           <div class="pack-price__actions">
             <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Acheter le pack ${icon("arrow")}</a>
             <a class="link-arrow" href="#contenu">Voir les 28 volumes ${icon("arrow")}</a>
