@@ -12,7 +12,7 @@
   --ink: #17130f;
   --ink-2: #3c352e;
   --ink-3: #6d6256;
-  --ink-4: #938675;
+  --ink-4: #766c5e;
   --rule: #d3c8b6;
   --rule-dark: #b9ab96;
   --oxblood: #6a1c1c;
@@ -676,7 +676,7 @@ body.menu-open {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 3px 22px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1500,7 +1500,7 @@ body.menu-open {
 }
 
 .cat-pack span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1559,7 +1559,7 @@ body.menu-open {
   justify-self: end;
   padding: 5px 10px;
   border: 1px solid transparent;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1618,7 +1618,7 @@ body.menu-open {
 }
 
 .qv__num {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--oxblood);
@@ -1654,7 +1654,7 @@ body.menu-open {
 }
 
 .qv__label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1680,7 +1680,7 @@ body.menu-open {
 .qv__chapters span {
   color: var(--oxblood);
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   padding-top: 0.35em;
 }
 
@@ -2946,7 +2946,7 @@ body.menu-open {
   bottom: 8px;
   padding: 2px 7px;
   background: rgba(251, 247, 238, 0.94);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--ink-2);
 }
@@ -3175,7 +3175,7 @@ body.menu-open {
 }
 
 .capture__kicker {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3290,7 +3290,7 @@ body.menu-open {
 
   .buybar__label {
     overflow: hidden;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -3413,7 +3413,7 @@ body.menu-open {
 }
 
 .guide-aside__label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3533,7 +3533,7 @@ body.menu-open {
 }
 
 .guide-card__kicker {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3610,7 +3610,7 @@ body.menu-open {
 
 .guide-index__c,
 .guide-index__p {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--ink-3);
 }
@@ -3672,7 +3672,7 @@ body.menu-open {
 }
 
 .cmp-panel__label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3753,7 +3753,7 @@ body.menu-open {
 .cmp-table th {
   padding: 10px 8px;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -3790,7 +3790,7 @@ body.menu-open {
 }
 
 .cmp-c {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   color: var(--ink-3);
 }
@@ -3937,7 +3937,7 @@ body.menu-open {
 }
 
 .bilan-stat span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -4046,7 +4046,7 @@ body.menu-open {
 }
 
 .lookhome__tab-n {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--oxblood);
   font-variant-numeric: tabular-nums;
@@ -4096,7 +4096,7 @@ body.menu-open {
   bottom: 10px;
   padding: 3px 9px;
   background: rgba(251, 247, 238, 0.95);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--ink-2);
 }
@@ -4219,7 +4219,7 @@ img {
 .trust span {
   display: block;
   margin-top: 2px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -4241,6 +4241,51 @@ img {
     padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--rule);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Pack — the 28 covers, finally visible where the price is asked
+   -------------------------------------------------------------------------- */
+
+.pack-wall {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 12px);
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: clamp(22px, 3vw, 34px);
+  border-top: 1px solid var(--rule);
+}
+
+.pack-wall__item {
+  display: block;
+  border: 1px solid rgba(23, 19, 15, 0.1);
+  background: #fff;
+  box-shadow: 0 10px 20px -16px rgba(23, 19, 15, 0.55);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.pack-wall__item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 28px -16px rgba(23, 19, 15, 0.6);
+}
+
+.pack-wall__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1100px) {
+  .pack-wall {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pack-wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -4449,7 +4494,7 @@ img {
   }
 
   .hero__caption {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     gap: 2px 16px;
   }
 
@@ -4639,4 +4684,29 @@ img {
     opacity: 1;
     transform: none;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Focus — an input must never lose its ring. The three `outline: none`
+   above are for the mouse; :focus-visible puts the ring back for the keyboard.
+   -------------------------------------------------------------------------- */
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.search:focus-within,
+.rd-search:focus-within {
+  border-bottom-color: var(--ink);
+  box-shadow: 0 1px 0 0 var(--ink);
+}
+
+.rd-pageinput:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
 }

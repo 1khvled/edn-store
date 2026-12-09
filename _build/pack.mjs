@@ -59,6 +59,17 @@ const body = `
           </div>
         </aside>
       </div>
+
+      <div class="pack-wall" aria-label="Les 28 couvertures du pack">
+        ${BOOKS.map(
+          (b) => `<a class="pack-wall__item" href="livre-${b.slug}.html" aria-label="${escapeHtml(b.title)}">
+            <picture class="cover-pic">
+              <source type="image/webp" srcset="covers/${b.slug}-640.webp 640w" sizes="96px">
+              <img src="covers/${b.slug}.jpg" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" loading="lazy" decoding="async">
+            </picture>
+          </a>`
+        ).join("")}
+      </div>
     </div>
   </section>
 

@@ -974,3 +974,28 @@ body.reader.is-night .rd-tab::after {
     transition: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Focus — an input must never lose its ring. The three `outline: none`
+   above are for the mouse; :focus-visible puts the ring back for the keyboard.
+   -------------------------------------------------------------------------- */
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.search:focus-within,
+.rd-search:focus-within {
+  border-bottom-color: var(--ink);
+  box-shadow: 0 1px 0 0 var(--ink);
+}
+
+.rd-pageinput:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
