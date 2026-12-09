@@ -1,0 +1,62 @@
+{
+  "label": "ui-pass",
+  "at": "2026-12-09T23:30:29.927Z",
+  "results": {
+    "/": {
+      "fcp": 2600,
+      "lcp": 2600,
+      "cls": 0.001,
+      "tbt": 162,
+      "longTasks": 1,
+      "requests": 13,
+      "kb": 873,
+      "kbImg": 239,
+      "kbFont": 216,
+      "kbJs": 331,
+      "lcpEl": "h1.display",
+      "wall": 8004
+    },
+    "/catalogue.html": {
+      "fcp": 1660,
+      "lcp": 1660,
+      "cls": 0,
+      "tbt": 63,
+      "longTasks": 2,
+      "requests": 7,
+      "kb": 396,
+      "kbImg": 104,
+      "kbFont": 194,
+      "kbJs": 18,
+      "lcpEl": "h1.display",
+      "wall": 5065
+    },
+    "/livre-04-cardiologie.html": {
+      "fcp": 1724,
+      "lcp": 1740,
+      "cls": 0.001,
+      "tbt": 20,
+      "longTasks": 1,
+      "requests": 7,
+      "kb": 373,
+      "kbImg": 81,
+      "kbFont": 194,
+      "kbJs": 18,
+      "lcpEl": "h1.display",
+      "wall": 4997
+    },
+    "/livre-01-lca.html": {
+      "fcp": 1696,
+      "lcp": 1796,
+      "cls": 0,
+      "tbt": 46,
+      "longTasks": 2,
+      "requests": 7,
+      "kb": 379,
+      "kbImg": 87,
+      "kbFont": 194,
+      "kbJs": 18,
+      "lcpEl": "h1.display",
+      "wall": 4889
+    }
+  }
+}

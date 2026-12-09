@@ -58,6 +58,9 @@ const body = `
       <button class="rd-icon" type="button" data-rd-search aria-label="Rechercher dans le texte">
         ${icon("search")}
       </button>
+      <button class="rd-icon rd-night-toggle" type="button" data-rd-night aria-label="Mode nuit" aria-pressed="false" title="Mode nuit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button class="rd-icon" type="button" data-rd-fullscreen aria-label="Plein écran">
         ${icon("expand")}
       </button>

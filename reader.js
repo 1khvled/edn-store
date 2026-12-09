@@ -910,3 +910,30 @@
       if (loading) loading.classList.remove("is-hidden");
     });
 })();
+
+/* --------------------------------------------------------------------------
+   Mode nuit du lecteur
+   -------------------------------------------------------------------------- */
+(() => {
+  const btn = document.querySelector("[data-rd-night]");
+  if (!btn) return;
+  const KEY = "edn:reader:night";
+
+  const apply = (on) => {
+    document.body.classList.toggle("is-night", on);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.title = on ? "Mode jour" : "Mode nuit";
+    btn.setAttribute("aria-label", on ? "Passer en mode jour" : "Passer en mode nuit");
+  };
+
+  let on = false;
+  try { on = localStorage.getItem(KEY) === "1"; } catch (err) {}
+  apply(on);
+
+  btn.addEventListener("click", () => {
+    on = !document.body.classList.contains("is-night");
+    apply(on);
+    try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (err) {}
+  });
+})();
+

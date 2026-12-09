@@ -404,3 +404,96 @@
   update();
 })();
 
+/* --------------------------------------------------------------------------
+   Polish runtime — image fade-in, hero parallax
+   -------------------------------------------------------------------------- */
+(() => {
+  /* fade in only the images that are still loading, so a JS failure can
+     never leave a blank page */
+  /* only below-the-fold images: fading the hero would delay the LCP by the
+     length of the transition (measured: 2.08 s -> 2.6 s) */
+  document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+    if (img.complete) return;
+    img.classList.add("is-loading");
+    const done = () => img.classList.remove("is-loading");
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  });
+
+  const stack = document.querySelector(".hero__stack");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!stack || reduce.matches) return;
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY;
+    if (y > 900) return;
+    stack.style.transform = "translate3d(0," + (y * 0.06).toFixed(1) + "px,0)";
+  };
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+})();
+
+
+/* --------------------------------------------------------------------------
+   À l'intérieur — swap the three pages when a tome tab is chosen
+   -------------------------------------------------------------------------- */
+(() => {
+  const stage = document.querySelector("[data-lookstage]");
+  const tabs = [...document.querySelectorAll("[data-lookbook]")];
+  if (!stage || !tabs.length) return;
+
+  const pages = [...stage.querySelectorAll("[data-lookpage]")];
+  const cta = document.querySelector("[data-lookcta]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const titles = new Map(
+    tabs.map((t) => [t.dataset.lookbook, t.querySelector(".lookhome__tab-t").textContent.trim()])
+  );
+
+  const apply = (slug) => {
+    pages.forEach((a) => {
+      const n = a.dataset.lookpage;
+      const img = a.querySelector("img");
+      img.src = "previews/pages/" + slug + "-" + n + ".webp";
+      img.alt = "Page " + n + " du " + (titles.get(slug) || slug);
+      a.href = "reader.html?book=" + slug + "&p=" + n;
+      a.dataset.book = slug;
+    });
+    if (cta) {
+      cta.href = "reader.html?book=" + slug;
+      cta.dataset.book = slug;
+    }
+    stage.classList.remove("is-swapping");
+  };
+
+  const select = (slug, focus) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.lookbook === slug;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    if (reduce) { apply(slug); return; }
+    stage.classList.add("is-swapping");
+    setTimeout(() => apply(slug), 180);
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => select(tab.dataset.lookbook));
+    tab.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(tab);
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        select(next.dataset.lookbook, true);
+      }
+    });
+  });
+})();
+
+

@@ -41,3 +41,24 @@ copie de travail. Données brutes : `_perf/before.json`, `_perf/after.json`.
 Les octets de police n'apparaissent pas dans « avant » (`transferSize` = 0
 pour une ressource cross-origin sans `Timing-Allow-Origin`). Le total réel
 est donc ≈ identique ; le gain est en **allers-retours**, pas en octets.
+
+## Passe UI du 10 décembre 2026 — effet sur le LCP
+
+A/B alterné, 5 passages par version, même profil (390 × 844, DPR 3, CPU ×4,
+Slow 4G, cache désactivé), homepage contre un worktree de `HEAD` :
+
+| version | LCP (5 mesures) | médiane |
+|---|---|---|
+| `HEAD` (avant la passe UI) | 2396, 2388, 2340, 2420, 2176 | **2388 ms** |
+| copie de travail (après) | 2176, 2164, 2444, 2224, 2176 | **2176 ms** |
+
+Écart : **−212 ms**. La variance entre passages est de l'ordre de 300 ms :
+c'est pour cela que la comparaison est alternée et répétée, pas ponctuelle.
+
+Deux optimisations testées puis **retirées** parce que mesurées plus lentes :
+
+- précharger l'image de couverture du hero (`rel=preload as=image`) :
+  médiane 2304 ms contre 2160 ms sans ;
+- faire apparaître toutes les images en fondu : le hero, qui est l'élément
+  LCP, attendait la fin de la transition. Le fondu ne s'applique plus
+  qu'aux images `loading="lazy"`.

@@ -799,6 +799,52 @@ body.reader::after {
 }
 
 
+
+/* --------------------------------------------------------------------------
+   Mode nuit — the chrome goes dark, the page stays paper
+   -------------------------------------------------------------------------- */
+
+body.reader.is-night {
+  --paper: #16130f;
+  --paper-2: #100e0b;
+  --paper-3: #221d17;
+  --cream: #16130f;
+  --ink: #efe8dc;
+  --ink-2: #d3c9ba;
+  --ink-3: #9d9284;
+  --ink-4: #7d7365;
+  --rule: #332c25;
+  --rule-dark: #453c32;
+  --oxblood: #c98585;
+  --forest: #9fc0a4;
+  background: var(--paper-2);
+}
+
+body.reader.is-night .rd-stage {
+  background: #0b0a09;
+}
+
+body.reader.is-night .rd-page {
+  box-shadow: 0 20px 46px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+body.reader.is-night .rd-page canvas {
+  filter: brightness(0.94) contrast(1.02);
+}
+
+body.reader.is-night .rd-thumb__frame {
+  background: #f7f4ee;
+}
+
+body.reader.is-night .rd-night-toggle {
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+body.reader.is-night .rd-tab::after {
+  background: var(--oxblood);
+}
+
 /* --------------------------------------------------------------------------
    End of extract — the one moment the reader is inside the book
    -------------------------------------------------------------------------- */

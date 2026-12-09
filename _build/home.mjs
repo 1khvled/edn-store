@@ -65,6 +65,12 @@ const row = (b) => {
   </a>`;
 };
 
+/* trois tomes pour la section « À l'intérieur » : un transversal, un
+   clinique, une spécialité lourde */
+const lookBooks = ["01-lca", "04-cardiologie", "26-gynecologie"]
+  .map((slug) => BOOKS.find((b) => b.slug === slug))
+  .filter(Boolean);
+
 const shelf = BOOKS.map(
   (b) => `<a class="shelf__item" href="livre-${b.slug}.html">
     <span class="shelf__cover"><picture class="cover-pic"><source type="image/webp" srcset="${cover(b).replace(/\.jpg$/, "")}-640.webp 640w, ${cover(b).replace(/\.jpg$/, "")}-960.webp 960w" sizes="(min-width: 900px) 200px, 150px"><img src="${cover(b)}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" loading="lazy" decoding="async"></picture></span>
@@ -190,10 +196,50 @@ const body = `
     </div>
   </section>
 
+
+  <section class="section lookhome" id="interieur">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">04</span> À l'intérieur</p>
+        <h2 class="h2">Ouvrez un tome, page par page.</h2>
+        <p class="lede">Les premières pages, telles qu'elles sont composées : présentation du référentiel, table des matières, début du cours. Cliquez pour lire en grand.</p>
+      </div>
+
+      <div class="lookhome__tabs" role="tablist" aria-label="Choisir un tome à feuilleter">
+        ${lookBooks
+          .map(
+            (b, i) => `<button class="lookhome__tab${i === 0 ? " is-active" : ""}" type="button" role="tab"
+              aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"
+              data-lookbook="${b.slug}">
+              <span class="lookhome__tab-n">${pad(b.n)}</span>
+              <span class="lookhome__tab-t">${escapeHtml(b.title)}</span>
+            </button>`
+          )
+          .join("")}
+      </div>
+
+      <div class="lookhome__stage" data-lookstage>
+        ${[1, 2, 3]
+          .map(
+            (n) => `<a class="lookhome__page" href="${readerUrl(lookBooks[0])}&p=${n}" data-lookpage="${n}" data-track="extract_open" data-book="${lookBooks[0].slug}">
+              <img src="previews/pages/${lookBooks[0].slug}-${n}.webp" alt="Page ${n} du ${escapeHtml(lookBooks[0].title)}" width="560" height="792" loading="lazy" decoding="async">
+              <span class="lookhome__num">p. ${n}</span>
+            </a>`
+          )
+          .join("")}
+      </div>
+
+      <div class="section__foot">
+        <a class="btn btn--sm" href="${readerUrl(lookBooks[0])}" data-track="extract_open" data-lookcta>Lire les 8 pages ${icon("arrow")}</a>
+        <a class="link-arrow" href="catalogue.html">Les 28 tomes ${icon("arrow")}</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="index">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">04</span> L'index général</p>
+        <p class="eyebrow"><span class="eyebrow__num">05</span> L'index général</p>
         <h2 class="h2">Tout le programme, en une table.</h2>
         <p class="lede">Le prix de chaque volume, son nombre de pages et son Collège de référence. Cliquez pour ouvrir l'extrait.</p>
       </div>
@@ -215,7 +261,7 @@ const body = `
   <section class="section" id="methode">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">05</span> La fabrique</p>
+        <p class="eyebrow"><span class="eyebrow__num">06</span> La fabrique</p>
         <h2 class="h2">Ce qui distingue cette édition.</h2>
         <p class="lede">Pas un assemblage de fichiers. Un travail de composition, mesuré volume par volume.</p>
       </div>
