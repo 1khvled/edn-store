@@ -7,6 +7,7 @@ import "./catalogue.mjs";
 import "./book-pages.mjs";
 import "./guides.mjs";
 import "./why-pack.mjs";
+import "./bilan.mjs";
 import "./pack.mjs";
 import "./gratuit.mjs";
 import "./qcm.mjs";

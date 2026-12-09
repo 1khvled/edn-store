@@ -162,7 +162,7 @@ export function icon(name) {
   return ICONS[name] || "";
 }
 
-export function head({ title, description, canonical, extraCss = "", schema = "", bodyClass = "" }) {
+export function head({ title, description, canonical, extraCss = "", schema = "", bodyClass = "", robots = "index, follow" }) {
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -171,7 +171,7 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="author" content="EDN — Référence médicale">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="${robots}">
   <meta name="theme-color" content="#f4f0e7">
   <link rel="canonical" href="${SITE}${canonical}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -354,8 +354,8 @@ export function footer() {
 </footer>`;
 }
 
-export function page({ title, description, canonical, active, body, extraCss = "", extraHead = "", schema = "", bodyClass = "" }) {
-  return `${head({ title, description, canonical, extraCss, schema, bodyClass })}
+export function page({ title, description, canonical, active, body, extraCss = "", extraHead = "", schema = "", bodyClass = "", robots }) {
+  return `${head({ title, description, canonical, extraCss, schema, bodyClass, robots })}
 ${header(active)}
 ${body}
 ${footer()}

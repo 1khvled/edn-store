@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilan local du tunnel | EDN</title>
+  <meta name="description" content="Lecture locale des événements du tunnel : pages vues, clics d&#39;achat, extraits ouverts. Export CSV/JSON.">
+  <meta name="author" content="EDN — Référence médicale">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://edn-store.vercel.app/bilan">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="covers/01-lca.jpg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EDN — Référence médicale">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://edn-store.vercel.app/bilan">
+  <meta property="og:title" content="Bilan local du tunnel | EDN">
+  <meta property="og:description" content="Lecture locale des événements du tunnel : pages vues, clics d&#39;achat, extraits ouverts. Export CSV/JSON.">
+  <meta property="og:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bilan local du tunnel | EDN">
+  <meta name="twitter:description" content="Lecture locale des événements du tunnel : pages vues, clics d&#39;achat, extraits ouverts. Export CSV/JSON.">
+  <meta name="twitter:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
+
+  <!-- Les trois familles sont hébergées ici, et leurs @font-face sont
+       inlinés : plus de DNS vers fonts.gstatic.com, plus de requête CSS
+       bloquante pour les polices. Les woff2 se chargent en swap. -->
+  <style>@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-italic-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-italic-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-normal-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-normal-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/inter-tight-normal-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/inter-tight-normal-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-italic-300_500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-italic-300_500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-normal-300_500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/newsreader-normal-300_500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Deux compteurs, un seul point d'entrée.
+       1. Vercel Web Analytics (window.va) : inerte tant qu'il n'est pas
+          activé dans le dashboard.
+       2. Un journal local (localStorage) qui compte les mêmes événements
+          sur l'appareil du visiteur, pour pouvoir lire le tunnel sans
+          backend : window.ednReport() dans la console, ou window.ednEvents()
+          pour le détail. Plafonné à 300 lignes. */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+
+    (function () {
+      var KEY = "edn:events";
+      function log(name, book) {
+        try {
+          var list = JSON.parse(localStorage.getItem(KEY) || "[]");
+          list.push({ t: Date.now(), n: name, b: book || "", p: location.pathname });
+          if (list.length > 300) list = list.slice(-300);
+          localStorage.setItem(KEY, JSON.stringify(list));
+        } catch (err) {}
+      }
+      window.ednEvents = function () {
+        try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (err) { return []; }
+      };
+      window.ednReport = function () {
+        var out = {}, list = window.ednEvents();
+        for (var i = 0; i < list.length; i++) out[list[i].n] = (out[list[i].n] || 0) + 1;
+        return { since: list.length ? new Date(list[0].t).toISOString() : null, total: list.length, counts: out };
+      };
+
+      log("view", "");
+
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest && e.target.closest("[data-track], a[href]");
+        if (!el) return;
+        var name = el.getAttribute("data-track");
+        var href = el.getAttribute("href") || "";
+        if (!name) {
+          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          else if (href.indexOf("reader.html") > -1) name = "extract_open";
+          else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
+          else return;
+        }
+        var book = el.getAttribute("data-book") || "";
+        log(name, book);
+        try {
+          window.va("event", { name: name, data: { book: book } });
+        } catch (err) {}
+      }, true);
+    })();
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  
+  
+</head>
+<body class="bilan">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="masthead" data-masthead>
+  <div class="masthead__inner">
+    <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale, accueil">
+      <span class="wordmark__mark">EDN</span>
+      <span class="wordmark__sub">Référence<br>médicale</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__link" href="catalogue.html">La collection</a><a class="nav__link" href="reader.html?book=01-lca">Le lecteur</a><a class="nav__link" href="qcm.html">Questions</a><a class="nav__link" href="guides.html">Guides</a><a class="nav__link" href="gratuit.html">Extraits offerts</a>
+      <a class="nav__cta" href="pack.html">Le pack — 79 €</a>
+    </nav>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="drawer">
+      <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+      <span data-menu-label>Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-drawer aria-hidden="true">
+  <nav class="drawer__links" aria-label="Navigation mobile">
+    <a class="drawer__link" href="catalogue.html"><span>01</span>La collection</a><a class="drawer__link" href="reader.html?book=01-lca"><span>02</span>Le lecteur</a><a class="drawer__link" href="qcm.html"><span>03</span>Questions</a><a class="drawer__link" href="guides.html"><span>04</span>Guides</a><a class="drawer__link" href="gratuit.html"><span>05</span>Extraits offerts</a>
+  </nav>
+  <div class="drawer__foot">
+    <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="caption">28 volumes · 10 490 pages · Word, PDF, ePub</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__num">Bilan</span> Local · non indexé</p>
+      <h1 class="display display--md">Ce que ce navigateur a vu.</h1>
+      <p class="lede page-hero__lede">Chaque page vue et chaque clic du tunnel sont journalisés dans ce navigateur (<code>localStorage</code>, 300 lignes). Rien ne part sur un serveur. Exportez ce qu'il contient, ou activez Vercel Analytics pour le trafic réel.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <div class="bilan-toolbar">
+        <p class="bilan-when" data-bilan-when>—</p>
+        <div class="bilan-actions">
+          <button class="btn btn--sm" type="button" data-export="csv">Exporter en CSV</button>
+          <button class="link-arrow" type="button" data-export="json">JSON</button>
+          <button class="link-arrow" type="button" data-clear>Effacer</button>
+        </div>
+      </div>
+
+      <div class="bilan-grid" data-bilan-counts></div>
+
+      <div class="bilan-cols">
+        <div>
+          <h2 class="h3">Par tome</h2>
+          <ol class="bilan-list" data-bilan-books></ol>
+        </div>
+        <div>
+          <h2 class="h3">Par page</h2>
+          <ol class="bilan-list" data-bilan-paths></ol>
+        </div>
+      </div>
+
+      <h2 class="h3 bilan-last">Derniers événements</h2>
+      <div class="bilan-table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Date</th><th>Événement</th><th>Tome</th><th>Page</th></tr></thead>
+          <tbody data-bilan-events></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">Boutique</span> Audit Gumroad</p>
+        <h2 class="h2">Ce que la boutique en ligne dit vraiment.</h2>
+        <p class="lede">Prix affiché, date de mise à jour, publication : ce que l'API publique expose, comparé aux PDF recomposés de <code>book/pdf</code>.</p>
+      </div>
+      <div class="bilan-grid bilan-grid--audit">
+      <div class="bilan-stat"><b>23</b><span>produits vérifiés</span></div>
+      <div class="bilan-stat is-warn"><b>22</b><span>prix différents du site</span></div>
+      <div class="bilan-stat is-warn"><b>23</b><span>fichiers antérieurs au PDF</span></div>
+      <div class="bilan-stat is-warn"><b>23</b><span>produits non publiés</span></div>
+    </div>
+    <p class="bilan-note">Audit du 2026-12-09 — <code>node _build/verify-gumroad.mjs</code>. Détail : <code>_audit/gumroad.json</code>. L'API publique de Gumroad n'expose pas la taille des fichiers : la détection porte sur la date de mise à jour et le prix.</p>
+      <div class="section__foot">
+        <a class="link-arrow" href="pourquoi-le-pack.html">La comparaison des prix <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="link-arrow" href="index.html">Retour à l'accueil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale">
+          <span class="wordmark__mark">EDN</span>
+          <span class="wordmark__sub">Référence<br>médicale</span>
+        </a>
+        <p class="footer__pitch">Les 28 référentiels des Collèges, composés comme un livre. Lecture en ligne, fichiers Word, PDF et ePub.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Collection</h3>
+        <ul>
+          <li><a href="catalogue.html">Les 28 volumes</a></li>
+          <li><a href="reader.html?book=01-lca">Le lecteur</a></li>
+          <li><a href="gratuit.html">Extraits offerts</a></li>
+          <li><a href="qcm.html">Questions corrigées</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Édition</h3>
+        <ul>
+          <li><a href="pack.html">Le pack intégral</a></li>
+          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html#questions">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="https://edgettrading.gumroad.com" target="_blank" rel="noopener noreferrer">Une question ? Gumroad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://edgettrading.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer">Programme affilié <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="reader.html">Ouvrir le lecteur</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__capture">
+      <p><b>Le guide des 15 stations ECOS 2026</b> est offert — déroulé, points éliminatoires, grille.</p>
+      <a class="link-arrow" href="https://edgettrading.gumroad.com" target="_blank" rel="noopener noreferrer" data-track="newsletter">Recevoir le guide ECOS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="footer__mark" aria-hidden="true">EDN</div>
+    <div class="footer__bottom">
+      <span>© 2026 EDN — Référence médicale. Collection indépendante, conforme aux référentiels des Collèges R2C 2026.</span>
+      <span>Édition 2026 · R2C / ECOS · <a href="pack.html">79 €</a></span>
+    </div>
+  </div>
+</footer>
+<script src="bilan.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
