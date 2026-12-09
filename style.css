@@ -2490,6 +2490,51 @@ body.menu-open {
   color: var(--ink-3);
 }
 
+
+.quiz__summary-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin: 30px 0 6px;
+  padding: 22px 24px;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.quiz__summary-cta-title {
+  font-family: var(--serif-display);
+  font-size: 1.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.quiz__summary-cta-text {
+  margin-top: 6px;
+  max-width: 52ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #d8ccbc;
+}
+
+.quiz__summary-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.quiz__summary-cta .btn {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
+
+.quiz__summary-cta .link-arrow {
+  color: #e8ddcd;
+}
+
 .quiz__summary-text {
   max-width: 56ch;
   margin-top: 18px;

@@ -198,6 +198,16 @@
               ? "Les bases sont là. Reprenez les corrections des questions ratées avant de passer à une autre spécialité."
               : "La série mérite d'être refaite : lisez chaque correction, puis recommencez sans regarder les réponses."
         }</p>
+        <div class="quiz__summary-cta">
+          <div>
+            <p class="quiz__summary-cta-title">La banque complète est dans le pack.</p>
+            <p class="quiz__summary-cta-text">100 QCM corrigés, les 28 tomes, le carnet d'erreurs et le guide des 15 stations ECOS — 79 €, une fois.</p>
+          </div>
+          <div class="quiz__summary-cta-actions">
+            <a class="btn btn--sm" href="pack.html" data-track="cta_pack">Voir le pack — 79 €</a>
+            <a class="link-arrow" href="catalogue.html">Les 28 tomes</a>
+          </div>
+        </div>
         <div class="quiz__actions">
           <button class="btn" type="button" data-restart>Recommencer la série</button>
           <button class="link-arrow" type="button" data-all>Revenir à toutes les questions</button>
