@@ -33,6 +33,7 @@ const body = `
       <p class="eyebrow"><span class="eyebrow__num">Bilan</span> Local · non indexé</p>
       <h1 class="display display--md">Ce que ce navigateur a vu.</h1>
       <p class="lede page-hero__lede">Chaque page vue et chaque clic du tunnel sont journalisés dans ce navigateur (<code>localStorage</code>, 300 lignes). Rien ne part sur un serveur. Exportez ce qu'il contient, ou activez Vercel Analytics pour le trafic réel.</p>
+      <p class="bilan-note bilan-limit">Ce journal ne voit que ce navigateur : ni les visites faites sur un autre appareil, ni les achats finalisés chez Gumroad, ni les événements effacés ou au-delà des 300 lignes conservées.</p>
     </div>
   </section>
 
@@ -42,6 +43,7 @@ const body = `
         <p class="bilan-when" data-bilan-when>—</p>
         <div class="bilan-actions">
           <button class="btn btn--sm" type="button" data-export="csv">Exporter en CSV</button>
+          <button class="link-arrow" type="button" data-copy-report>Copier le rapport</button>
           <button class="link-arrow" type="button" data-export="json">JSON</button>
           <button class="link-arrow" type="button" data-clear>Effacer</button>
         </div>

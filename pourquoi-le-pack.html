@@ -20,6 +20,7 @@
   <meta property="og:title" content="Pourquoi le pack : 489,80 € à l&#39;unité contre 79 € | EDN">
   <meta property="og:description" content="Les 28 référentiels des Collèges coûtent 489,80 € achetés à l&#39;unité. Le pack les réunit pour 79 €, soit 84 % d&#39;économie : inventaire complet, page par page.">
   <meta property="og:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
+  <meta property="og:image:alt" content="Couverture — LCA, Lecture critique d’article">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pourquoi le pack : 489,80 € à l&#39;unité contre 79 € | EDN">
   <meta name="twitter:description" content="Les 28 référentiels des Collèges coûtent 489,80 € achetés à l&#39;unité. Le pack les réunit pour 79 €, soit 84 % d&#39;économie : inventaire complet, page par page.">
@@ -119,6 +120,7 @@
 }
 </style>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-extra.css">
   <script>
     /* Deux compteurs, un seul point d'entrée.
        1. Vercel Web Analytics (window.va) : inerte tant qu'il n'est pas
@@ -172,6 +174,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Le pack des 28 référentiels EDN — édition 2026","description":"Les 28 référentiels des Collèges pour les EDN et les ECOS : 10 490 pages, 8 141 tableaux, en Word, PDF et ePub.","image":"https://edn-store.vercel.app/covers/01-lca.jpg","brand":{"@type":"Brand","name":"EDN — Référence médicale"},"category":"Révision médicale","offers":{"@type":"Offer","price":"79.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://edgettrading.gumroad.com/l/ycfkfa","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"FR","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30}},"isRelatedTo":[{"@type":"Book","name":"LCA - Lecture Critique d'Article","url":"https://edn-store.vercel.app/livre-01-lca"},{"@type":"Book","name":"Neurologie","url":"https://edn-store.vercel.app/livre-02-neurologie"},{"@type":"Book","name":"Infectiologie","url":"https://edn-store.vercel.app/livre-03-infectiologie"},{"@type":"Book","name":"Cardiologie","url":"https://edn-store.vercel.app/livre-04-cardiologie"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi 79 € et pas moins ?","acceptedAnswer":{"@type":"Answer","text":"Parce que c'est le prix de onze tomes vendus séparément, pour vingt-huit. Le contenu n'est pas une sélection : 28 référentiels, 10 490 pages, 8 141 tableaux. Le prix bas vient du volume et de la vente directe, pas d'un contenu réduit."}},{"@type":"Question","name":"Puis-je acheter un seul tome ?","acceptedAnswer":{"@type":"Answer","text":"Oui — 20 tomes sont vendus à l'unité, de 14,99 € à 34,99 € selon le volume. Les 6 autres n'existent que dans le pack, et les tomes 01 et 02 sont offerts."}},{"@type":"Question","name":"Les fichiers restent-ils à moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Un paiement unique, pas d'abonnement ni de renouvellement. Vous recevez Word, PDF et ePub, et les fichiers restent téléchargeables depuis Gumroad."}},{"@type":"Question","name":"Et si le contenu ne me convient pas ?","acceptedAnswer":{"@type":"Answer","text":"Remboursement sous 30 jours par Gumroad si le contenu ne correspond pas à la description. Les extraits de huit pages existent précisément pour éviter ce cas : vous lisez avant d'acheter."}},{"@type":"Question","name":"Le pack est-il mis à jour ?","acceptedAnswer":{"@type":"Answer","text":"L'édition 2026 est la version vendue. Les corrections de composition sont apportées aux fichiers sans surcoût ; un nouveau millésime ferait l'objet d'une nouvelle édition."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Le pack","item":"https://edn-store.vercel.app/pack"},{"@type":"ListItem","position":3,"name":"Pourquoi le pack","item":"https://edn-store.vercel.app/pourquoi-le-pack"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg","sameAs":["https://edgettrading.gumroad.com"]}</script>
 </head>
 <body class="compare">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -441,6 +444,27 @@
           </tfoot>
         </table>
       </div>
+      <p class="cmp-total">
+        <b>20 tomes vendus à l’unité = 489,80 €</b><span class="cmp-total__sep" aria-hidden="true"> · </span>6 tomes au pack<span class="cmp-total__sep" aria-hidden="true"> · </span>2 offerts
+        <span class="cmp-total__sum">(20 + 6 + 2 = 28 tomes)</span>
+      </p>
+
+      <div class="cmp-pertome" role="radiogroup" aria-label="Ce que vous payez au tome">
+        <p class="cmp-pertome__title">Ce que vous payez au tome</p>
+        <input class="cmp-pertome__input" type="radio" name="cmp-pertome" id="cmp-pertome-solo" checked>
+        <input class="cmp-pertome__input" type="radio" name="cmp-pertome" id="cmp-pertome-pack">
+        <div class="cmp-pertome__selector">
+          <label for="cmp-pertome-solo">À l’unité — 24,49 € / tome</label>
+          <label for="cmp-pertome-pack">Avec le pack — 2,82 € / tome</label>
+        </div>
+        <p class="cmp-pertome__detail cmp-pertome__detail--solo"><b>24,49 €</b> par tome vendu à l’unité : 489,80 € ÷ 20 tomes, le prix moyen du tableau ci-dessus.</p>
+        <p class="cmp-pertome__detail cmp-pertome__detail--pack"><b>2,82 €</b> par tome avec le pack : 79 € ÷ 28 tomes, les 6 tomes au pack et les 2 offerts inclus.</p>
+        <div class="cmp-pertome__track" aria-hidden="true">
+          <span class="cmp-pertome__bar cmp-pertome__bar--solo"></span>
+          <span class="cmp-pertome__bar cmp-pertome__bar--pack" style="width:11.5%"></span>
+        </div>
+      </div>
+
       <p class="cmp-note">Prix à l'unité constatés sur la boutique. Les tomes marqués « offert » ou « au pack » ne sont pas vendus séparément.</p>
     </div>
   </section>
@@ -484,7 +508,10 @@
     </details></div>
       <div class="cmp-final">
         <p><b>28 tomes, 10 490 pages, 79 €.</b> Un paiement, trois formats, trente jours pour changer d'avis.</p>
-        <a class="btn" href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="cmp-final__action">
+          <p class="cmp-guarantee">Garantie 30 jours : remboursement par Gumroad si le contenu ne correspond pas à la description.</p>
+          <a class="btn" href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </div>
   </section>

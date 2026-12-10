@@ -21,6 +21,10 @@
     correct: 0,
     answeredCount: 0,
     lastCorrect: false,
+    scored: new Set(),
+    requeued: new Set(),
+    times: [],
+    questionStartedAt: 0,
   };
 
   const escapeHtml = (value) =>
@@ -54,12 +58,21 @@
     if (scoreEl) scoreEl.textContent = String(state.correct);
   }
 
+  function formatDuration(ms) {
+    const seconds = Math.round(ms / 1000);
+    if (seconds < 60) return `${seconds} s`;
+    const minutes = Math.floor(seconds / 60);
+    const rest = seconds % 60;
+    return rest ? `${minutes} min ${String(rest).padStart(2, "0")} s` : `${minutes} min`;
+  }
+
   function render() {
     const q = current();
     if (!q) {
       renderSummary();
       return;
     }
+    state.questionStartedAt = Date.now();
 
     const options = q.choices
       .map(
@@ -130,9 +143,16 @@
       expected.size === state.selected.size && [...expected].every((id) => state.selected.has(id));
 
     state.answered = true;
-    state.answeredCount += 1;
     state.lastCorrect = exact;
-    if (exact) state.correct += 1;
+    /* Rejeu après « Revoir » : ni score ni temps ne sont comptés une seconde fois. */
+    if (!state.scored.has(q)) {
+      state.scored.add(q);
+      state.answeredCount += 1;
+      if (exact) state.correct += 1;
+      if (state.questionStartedAt) {
+        state.times.push(Math.max(0, Date.now() - state.questionStartedAt));
+      }
+    }
 
     body.querySelectorAll("[data-choice]").forEach((btn) => {
       const id = btn.dataset.choice;
@@ -165,6 +185,15 @@
          finishes the explanation, then advances — not the other way round. */
       const actions = body.querySelector(".quiz__actions");
       if (actions) answer.appendChild(actions);
+      if (actions && validate && !state.requeued.has(q)) {
+        const review = document.createElement("button");
+        review.type = "button";
+        review.className = "btn btn--ghost";
+        review.dataset.review = "";
+        review.textContent = "Revoir cette question";
+        review.addEventListener("click", requeueCurrent);
+        actions.insertBefore(review, validate);
+      }
       answer.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
 
@@ -184,14 +213,35 @@
     body.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
+  function requeueCurrent() {
+    const q = current();
+    if (!q || state.requeued.has(q)) {
+      next();
+      return;
+    }
+    state.requeued.add(q);
+    if (state.index < state.list.length - 1) {
+      state.list.splice(state.index, 1);
+      state.list.push(q);
+    }
+    state.selected = new Set();
+    state.answered = false;
+    state.lastCorrect = false;
+    render();
+    body.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
   function renderSummary() {
     const answered = state.answeredCount;
     const pct = answered ? Math.round((state.correct / answered) * 100) : 0;
+    const averageMs = state.times.length
+      ? state.times.reduce((sum, ms) => sum + ms, 0) / state.times.length
+      : null;
     body.innerHTML = `
       <div class="quiz__summary">
         <p class="eyebrow">Bilan de la série</p>
         <p class="quiz__summary-score"><b>${state.correct}</b><span>/ ${answered}</span></p>
-        <p class="quiz__summary-text">${answered} question${answered > 1 ? "s" : ""} traitée${answered > 1 ? "s" : ""}, ${pct} % de réponses justes. ${
+        <p class="quiz__summary-text">${answered} question${answered > 1 ? "s" : ""} traitée${answered > 1 ? "s" : ""}, ${pct} % de réponses justes. Temps moyen par question : ${averageMs === null ? "—" : formatDuration(averageMs)}. ${
           pct >= 80
             ? "La série est solide. Changez de spécialité pour vérifier que la mémoire tient."
             : pct >= 50
@@ -235,6 +285,11 @@
     state.answered = false;
     state.correct = 0;
     state.answeredCount = 0;
+    state.lastCorrect = false;
+    state.scored = new Set();
+    state.requeued = new Set();
+    state.times = [];
+    state.questionStartedAt = 0;
 
     filters.forEach((btn) =>
       btn.classList.toggle("is-active", btn.dataset.specialty === specialty)
@@ -264,6 +319,7 @@
     }
 
     if (e.key === "Enter") {
+      if (e.target?.closest?.("[data-review]")) return;
       const validate = body.querySelector("[data-validate]");
       if (validate && !validate.disabled) {
         e.preventDefault();

@@ -34,6 +34,29 @@ const SAVING = Math.round((1 - 79 / SOLO_VALUE) * 100);
 const buyUrl = (b) => (isPackOnly(b) ? PACK_URL : b.gumroad_url);
 const priceLabel = (b) => (isFree(b) ? "Offert" : eur(b.price));
 
+/* The pack price split over the 28 volumes — the figure that makes the
+ * solo price legible right under it, in the buy column. */
+const packPerTome = () =>
+  `<p class="book-buy__per-tome">soit <b>${eur(79 / 28)}</b> le tome sur 28 dans le pack</p>`;
+const comparePackLink = () =>
+  `<a class="link-arrow book-buy__compare" href="pourquoi-le-pack.html">Comparer avec le pack ${icon("arrow")}</a>`;
+
+function tomeSummary(b, college) {
+  const collegeLine = college
+    ? /^collège/i.test(college)
+      ? college
+      : "Collège — " + college
+    : "";
+  return `<div class="book-buy__summary">
+        <p class="book-buy__summary-title">Ce tome en 3 lignes</p>
+        <ul class="book-buy__summary-list">
+          <li><b>${b.pages.toLocaleString("fr-FR")} pages</b></li>
+          ${collegeLine ? `<li>${escapeHtml(collegeLine)}</li>` : ""}
+          <li>Word · PDF · ePub</li>
+        </ul>
+      </div>`;
+}
+
 function chaptersBlock(b) {
   const list = chaptersOf(b, 12);
   if (!list.length) {
@@ -66,26 +89,31 @@ function ctaBlock(b) {
   if (isFree(b)) {
     return `
       <div class="book-buy__price"><b>Offert</b><span>tome complet · ${b.pages.toLocaleString("fr-FR")} pages</span></div>
+      ${packPerTome()}
       <a class="btn book-buy__cta" href="${b.free_pdf || b.free_download_url}" download data-track="free_download" data-book="${b.slug}">Télécharger le PDF complet ${icon("arrow")}</a>
       ${trustRow({ refund: false })}
       <p class="book-buy__note">Le tome entier — pas un extrait — sans inscription ni carte bancaire. Word éditable et ePub disponibles aussi.</p>
       ${b.free_pdf ? `<a class="link-arrow book-buy__second" href="${b.free_download_url}" download>Télécharger le Word</a>` : ""}
       <a class="link-arrow book-buy__second" href="${readerUrl(b)}">Lire l'extrait en ligne ${icon("arrow")}</a>
       <div class="book-buy__pack">
-        <p>Les 26 autres tomes, <b>79 €</b> au lieu de ${eur(SOLO_VALUE)}</p>
+        <p>Le pack des 28 tomes, <b>79 €</b> — au lieu de ${eur(SOLO_VALUE)} à l'unité</p>
         <a class="link-arrow" href="pack.html" data-track="cta_pack" data-book="${b.slug}">Voir le pack — ${SAVING} % d'économie ${icon("arrow")}</a>
+      ${comparePackLink()}
       <a class="link-arrow book-buy__calc" href="pourquoi-le-pack.html">Le calcul, tome par tome ${icon("arrow")}</a>
       </div>`;
   }
   if (isPackOnly(b)) {
     return `
       <div class="book-buy__price"><b>79 €</b><span>les 28 tomes</span></div>
+      ${packPerTome()}
       <a class="btn book-buy__cta" href="${PACK_URL}" target="_blank" rel="noopener noreferrer" data-track="cta_pack" data-book="${b.slug}">Acheter le pack ${icon("arrow")}</a>
       <p class="book-buy__note">Ce tome n'est pas vendu séparément. Il est inclus dans le pack des 28, avec les deux tomes offerts et les outils de révision.</p>
-      <a class="link-arrow book-buy__second" href="${readerUrl(b)}">Lire l'extrait en ligne ${icon("arrow")}</a>`;
+      <a class="link-arrow book-buy__second" href="${readerUrl(b)}">Lire l'extrait en ligne ${icon("arrow")}</a>
+      ${comparePackLink()}`;
   }
   return `
     <div class="book-buy__price"><b>${priceLabel(b)}</b><span>le tome</span></div>
+    ${packPerTome()}
     <a class="btn book-buy__cta" href="${b.gumroad_url}" target="_blank" rel="noopener noreferrer" data-track="cta_buy" data-book="${b.slug}">Acheter ce tome ${icon("arrow")}</a>
     ${trustRow()}
     <p class="book-buy__note">Paiement unique, TVA incluse.</p>
@@ -93,6 +121,7 @@ function ctaBlock(b) {
     <div class="book-buy__pack">
       <p>Ou les 28 tomes, <b>79 €</b> au lieu de ${eur(SOLO_VALUE)}</p>
       <a class="link-arrow" href="pack.html" data-track="cta_pack" data-book="${b.slug}">Voir le pack — ${SAVING} % d'économie ${icon("arrow")}</a>
+      ${comparePackLink()}
       <a class="link-arrow book-buy__calc" href="pourquoi-le-pack.html">Le calcul, tome par tome ${icon("arrow")}</a>
     </div>`;
 }
@@ -233,6 +262,7 @@ function build(b) {
 
       <aside class="book-buy">
         ${ctaBlock(b)}
+        ${tomeSummary(b, college)}
         <div class="book-buy__facts">
           <span><b>${b.pages.toLocaleString("fr-FR")}</b> pages</span>
           <span><b>Édition 2026</b></span>

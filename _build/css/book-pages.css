@@ -1,0 +1,51 @@
+/* Book pages — buy column additions: pack price per tome, tome summary,
+   pack comparison link. Loaded after style.css via style-extra.css. */
+
+.book-buy__per-tome {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.book-buy__per-tome b {
+  font-weight: 600;
+  color: var(--oxblood);
+}
+
+.book-buy__compare {
+  display: flex;
+  width: fit-content;
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+
+.book-buy__summary {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.book-buy__summary-title {
+  margin-bottom: 10px;
+  font-family: var(--serif-display);
+  font-size: 1.25rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.book-buy__summary-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.book-buy__summary-list b {
+  font-weight: 600;
+  color: var(--ink);
+}

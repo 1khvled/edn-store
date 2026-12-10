@@ -1,0 +1,130 @@
+/* Guides — durée de lecture, entrée en matière, points à retenir. */
+
+.guide-card__meta {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--oxblood);
+  font-variant-numeric: tabular-nums;
+}
+
+/* hub : par où commencer */
+.guide-start {
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--oxblood);
+}
+
+.guide-start .eyebrow {
+  margin-bottom: 14px;
+}
+
+.guide-start__title {
+  margin-bottom: 10px;
+  font-family: var(--serif-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.guide-start__intro {
+  max-width: 62ch;
+  margin-bottom: 26px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.guide-start__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-start__step {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.guide-start__n {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--oxblood);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-start__link {
+  font-family: var(--serif-display);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.guide-start__link:hover {
+  color: var(--oxblood);
+  border-bottom-color: var(--oxblood);
+}
+
+.guide-start__desc {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+/* article : à retenir en 3 points */
+.guide-takeaways {
+  margin: 2.2em 0 0;
+  padding: 20px 22px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--oxblood);
+  font-family: var(--sans);
+}
+
+.guide-body .guide-takeaways__label {
+  margin: 0 0 12px;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.guide-takeaways__list {
+  display: grid;
+  gap: 0.45em;
+  margin: 0;
+  padding-left: 1.15em;
+  font-family: var(--serif-text);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.guide-takeaways__list li {
+  padding-left: 0.2em;
+}
+
+.guide-takeaways__list li::marker {
+  color: var(--oxblood);
+}
+
+@media (max-width: 900px) {
+  .guide-start__steps {
+    grid-template-columns: 1fr;
+  }
+}

@@ -239,6 +239,18 @@ body.reader::after {
   color: var(--paper);
 }
 
+/* Keyboard focus on the bar — a clear ring, distinct from hover. */
+.rd-bar .rd-icon:focus-visible,
+.rd-bar .rd-zoomval:focus-visible,
+.rd-bar .rd-buy:focus-visible,
+.rd-bar .rd-select select:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+  border-color: var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
 /* --------------------------------------------------------------------------
    Main
    -------------------------------------------------------------------------- */
@@ -360,7 +372,7 @@ body.reader::after {
 .rd-outline .t {
   font-family: var(--serif-text);
   font-size: 0.875rem;
-  line-height: 1.35;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
@@ -466,7 +478,7 @@ body.reader::after {
 
 .rd-results .s {
   font-size: 0.8125rem;
-  line-height: 1.45;
+  line-height: 1.55;
   color: var(--ink-2);
 }
 
@@ -561,7 +573,7 @@ body.reader::after {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
-  color: var(--ink-3);
+  color: var(--ink-4);
   white-space: nowrap;
 }
 
@@ -811,11 +823,11 @@ body.reader.is-night {
   --cream: #16130f;
   --ink: #efe8dc;
   --ink-2: #d3c9ba;
-  --ink-3: #9d9284;
-  --ink-4: #7d7365;
-  --rule: #332c25;
-  --rule-dark: #453c32;
-  --oxblood: #c98585;
+  --ink-3: #b3a893;
+  --ink-4: #8a7f70;
+  --rule: #4c443b;
+  --rule-dark: #6e6254;
+  --oxblood: #d99a96;
   --forest: #9fc0a4;
   background: var(--paper-2);
 }
@@ -843,6 +855,41 @@ body.reader.is-night .rd-night-toggle {
 
 body.reader.is-night .rd-tab::after {
   background: var(--oxblood);
+}
+
+/* Night links stand out from the meta text around them. */
+body.reader.is-night .rd-side__foot a,
+body.reader.is-night .rd-foot__links a {
+  color: var(--ink-2);
+  border-bottom-color: var(--rule-dark);
+}
+
+body.reader.is-night .rd-side__foot a:hover,
+body.reader.is-night .rd-foot__links a:hover {
+  color: var(--oxblood);
+  border-bottom-color: var(--oxblood);
+}
+
+/* The end card flips to light at night (--ink/--cream), so its pale links go dark. */
+body.reader.is-night .rd-end__pack {
+  color: #3c352e;
+  border-bottom-color: rgba(23, 19, 15, 0.45);
+}
+
+body.reader.is-night .rd-end__pack:hover {
+  color: #6a1c1c;
+  border-bottom-color: #6a1c1c;
+}
+
+body.reader.is-night .rd-end__guide,
+body.reader.is-night .rd-end__close {
+  color: #5c5347;
+}
+
+body.reader.is-night .rd-end__guide:hover,
+body.reader.is-night .rd-end__close:hover {
+  color: #17130f;
+  border-bottom-color: rgba(106, 28, 28, 0.5);
 }
 
 /* --------------------------------------------------------------------------

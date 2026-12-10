@@ -47,10 +47,28 @@ const body = `
             <span><b>${TOTAL_FIGURES.toLocaleString("fr-FR")}</b> illustrations</span>
             <span><b>${TOTAL_CHAPTERS}</b> chapitres</span>
           </div>
+          <div class="pack-audience">
+            <p class="pack-audience__title">Pour qui</p>
+            <ul class="pack-audience__list">
+              <li><strong>Externe</strong> — réviser pendant l’externat.</li>
+              <li><strong>Interne</strong> — consolider entre deux stages.</li>
+              <li><strong>Candidat libre</strong> — préparer l’épreuve à son rythme.</li>
+            </ul>
+          </div>
         </div>
         <aside class="pack-price">
           <p class="pack-price__value">79 <small>€</small></p>
           <p class="pack-price__note">Paiement unique · TVA incluse · fichiers livrés immédiatement par Gumroad.</p>
+          <div class="pack-includes">
+            <p class="pack-includes__title">Ce que vous recevez</p>
+            <ul class="pack-includes__list">
+              <li><strong>28 tomes</strong> — ${TOTAL_PAGES.toLocaleString("fr-FR")} pages, ${TOTAL_TABLES.toLocaleString("fr-FR")} tableaux, ${TOTAL_CHAPTERS} chapitres.</li>
+              <li><strong>Word, PDF et ePub</strong> pour chaque volume.</li>
+              <li><strong>100 QCM corrigés</strong>, carnet d’erreurs et guide des stations ECOS.</li>
+              <li><strong>Mise à jour de l’édition 2026</strong> incluse, sans repayer.</li>
+            </ul>
+            <p class="pack-includes__value">Valeur à l’unité : ${eur(SOLO_VALUE)} pour les 20 tomes vendus séparément.</p>
+          </div>
           ${trustRow()}
           <div class="pack-price__actions">
             <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Acheter le pack ${icon("arrow")}</a>
@@ -60,6 +78,7 @@ const body = `
         </aside>
       </div>
 
+      <p class="pack-wall__caption">Les 28 tomes, sans exception</p>
       <div class="pack-wall" aria-label="Les 28 couvertures du pack">
         ${BOOKS.map(
           (b) => `<a class="pack-wall__item" href="livre-${b.slug}.html" aria-label="${escapeHtml(b.title)}">

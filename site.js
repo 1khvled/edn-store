@@ -376,6 +376,171 @@
 })();
 
 /* --------------------------------------------------------------------------
+   Catalogue — tri ([data-sort]) ; boutons [data-copy] — retour « copié »
+   Délégation : fonctionne avec les boutons ajoutés après coup, sans
+   toucher aux gestionnaires existants (filtre, aperçu, dialog…).
+   -------------------------------------------------------------------------- */
+(() => {
+  let bySlug = new Map();
+  try {
+    const dataEl = document.getElementById("cat-data");
+    if (dataEl) bySlug = new Map(JSON.parse(dataEl.textContent).map((b) => [b.slug, b]));
+  } catch {
+    /* sans données JSON, le tri retombe sur le texte des lignes */
+  }
+
+  const titleOf = (row) =>
+    bySlug.get(row.dataset.book)?.title ||
+    row.querySelector(".cat-row__title")?.textContent.trim() ||
+    row.dataset.book ||
+    "";
+
+  const pagesOf = (row) => {
+    const book = bySlug.get(row.dataset.book);
+    if (book && Number.isFinite(book.pages)) return book.pages;
+    const digits = row.querySelector(".cat-row__pages")?.textContent.replace(/\D/g, "");
+    return digits ? parseInt(digits, 10) : 0;
+  };
+
+  /* Tri instantané : aucun déplacement animé, donc rien à désactiver
+     pour prefers-reduced-motion. Réappendre les lignes conserve leur
+     état (hidden) et leurs écouteurs (survol, aperçu). */
+  let sortKey = null;
+  let sortDir = 1;
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest?.("[data-sort]");
+    const list = document.querySelector("[data-cat-list]");
+    if (!btn || !list) return;
+    e.preventDefault();
+
+    const raw = (btn.dataset.sort || "").toLowerCase();
+    const key = raw.includes("page") ? "pages" : "title";
+    if (raw.includes("desc")) sortDir = -1;
+    else if (raw.includes("asc")) sortDir = 1;
+    else if (sortKey === key) sortDir = -sortDir;
+    else sortDir = 1;
+    sortKey = key;
+
+    const rows = [...list.querySelectorAll(".cat-row")];
+    const byTitle = (a, b) =>
+      titleOf(a).localeCompare(titleOf(b), "fr-FR", { sensitivity: "base", numeric: true });
+    rows.sort((a, b) => {
+      const cmp = key === "pages" ? pagesOf(a) - pagesOf(b) || byTitle(a, b) : byTitle(a, b);
+      return cmp * sortDir;
+    });
+    rows.forEach((row) => list.append(row));
+
+    const keyOf = (b) =>
+      (b.dataset.sort || "").toLowerCase().includes("page") ? "pages" : "title";
+    document.querySelectorAll("[data-sort]").forEach((b) => {
+      const on = keyOf(b) === key;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  });
+
+  /* Copie d’un lien : le libellé devient « Copié » deux secondes.
+     On ne remplace que le nœud texte du libellé, jamais les icônes. */
+  const live = document.createElement("span");
+  live.className = "copy-live";
+  live.setAttribute("aria-live", "polite");
+  document.body.append(live);
+
+  const originals = new WeakMap();
+  const timers = new Map();
+
+  const labelNode = (btn) =>
+    btn.querySelector("[data-copy-label], [data-copy-status], .copy-label") ||
+    [...btn.querySelectorAll("span")].find((s) => s.textContent.trim()) ||
+    [...btn.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()) ||
+    btn;
+
+  const flash = (btn, message, ok) => {
+    const node = labelNode(btn);
+    if (!originals.has(btn)) {
+      originals.set(btn, {
+        node,
+        html: node.nodeType === Node.ELEMENT_NODE ? node.innerHTML : null,
+        text: node.textContent,
+      });
+    }
+    clearTimeout(timers.get(btn));
+    node.textContent = message;
+    btn.classList.toggle("is-copied", ok);
+    live.textContent = ok ? "Lien copié." : message;
+    timers.set(
+      btn,
+      setTimeout(() => {
+        const orig = originals.get(btn);
+        if (orig) {
+          if (orig.html !== null) orig.node.innerHTML = orig.html;
+          else orig.node.textContent = orig.text;
+        }
+        btn.classList.remove("is-copied");
+        originals.delete(btn);
+        timers.delete(btn);
+        live.textContent = "";
+      }, 2000)
+    );
+  };
+
+  const textToCopy = (btn) => {
+    let value =
+      (btn.dataset.copyUrl || btn.dataset.copyHref || "").trim();
+    const raw = (btn.dataset.copy || "").trim();
+    if (!value && raw && !/^[#.[]/.test(raw)) value = raw;
+    if (!value && raw) {
+      const target = document.querySelector(raw);
+      if (target) value = target.value || target.href || target.textContent.trim();
+    }
+    if (!value && btn.dataset.copyTarget) {
+      const target = document.querySelector(btn.dataset.copyTarget);
+      if (target) value = target.value || target.href || target.textContent.trim();
+    }
+    if (!value) {
+      const link = btn.closest(".cat-row, [data-book], article, li")?.querySelector("a[href]");
+      if (link) value = link.href;
+    }
+    if (!value) value = location.href;
+    try {
+      value = new URL(value, location.href).href;
+    } catch {
+      /* valeur déjà absolue ou texte libre : on la laisse telle quelle */
+    }
+    return value;
+  };
+
+  const writeClipboard = async (text) => {
+    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;opacity:0";
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    if (!ok) throw new Error("copie impossible");
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest?.("[data-copy]");
+    if (!btn) return;
+    e.preventDefault();
+    writeClipboard(textToCopy(btn)).then(
+      () => flash(btn, "Copié", true),
+      () => flash(btn, "Copie impossible", false)
+    );
+  });
+})();
+
+/* --------------------------------------------------------------------------
    Sticky buy bar — product pages, phones
    -------------------------------------------------------------------------- */
 (() => {

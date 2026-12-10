@@ -1,0 +1,153 @@
+/* Catalogue — barre de liste, statut par tome, bouton Aperçu. */
+
+.cat-listbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-bottom: 12px;
+}
+
+.cat-listbar__count {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.cat-listbar__count b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cat-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cat-sort__label {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cat-sort__btn {
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.cat-sort__btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.cat-sort__btn.is-active,
+.cat-sort__btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cat-sort__btn:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+/* Colonnes élargies : le statut et le bouton Aperçu restent lisibles. */
+.cat-list .cat-row {
+  grid-template-columns: 52px minmax(0, 1fr) 104px 112px;
+}
+
+.cat-list .cat-row__status {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 2px;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cat-list .cat-row__status.is-free {
+  border-color: var(--oxblood);
+  color: var(--oxblood);
+}
+
+.cat-list .cat-row__status.is-pack {
+  border-color: var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.cat-list .cat-row__peek {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.cat-list .cat-row__peek svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.cat-list .cat-row:hover .cat-row__peek,
+.cat-list .cat-row.is-active .cat-row__peek,
+.cat-list .cat-row__peek:hover,
+.cat-list .cat-row__peek:focus-visible {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .cat-list .cat-row {
+    grid-template-columns: 42px minmax(0, 1fr) 96px;
+  }
+
+  .cat-list .cat-row__peek {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .cat-list .cat-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+}

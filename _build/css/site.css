@@ -1,0 +1,43 @@
+/* EDN — comportements globaux : tri du catalogue, retour « copié ».
+   Chargé après style.css (concaténé dans style-extra.css par le build).
+   N’impose que l’état actif et le retour de copie ; le reste du style
+   des boutons appartient aux chantiers qui les exposent. */
+
+[data-sort] {
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+[data-sort].is-active,
+[data-sort][aria-pressed="true"] {
+  color: var(--oxblood);
+  border-color: var(--oxblood);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-copy] {
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+[data-copy].is-copied {
+  color: var(--oxblood);
+  border-color: var(--oxblood);
+  background-color: var(--paper-2);
+}
+
+/* annonce le « copié » aux lecteurs d’écran, sans être visible */
+.copy-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sort],
+  [data-copy] {
+    transition: none;
+  }
+}

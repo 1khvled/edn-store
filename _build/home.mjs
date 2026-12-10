@@ -187,6 +187,11 @@ const body = `
         <p class="lede">De la LCA à la génétique. Chaque tome reprend les chapitres de la spécialité, dans l'ordre du programme R2C.</p>
       </div>
 
+      <div class="home-collection__meta">
+        <p class="home-collection__count"><b>${BOOKS.length}</b> <span>tomes</span></p>
+        <a class="link-arrow" href="pourquoi-le-pack.html">Pourquoi le pack plutôt que les tomes à l’unité ? ${icon("arrow")}</a>
+      </div>
+
       <div class="shelf" data-shelf>${shelf}</div>
 
       <div class="section__foot">
@@ -203,9 +208,9 @@ const body = `
   <section class="section lookhome" id="interieur">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">04</span> À l'intérieur</p>
-        <h2 class="h2">Ouvrez un tome, page par page.</h2>
-        <p class="lede">Les premières pages, telles qu'elles sont composées : présentation du référentiel, table des matières, début du cours. Cliquez pour lire en grand.</p>
+        <p class="eyebrow"><span class="eyebrow__num">04</span> À l’intérieur</p>
+        <h2 class="h2">À l’intérieur d’un tome, page par page.</h2>
+        <p class="lede">Les premières pages, telles qu’elles sont composées : présentation du référentiel, table des matières, début du cours.</p>
       </div>
 
       <div class="lookhome__tabs" role="tablist" aria-label="Choisir un tome à feuilleter">
@@ -221,6 +226,11 @@ const body = `
           .join("")}
       </div>
 
+      <div class="lookhome__hintrow">
+        <p class="lookhome__hint">${icon("expand")} Cliquez une page pour l’ouvrir en grand dans le lecteur.</p>
+        <a class="link-arrow" href="catalogue.html">Voir tout le catalogue ${icon("arrow")}</a>
+      </div>
+
       <div class="lookhome__stage" data-lookstage>
         ${[1, 2, 3]
           .map(
@@ -234,7 +244,7 @@ const body = `
 
       <div class="section__foot">
         <a class="btn btn--sm" href="${readerUrl(lookBooks[0])}" data-track="extract_open" data-lookcta>Lire les 8 pages ${icon("arrow")}</a>
-        <a class="link-arrow" href="catalogue.html">Les 28 tomes ${icon("arrow")}</a>
+        <a class="link-arrow" href="catalogue.html">Les ${BOOKS.length} tomes au catalogue ${icon("arrow")}</a>
       </div>
     </div>
   </section>

@@ -20,6 +20,15 @@ const options = BOOKS.map(
   (b) => `<option value="${b.slug}">${pad(b.n)} — ${b.title.replace(/&/g, "&amp;")}</option>`
 ).join("");
 
+/* Sans JS, le lecteur ouvre le premier tome : les textes ci-dessous
+   reprennent donc celui-là. Le JS les remplacera par le tome ouvert. */
+const DEFAULT_BOOK = BOOKS[0];
+const textFr = (value) =>
+  String(value).replace(/&/g, "&amp;").replace(/'/g, "’");
+const defaultTome = `Tome ${pad(DEFAULT_BOOK.n)} — ${textFr(DEFAULT_BOOK.title)}`;
+const defaultCollege = textFr(DEFAULT_BOOK.college || "");
+const defaultProductPage = `livre-${DEFAULT_BOOK.slug}.html`;
+
 const body = `
 <div class="rd-app" data-reader>
   <header class="rd-bar">
@@ -49,24 +58,33 @@ const body = `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11" stroke-linecap="round"/></svg>
       </button>
       <span class="rd-sep" aria-hidden="true"></span>
-      <button class="rd-icon" type="button" data-rd-zoomout aria-label="Réduire">−</button>
-      <button class="rd-zoomval" type="button" data-rd-fit title="Ajuster à la page">100 %</button>
-      <button class="rd-icon" type="button" data-rd-zoomin aria-label="Agrandir">+</button>
-      <button class="rd-icon" type="button" data-rd-mode aria-label="Changer de mode de lecture" title="Page simple / double page / défilement">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16"/><rect x="13.5" y="4" width="7.5" height="16"/></svg>
-      </button>
-      <button class="rd-icon" type="button" data-rd-search aria-label="Rechercher dans le texte">
-        ${icon("search")}
-      </button>
+      <button class="rd-settings-toggle" type="button" data-rd-settings aria-expanded="false" aria-controls="rd-settings-panel">Réglages</button>
+      <div class="rd-settings" id="rd-settings-panel" data-rd-settings-panel role="group" aria-label="Réglages de lecture" hidden>
+        <button class="rd-icon" type="button" data-rd-zoomout aria-label="Réduire">−</button>
+        <button class="rd-zoomval" type="button" data-rd-fit title="Ajuster à la page">100 %</button>
+        <button class="rd-icon" type="button" data-rd-zoomin aria-label="Agrandir">+</button>
+        <button class="rd-icon" type="button" data-rd-mode aria-label="Changer de mode de lecture" title="Page simple / double page / défilement">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16"/><rect x="13.5" y="4" width="7.5" height="16"/></svg>
+        </button>
+        <button class="rd-icon" type="button" data-rd-search aria-label="Rechercher dans le texte">
+          ${icon("search")}
+        </button>
+        <button class="rd-icon" type="button" data-rd-fullscreen aria-label="Plein écran">
+          ${icon("expand")}
+        </button>
+      </div>
       <button class="rd-icon rd-night-toggle" type="button" data-rd-night aria-label="Mode nuit" aria-pressed="false" title="Mode nuit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <button class="rd-icon" type="button" data-rd-fullscreen aria-label="Plein écran">
-        ${icon("expand")}
       </button>
       <a class="rd-buy" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Le pack — 79 €</a>
     </div>
   </header>
+
+  <p class="rd-docline" data-rd-docline>
+    <span class="rd-docline__tome" data-rd-docline-tome>${defaultTome}</span>
+    <span class="rd-docline__sep" aria-hidden="true">·</span>
+    <span class="rd-docline__college" data-rd-docline-college>${defaultCollege}</span>
+  </p>
 
   <div class="rd-main" id="main">
     <aside class="rd-side" data-rd-side>
@@ -129,6 +147,7 @@ const body = `
     <div class="rd-progress" aria-hidden="true"><span data-rd-progress></span></div>
     <p class="rd-foot__note" data-rd-footnote>Extrait de prévisualisation.</p>
     <div class="rd-foot__links">
+      <a class="rd-foot__why" href="${defaultProductPage}" data-rd-why-book>Pourquoi ce tome</a>
       <a href="gratuit.html">Ressources offertes</a>
       <a href="pack.html">Les 28 volumes — 79 €</a>
     </div>

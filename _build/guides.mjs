@@ -25,6 +25,12 @@ const link = (slug) => {
   return `<a href="livre-${b.slug}.html">${escapeHtml(b.title)}</a>`;
 };
 
+// Durée estimée à partir des mots du corps (~200 mots/min, lecture d’étude).
+function readingMinutes(a) {
+  const words = a.body.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
 const articles = [
   {
     slug: "reviser-les-edn",
@@ -62,6 +68,11 @@ const articles = [
       ["Combien d'heures par jour faut-il réviser ?", "Il n'existe pas de chiffre universel : un interne qui travaille et un externe à plein temps n'ont pas le même budget. Ce qui compte est la régularité et la trace écrite de chaque séance, pas le total horaire."],
       ["Faut-il lire tous les Collèges en entier ?", "Non. Il faut lire les rangs A en entier, traiter les rangs B en priorité sur les spécialités que vous visez, et accepter de laisser des chapitres en survol. Un programme « fini » à 80 % et révisé vaut mieux qu'un programme lu à 100 % et oublié."],
       ["Papier ou écran ?", "Les deux, pour des usages différents : l'écran pour chercher et faire des QCM, le papier pour la fiche d'erreurs et les tableaux à annoter. Le format compte moins que le fait de revenir dessus."],
+    ],
+    takeaways: [
+      "Découpez l’année en blocs de Collèges datés, jamais en chapitres sans fin.",
+      "Tenez un carnet d’erreurs : chaque QCM raté devient une ligne à retravailler.",
+      "Gardez le cycle 1 – 3 – 7 – 21 et un jour sans révision chaque semaine.",
     ],
     related: ["01-lca", "03-infectiologie", "23-psychiatrie"],
   },
@@ -101,6 +112,11 @@ const articles = [
     faq: [
       ["Les rangs A et B sont-ils officiels ?", "La classification par rangs vient des référentiels de Collèges et de la réforme du 2e cycle. Elle est reprise telle quelle dans la collection, tome par tome."],
       ["Faut-il ignorer les rangs B si on vise une spécialité ?", "Non : les rangs B sont précisément ce qui distingue les candidats. Il faut les travailler, mais après le socle, et en priorité sur les spécialités visées."],
+    ],
+    takeaways: [
+      "Rang A : socle à maîtriser partout. Rang B : différenciation, après le socle.",
+      "Notez le rang sur chaque fiche dès la première lecture.",
+      "Le rang sert à trier quand le temps manque, pas à ignorer un item.",
     ],
     related: ["04-cardiologie", "15-endocrinologie", "08-hematologie"],
   },
@@ -142,6 +158,11 @@ const articles = [
       ["Combien de stations faut-il travailler ?", "Mieux vaut dix stations corrigées en profondeur que cinquante enchaînées. La progression vient de la correction, pas du volume."],
       ["Faut-il connaître par cœur les grilles ?", "Non, il faut connaître les gestes qu'elles récompensent : annoncer, examiner en parlant, reformuler, proposer une conduite. Les grilles changent, ces gestes non."],
     ],
+    takeaways: [
+      "Posez le cadre dès les dix premières secondes : présentation, annonce, vérification.",
+      "Parlez au patient, examinez en verbalisant, puis concluez avec une proposition.",
+      "Entraînez-vous à deux, chronomètre en main, et corrigez avec la grille.",
+    ],
     related: ["06-urgences", "07-medecine-interne", "20-mt-sp-ml-therapeutique"],
   },
   {
@@ -178,6 +199,11 @@ const articles = [
     faq: [
       ["Les 28 tomes couvrent-ils tout le programme ?", "Ils reprennent les 28 référentiels des Collèges qui structurent le programme du 2e cycle. C'est le découpage officiel des enseignants, pas une sélection."],
       ["Peut-on acheter un seul tome ?", "Oui, 20 tomes sont vendus à l'unité. Six tomes ne le sont pas et sont réunis dans le pack, avec les deux tomes offerts."],
+    ],
+    takeaways: [
+      "Le programme tient en 28 référentiels de Collèges, réunis en 28 tomes.",
+      "Un Collège est une unité de travail : un début et une fin identifiables.",
+      "La liste donne, pour chaque tome, son Collège et son nombre de pages.",
     ],
     related: ["02-neurologie", "26-gynecologie", "27-pediatrie"],
   },
@@ -218,6 +244,11 @@ const articles = [
     faq: [
       ["Faut-il lire les résultats en détail ?", "Oui, mais après les tableaux : ce sont eux qui donnent les effectifs et les critères, et ils contredisent parfois le texte."],
       ["Comment repérer un biais de sélection ?", "En regardant qui est inclus, qui est exclu et comment les groupes ont été constitués. Si la constitution n'est pas décrite, le biais ne peut pas être écarté."],
+    ],
+    takeaways: [
+      "Lisez dans l’ordre : titre, tableaux, méthode, discussion, puis annexes.",
+      "Posez six questions : population, critère, comparabilité, perdus de vue, significativité, utilité.",
+      "Distinguez critère-événement et critère intermédiaire avant de conclure.",
     ],
     related: ["01-lca", "20-mt-sp-ml-therapeutique", "03-infectiologie"],
   },
@@ -280,6 +311,9 @@ function articlePage(a) {
       </a>`
     )
     .join("");
+  const takeaways = a.takeaways
+    .map((t) => `<li>${escapeHtml(t)}</li>`)
+    .join("");
 
   const body = `
 <main id="main">
@@ -298,7 +332,12 @@ function articlePage(a) {
 
   <section class="section section--flush">
     <div class="wrap guide-layout">
-      <article class="guide-body">${a.body}</article>
+      <article class="guide-body">${a.body}
+        <div class="guide-takeaways">
+          <p class="guide-takeaways__label">À retenir en 3 points</p>
+          <ul class="guide-takeaways__list">${takeaways}</ul>
+        </div>
+      </article>
       <aside class="guide-aside">
         <p class="guide-aside__label">À lire ensuite</p>
         <ul class="guide-aside__list">
@@ -361,6 +400,39 @@ const hub = `
 
   <section class="section section--flush">
     <div class="wrap">
+      <div class="guide-start">
+        <p class="eyebrow"><span class="eyebrow__num">Débuter</span> Par où commencer</p>
+        <h2 class="guide-start__title">Trois guides, dans l’ordre.</h2>
+        <p class="guide-start__intro">Avant les guides d’entraînement aux ECOS et à la LCA, trois lectures posent le programme, la méthode et les priorités.</p>
+        <ol class="guide-start__steps">
+          <li class="guide-start__step">
+            <span class="guide-start__n">01</span>
+            <span class="guide-start__text">
+              <a class="guide-start__link" href="guide-28-referentiels-des-colleges.html">Voir les 28 référentiels</a>
+              <span class="guide-start__desc">Le programme entier, Collège par Collège, dans l’ordre du programme R2C.</span>
+            </span>
+          </li>
+          <li class="guide-start__step">
+            <span class="guide-start__n">02</span>
+            <span class="guide-start__text">
+              <a class="guide-start__link" href="guide-reviser-les-edn.html">Organiser l’année sur douze mois</a>
+              <span class="guide-start__desc">Découpage par Collège, répétition espacée et carnet d’erreurs, semaine après semaine.</span>
+            </span>
+          </li>
+          <li class="guide-start__step">
+            <span class="guide-start__n">03</span>
+            <span class="guide-start__text">
+              <a class="guide-start__link" href="guide-rangs-a-et-b.html">Prioriser avec les rangs A et B</a>
+              <span class="guide-start__desc">Le socle d’abord, la différenciation ensuite — puis les ECOS et la LCA, selon votre échéance.</span>
+            </span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap">
       <div class="guide-cards">
         ${articles
           .map(
@@ -369,6 +441,7 @@ const hub = `
           <span class="guide-card__kicker">${escapeHtml(a.kicker)}</span>
           <span class="guide-card__title">${escapeHtml(a.title)}</span>
           <span class="guide-card__text">${escapeHtml(a.description)}</span>
+          <span class="guide-card__meta">${readingMinutes(a)} min de lecture</span>
           <span class="guide-card__more">Lire ${icon("arrow")}</span>
         </a>`
           )

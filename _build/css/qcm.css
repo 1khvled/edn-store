@@ -1,0 +1,46 @@
+/* Page QCM : ligne d’état au-dessus du quiz. Le JS mettra à jour
+   [data-quiz-status] / [data-quiz-status-current] / [data-quiz-status-total]. */
+.quiz-status {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-bottom: 14px;
+  font-family: var(--sans);
+}
+
+.quiz-status__line {
+  margin-right: auto;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-status__line span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.quiz-status__help {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.quiz-status__link {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .quiz-status {
+    gap: 6px 14px;
+  }
+
+  .quiz-status__line {
+    margin-right: 0;
+    width: 100%;
+  }
+}

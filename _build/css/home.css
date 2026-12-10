@@ -1,0 +1,78 @@
+/* Accueil — ligne de preuve du hero, aperçu « À l’intérieur », compteur
+   de la collection. Classes nouvelles uniquement : .lookhome, .shelf et
+   .index restent stylées par style.css. */
+
+.hero__proof {
+  margin-top: 18px;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__proof strong {
+  color: var(--oxblood);
+  font-weight: 600;
+}
+
+.lookhome__hintrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 32px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.lookhome__hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.lookhome__hint svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--oxblood);
+}
+
+.home-collection__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 32px;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-collection__count {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-collection__count b {
+  margin-right: 0.18em;
+  font-family: var(--serif-display);
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--oxblood);
+}

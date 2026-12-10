@@ -37,8 +37,13 @@ const catData = BOOKS.map((b) => ({
 }));
 
 const rows = BOOKS.map((b) => {
-  const price = isFree(b) ? "Offert" : isPackOnly(b) ? "Au pack" : eur(b.price);
-  return `<div class="cat-row" data-book="${b.slug}" data-cat="${catOf(b)}" data-search="${escapeHtml(
+  const free = isFree(b);
+  const pack = isPackOnly(b);
+  const price = free ? "Offert" : pack ? "Au pack" : eur(b.price);
+  const statusClass = free ? "is-free" : pack ? "is-pack" : "is-paid";
+  return `<div class="cat-row" data-book="${b.slug}" data-cat="${catOf(b)}" data-title="${escapeHtml(
+    b.title.toLowerCase()
+  )}" data-pages="${b.pages}" data-search="${escapeHtml(
     `${b.n} ${b.title} ${b.college || ""}`.toLowerCase()
   )}">
     <span class="cat-row__num">${pad(b.n)}</span>
@@ -47,10 +52,10 @@ const rows = BOOKS.map((b) => {
       <span class="cat-row__meta"><span>${escapeHtml(b.college || "")}</span></span>
     </span>
     <span class="cat-row__right">
-      <span class="cat-row__price${isFree(b) ? " is-free" : ""}">${price}</span>
+      <span class="cat-row__price cat-row__status ${statusClass}">${price}</span>
       <span class="cat-row__pages">${b.pages.toLocaleString("fr-FR")} p.</span>
     </span>
-    <button class="cat-row__peek" type="button" data-peek="${b.slug}" aria-haspopup="dialog">Aperçu</button>
+    <button class="cat-row__peek" type="button" data-peek="${b.slug}" aria-haspopup="dialog"><span>Aperçu</span>${icon("chevronRight")}</button>
   </div>`;
 }).join("");
 
@@ -97,6 +102,13 @@ const body = `
   <div class="wrap">
     <div class="cat-layout">
       <div>
+        <div class="cat-listbar">
+          <div class="cat-sort" data-cat-sort role="group" aria-label="Trier la liste">
+            <span class="cat-sort__label">Trier</span>
+            <button class="cat-sort__btn" type="button" data-sort="title" aria-pressed="false" aria-label="Trier par titre, de A à Z">A→Z</button>
+            <button class="cat-sort__btn" type="button" data-sort="pages" aria-pressed="false" aria-label="Trier par nombre de pages">Pages</button>
+          </div>
+        </div>
         <div class="cat-list" data-cat-list>${rows}</div>
         <p class="cat-empty" data-cat-empty hidden>Aucun volume ne correspond à cette recherche.</p>
       </div>

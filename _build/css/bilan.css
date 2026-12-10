@@ -1,0 +1,9 @@
+/* Bilan local — compléments du journal ; le reste vit dans style.css. */
+
+.bilan-limit {
+  margin-top: 18px;
+}
+
+.bilan-stat--rate b {
+  color: var(--oxblood);
+}

@@ -1,0 +1,111 @@
+/* Pack — preuves sous le prix, destinataires dans le hero, légende du mur. */
+
+.pack-includes {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.pack-includes__title,
+.pack-audience__title {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pack-includes__title {
+  margin-bottom: 10px;
+}
+
+.pack-includes__list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.pack-includes__list li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--serif-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pack-includes__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  height: 1px;
+  background: var(--oxblood);
+}
+
+.pack-includes__list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pack-includes__value {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.pack-price .trust {
+  margin-top: 16px;
+}
+
+.pack-audience {
+  margin-top: 26px;
+  max-width: 56ch;
+}
+
+.pack-audience__title {
+  margin-bottom: 10px;
+}
+
+.pack-audience__list {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+}
+
+.pack-audience__list li {
+  font-family: var(--serif-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pack-audience__list strong {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pack-wall__caption {
+  margin-top: clamp(28px, 4vw, 48px);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.pack-wall {
+  margin-top: 14px;
+}

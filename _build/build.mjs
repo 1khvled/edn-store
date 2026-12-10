@@ -34,6 +34,20 @@ for (const mod of [
   await import(mod);
 }
 
+/* Concatène les styles des chantiers : un fichier par zone, zéro conflit
+   d'édition sur style.css. */
+{
+  const cssDir = path.join(ROOT, "_build", "css");
+  if (fs.existsSync(cssDir)) {
+    const files = fs.readdirSync(cssDir).filter((f) => f.endsWith(".css")).sort();
+    const css = files
+      .map((f) => `/* ---- ${f} ---- */\n` + fs.readFileSync(path.join(cssDir, f), "utf8"))
+      .join("\n");
+    fs.writeFileSync(path.join(ROOT, "style-extra.css"), css, "utf8");
+    console.log("wrote style-extra.css (" + files.length + " fichiers)");
+  }
+}
+
 const pages = [
   ["/", "1.0"],
   ["/catalogue", "0.9"],

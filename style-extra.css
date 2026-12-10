@@ -1,0 +1,1148 @@
+/* ---- 404.css ---- */
+/* 404 — recherche et suggestions, scopés à la page d'erreur (body.page-404). */
+
+.notfound-search {
+  margin-top: 36px;
+  max-width: 640px;
+}
+
+.notfound-search__label {
+  display: block;
+  font-family: var(--sans, "Inter Tight", sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oxblood, #6a1c1c);
+}
+
+.notfound-search__row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.notfound-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1px solid var(--ink, #17130f);
+  border-radius: 2px;
+  background: var(--paper, #f4f0e7);
+  color: var(--ink, #17130f);
+  font-family: var(--serif-text, "Newsreader", Georgia, serif);
+  font-size: 1.0625rem;
+}
+
+.notfound-search__input::placeholder {
+  color: var(--ink-4, #766c5e);
+}
+
+.notfound-search__input:focus-visible {
+  outline: 2px solid var(--oxblood, #6a1c1c);
+  outline-offset: 2px;
+}
+
+.notfound-search__submit {
+  flex: 0 0 auto;
+}
+
+.notfound-suggest {
+  margin-top: 40px;
+}
+
+.notfound-suggest__title {
+  font-family: var(--serif-text, "Newsreader", Georgia, serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-3, #6d6256);
+}
+
+.notfound-suggest__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.notfound-suggest__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--rule, #d3c8b6);
+  border-top: 2px solid var(--ink, #17130f);
+  border-radius: 2px;
+  color: var(--ink, #17130f);
+  text-decoration: none;
+}
+
+.notfound-suggest__link:hover {
+  border-top-color: var(--oxblood, #6a1c1c);
+  background: var(--paper-2, #ece5d8);
+}
+
+.notfound-suggest__link:focus-visible {
+  outline: 2px solid var(--oxblood, #6a1c1c);
+  outline-offset: 2px;
+}
+
+.notfound-suggest__num {
+  flex: 0 0 auto;
+  font-family: var(--serif-display, "Instrument Serif", serif);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--oxblood, #6a1c1c);
+}
+
+.notfound-suggest__texts {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.notfound-suggest__name {
+  display: block;
+  font-family: var(--serif-display, "Instrument Serif", serif);
+  font-size: 1.375rem;
+  line-height: 1.15;
+}
+
+.notfound-suggest__desc {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--serif-text, "Newsreader", Georgia, serif);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-2, #3c352e);
+}
+
+.notfound-suggest__link svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+}
+
+@media (max-width: 720px) {
+  .notfound-suggest__list {
+    grid-template-columns: 1fr;
+  }
+
+  .notfound-search__row {
+    flex-direction: column;
+  }
+
+  .notfound-search__submit {
+    align-self: flex-start;
+  }
+}
+
+/* ---- bilan.css ---- */
+/* Bilan local — compléments du journal ; le reste vit dans style.css. */
+
+.bilan-limit {
+  margin-top: 18px;
+}
+
+.bilan-stat--rate b {
+  color: var(--oxblood);
+}
+
+/* ---- book-pages.css ---- */
+/* Book pages — buy column additions: pack price per tome, tome summary,
+   pack comparison link. Loaded after style.css via style-extra.css. */
+
+.book-buy__per-tome {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.book-buy__per-tome b {
+  font-weight: 600;
+  color: var(--oxblood);
+}
+
+.book-buy__compare {
+  display: flex;
+  width: fit-content;
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+
+.book-buy__summary {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.book-buy__summary-title {
+  margin-bottom: 10px;
+  font-family: var(--serif-display);
+  font-size: 1.25rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.book-buy__summary-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.book-buy__summary-list b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---- catalogue.css ---- */
+/* Catalogue — barre de liste, statut par tome, bouton Aperçu. */
+
+.cat-listbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-bottom: 12px;
+}
+
+.cat-listbar__count {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.cat-listbar__count b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cat-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cat-sort__label {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cat-sort__btn {
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.cat-sort__btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.cat-sort__btn.is-active,
+.cat-sort__btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cat-sort__btn:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+/* Colonnes élargies : le statut et le bouton Aperçu restent lisibles. */
+.cat-list .cat-row {
+  grid-template-columns: 52px minmax(0, 1fr) 104px 112px;
+}
+
+.cat-list .cat-row__status {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 2px;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cat-list .cat-row__status.is-free {
+  border-color: var(--oxblood);
+  color: var(--oxblood);
+}
+
+.cat-list .cat-row__status.is-pack {
+  border-color: var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.cat-list .cat-row__peek {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.cat-list .cat-row__peek svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.cat-list .cat-row:hover .cat-row__peek,
+.cat-list .cat-row.is-active .cat-row__peek,
+.cat-list .cat-row__peek:hover,
+.cat-list .cat-row__peek:focus-visible {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .cat-list .cat-row {
+    grid-template-columns: 42px minmax(0, 1fr) 96px;
+  }
+
+  .cat-list .cat-row__peek {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .cat-list .cat-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+}
+
+/* ---- gratuit.css ---- */
+/* Page ressources offertes : compteur en tête de liste, format et poids
+   sous chaque description, rappel du pack après la liste. */
+
+.free-count {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--oxblood);
+}
+
+.free-item__format {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--oxblood);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.free-pack-reminder {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  max-width: 66ch;
+  font-family: var(--serif-text);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.free-pack-reminder a {
+  color: var(--oxblood);
+  border-bottom: 1px solid var(--oxblood);
+}
+
+.free-pack-reminder a:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ---- guides.css ---- */
+/* Guides — durée de lecture, entrée en matière, points à retenir. */
+
+.guide-card__meta {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--oxblood);
+  font-variant-numeric: tabular-nums;
+}
+
+/* hub : par où commencer */
+.guide-start {
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--oxblood);
+}
+
+.guide-start .eyebrow {
+  margin-bottom: 14px;
+}
+
+.guide-start__title {
+  margin-bottom: 10px;
+  font-family: var(--serif-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.guide-start__intro {
+  max-width: 62ch;
+  margin-bottom: 26px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.guide-start__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-start__step {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.guide-start__n {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--oxblood);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-start__link {
+  font-family: var(--serif-display);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.guide-start__link:hover {
+  color: var(--oxblood);
+  border-bottom-color: var(--oxblood);
+}
+
+.guide-start__desc {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+/* article : à retenir en 3 points */
+.guide-takeaways {
+  margin: 2.2em 0 0;
+  padding: 20px 22px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--oxblood);
+  font-family: var(--sans);
+}
+
+.guide-body .guide-takeaways__label {
+  margin: 0 0 12px;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.guide-takeaways__list {
+  display: grid;
+  gap: 0.45em;
+  margin: 0;
+  padding-left: 1.15em;
+  font-family: var(--serif-text);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.guide-takeaways__list li {
+  padding-left: 0.2em;
+}
+
+.guide-takeaways__list li::marker {
+  color: var(--oxblood);
+}
+
+@media (max-width: 900px) {
+  .guide-start__steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- home.css ---- */
+/* Accueil — ligne de preuve du hero, aperçu « À l’intérieur », compteur
+   de la collection. Classes nouvelles uniquement : .lookhome, .shelf et
+   .index restent stylées par style.css. */
+
+.hero__proof {
+  margin-top: 18px;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__proof strong {
+  color: var(--oxblood);
+  font-weight: 600;
+}
+
+.lookhome__hintrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 32px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.lookhome__hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.lookhome__hint svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--oxblood);
+}
+
+.home-collection__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 32px;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-collection__count {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-collection__count b {
+  margin-right: 0.18em;
+  font-family: var(--serif-display);
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--oxblood);
+}
+
+/* ---- pack.css ---- */
+/* Pack — preuves sous le prix, destinataires dans le hero, légende du mur. */
+
+.pack-includes {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.pack-includes__title,
+.pack-audience__title {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pack-includes__title {
+  margin-bottom: 10px;
+}
+
+.pack-includes__list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.pack-includes__list li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--serif-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pack-includes__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  height: 1px;
+  background: var(--oxblood);
+}
+
+.pack-includes__list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pack-includes__value {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.pack-price .trust {
+  margin-top: 16px;
+}
+
+.pack-audience {
+  margin-top: 26px;
+  max-width: 56ch;
+}
+
+.pack-audience__title {
+  margin-bottom: 10px;
+}
+
+.pack-audience__list {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+}
+
+.pack-audience__list li {
+  font-family: var(--serif-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pack-audience__list strong {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pack-wall__caption {
+  margin-top: clamp(28px, 4vw, 48px);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.pack-wall {
+  margin-top: 14px;
+}
+
+/* ---- qcm.css ---- */
+/* Page QCM : ligne d’état au-dessus du quiz. Le JS mettra à jour
+   [data-quiz-status] / [data-quiz-status-current] / [data-quiz-status-total]. */
+.quiz-status {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-bottom: 14px;
+  font-family: var(--sans);
+}
+
+.quiz-status__line {
+  margin-right: auto;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-status__line span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.quiz-status__help {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.quiz-status__link {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .quiz-status {
+    gap: 6px 14px;
+  }
+
+  .quiz-status__line {
+    margin-right: 0;
+    width: 100%;
+  }
+}
+
+/* ---- reader-page.css ---- */
+/* Coquille du lecteur : panneau Réglages, rappel du tome, pied.
+   Concaténé dans style-extra.css, chargé avant reader.css : les sélecteurs
+   body.reader ci-dessous priment donc sur reader.css malgré l’ordre. */
+
+body.reader .rd-app {
+  grid-template-rows: 60px auto minmax(0, 1fr) 34px;
+}
+
+/* Rappel discret du tome et de son Collège, sous la barre */
+.rd-docline {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 18px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.rd-docline__tome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.rd-docline__sep {
+  flex: none;
+  color: var(--oxblood);
+}
+
+.rd-docline__college {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Contrôles secondaires regroupés derrière « Réglages » */
+body.reader .rd-bar__right {
+  position: relative;
+}
+
+.rd-settings-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink-2);
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.rd-settings-toggle:hover,
+.rd-settings-toggle[aria-expanded="true"] {
+  border-color: var(--rule);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.rd-settings {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 12px 26px -18px rgba(23, 19, 15, 0.45);
+}
+
+.rd-settings[hidden] {
+  display: none;
+}
+
+/* reader.css masque zoom et plein écran en responsive : le panneau ouvert
+   doit garder ses contrôles, y compris sur mobile. */
+body.reader .rd-settings .rd-icon {
+  display: inline-flex;
+}
+
+body.reader .rd-settings .rd-zoomval {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  body.reader .rd-app {
+    grid-template-rows: 56px auto minmax(0, 1fr) 30px;
+  }
+
+  .rd-docline {
+    padding: 6px 12px;
+  }
+
+  /* reader.css masque les liens de pied en mobile : seul « Pourquoi ce
+     tome » reste, pour ne pas perdre l’accès à la page produit. */
+  body.reader .rd-foot__links {
+    display: flex;
+  }
+
+  body.reader .rd-foot__links a:not(.rd-foot__why) {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .rd-settings-toggle {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.75rem;
+  }
+
+  .rd-settings {
+    top: calc(100% + 8px);
+    padding: 4px;
+  }
+}
+
+/* ---- site.css ---- */
+/* EDN — comportements globaux : tri du catalogue, retour « copié ».
+   Chargé après style.css (concaténé dans style-extra.css par le build).
+   N’impose que l’état actif et le retour de copie ; le reste du style
+   des boutons appartient aux chantiers qui les exposent. */
+
+[data-sort] {
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+[data-sort].is-active,
+[data-sort][aria-pressed="true"] {
+  color: var(--oxblood);
+  border-color: var(--oxblood);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-copy] {
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+[data-copy].is-copied {
+  color: var(--oxblood);
+  border-color: var(--oxblood);
+  background-color: var(--paper-2);
+}
+
+/* annonce le « copié » aux lecteurs d’écran, sans être visible */
+.copy-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sort],
+  [data-copy] {
+    transition: none;
+  }
+}
+
+/* ---- why-pack.css ---- */
+/* Pourquoi le pack : total vérifiable, prix au tome, garantie finale. */
+
+.cmp-total {
+  margin-top: 18px;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif-text);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-total b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cmp-total__sep {
+  color: var(--oxblood);
+}
+
+.cmp-total__sum {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.cmp-pertome {
+  position: relative;
+  margin-top: clamp(22px, 3vw, 32px);
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--rule);
+  background: var(--cream);
+}
+
+.cmp-pertome__title {
+  margin-bottom: 16px;
+  font-family: var(--serif-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.cmp-pertome__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.cmp-pertome__selector {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.cmp-pertome__selector label {
+  flex: 1 1 220px;
+  padding: 12px 16px;
+  border-radius: 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-pertome__selector label + label {
+  border-left: 1px solid var(--rule);
+}
+
+#cmp-pertome-solo:checked ~ .cmp-pertome__selector label[for="cmp-pertome-solo"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#cmp-pertome-pack:checked ~ .cmp-pertome__selector label[for="cmp-pertome-pack"] {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+#cmp-pertome-solo:focus-visible ~ .cmp-pertome__selector label[for="cmp-pertome-solo"],
+#cmp-pertome-pack:focus-visible ~ .cmp-pertome__selector label[for="cmp-pertome-pack"] {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.cmp-pertome__detail {
+  margin-top: 14px;
+  font-family: var(--serif-text);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-pertome__detail b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cmp-pertome__detail--pack {
+  display: none;
+}
+
+#cmp-pertome-pack:checked ~ .cmp-pertome__detail--solo {
+  display: none;
+}
+
+#cmp-pertome-pack:checked ~ .cmp-pertome__detail--pack {
+  display: block;
+}
+
+.cmp-pertome__track {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.cmp-pertome__bar {
+  display: block;
+  height: 6px;
+  border-radius: 0;
+}
+
+.cmp-pertome__bar--solo {
+  width: 100%;
+  background: var(--ink);
+}
+
+.cmp-pertome__bar--pack {
+  background: var(--oxblood);
+}
+
+#cmp-pertome-solo:checked ~ .cmp-pertome__track .cmp-pertome__bar--pack {
+  background: var(--rule-dark);
+}
+
+#cmp-pertome-pack:checked ~ .cmp-pertome__track .cmp-pertome__bar--solo {
+  background: var(--rule-dark);
+}
+
+.cmp-final__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cmp-guarantee {
+  max-width: 36ch;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+@media (max-width: 860px) {
+  .cmp-pertome__selector {
+    flex-direction: column;
+  }
+
+  .cmp-pertome__selector label + label {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+
+  .cmp-total__sum {
+    white-space: normal;
+  }
+
+  .cmp-final__action {
+    width: 100%;
+  }
+
+  .cmp-guarantee {
+    max-width: none;
+  }
+}

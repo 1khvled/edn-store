@@ -1,0 +1,46 @@
+/* Page ressources offertes : compteur en tête de liste, format et poids
+   sous chaque description, rappel du pack après la liste. */
+
+.free-count {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--oxblood);
+}
+
+.free-item__format {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--oxblood);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.free-pack-reminder {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  max-width: 66ch;
+  font-family: var(--serif-text);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.free-pack-reminder a {
+  color: var(--oxblood);
+  border-bottom: 1px solid var(--oxblood);
+}
+
+.free-pack-reminder a:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}

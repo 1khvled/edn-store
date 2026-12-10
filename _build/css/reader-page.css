@@ -1,0 +1,135 @@
+/* Coquille du lecteur : panneau Réglages, rappel du tome, pied.
+   Concaténé dans style-extra.css, chargé avant reader.css : les sélecteurs
+   body.reader ci-dessous priment donc sur reader.css malgré l’ordre. */
+
+body.reader .rd-app {
+  grid-template-rows: 60px auto minmax(0, 1fr) 34px;
+}
+
+/* Rappel discret du tome et de son Collège, sous la barre */
+.rd-docline {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 18px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.rd-docline__tome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.rd-docline__sep {
+  flex: none;
+  color: var(--oxblood);
+}
+
+.rd-docline__college {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Contrôles secondaires regroupés derrière « Réglages » */
+body.reader .rd-bar__right {
+  position: relative;
+}
+
+.rd-settings-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink-2);
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.rd-settings-toggle:hover,
+.rd-settings-toggle[aria-expanded="true"] {
+  border-color: var(--rule);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.rd-settings {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 12px 26px -18px rgba(23, 19, 15, 0.45);
+}
+
+.rd-settings[hidden] {
+  display: none;
+}
+
+/* reader.css masque zoom et plein écran en responsive : le panneau ouvert
+   doit garder ses contrôles, y compris sur mobile. */
+body.reader .rd-settings .rd-icon {
+  display: inline-flex;
+}
+
+body.reader .rd-settings .rd-zoomval {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  body.reader .rd-app {
+    grid-template-rows: 56px auto minmax(0, 1fr) 30px;
+  }
+
+  .rd-docline {
+    padding: 6px 12px;
+  }
+
+  /* reader.css masque les liens de pied en mobile : seul « Pourquoi ce
+     tome » reste, pour ne pas perdre l’accès à la page produit. */
+  body.reader .rd-foot__links {
+    display: flex;
+  }
+
+  body.reader .rd-foot__links a:not(.rd-foot__why) {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .rd-settings-toggle {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.75rem;
+  }
+
+  .rd-settings {
+    top: calc(100% + 8px);
+    padding: 4px;
+  }
+}

@@ -51,6 +51,10 @@ const PRICE_MIN = eur(SOLO_PRICES[0]);
 const PRICE_MAX = eur(SOLO_PRICES[SOLO_PRICES.length - 1]);
 const PER_TOME = (79 / BOOKS.length).toFixed(2).replace(".", ",");
 const UNIT_EQUIV = (SOLO_VALUE / 79).toFixed(1).replace(".", ",");
+/* Prix moyen au tome : à l’unité, SOLO_VALUE divisé par les tomes vendus séparément ; avec le pack, 79 € divisé par tous les tomes. */
+const SOLO_AVG = eur(SOLO_VALUE / SOLO_BOOKS.length);
+const PACK_PER_TOME = eur(79 / BOOKS.length);
+const PACK_BAR_PCT = ((79 / BOOKS.length) / (SOLO_VALUE / SOLO_BOOKS.length) * 100).toFixed(1);
 
 const rowPrice = (b) =>
   isFree(b) ? '<span class="cmp-free">offert</span>'
@@ -218,6 +222,27 @@ const body = `
           </tfoot>
         </table>
       </div>
+      <p class="cmp-total">
+        <b>${SOLO_BOOKS.length} tomes vendus à l’unité = ${eur(SOLO_VALUE)}</b><span class="cmp-total__sep" aria-hidden="true"> · </span>${PACK_ONLY.length} tomes au pack<span class="cmp-total__sep" aria-hidden="true"> · </span>${FREE_BOOKS.length} offerts
+        <span class="cmp-total__sum">(${SOLO_BOOKS.length} + ${PACK_ONLY.length} + ${FREE_BOOKS.length} = ${BOOKS.length} tomes)</span>
+      </p>
+
+      <div class="cmp-pertome" role="radiogroup" aria-label="Ce que vous payez au tome">
+        <p class="cmp-pertome__title">Ce que vous payez au tome</p>
+        <input class="cmp-pertome__input" type="radio" name="cmp-pertome" id="cmp-pertome-solo" checked>
+        <input class="cmp-pertome__input" type="radio" name="cmp-pertome" id="cmp-pertome-pack">
+        <div class="cmp-pertome__selector">
+          <label for="cmp-pertome-solo">À l’unité — ${SOLO_AVG} / tome</label>
+          <label for="cmp-pertome-pack">Avec le pack — ${PACK_PER_TOME} / tome</label>
+        </div>
+        <p class="cmp-pertome__detail cmp-pertome__detail--solo"><b>${SOLO_AVG}</b> par tome vendu à l’unité : ${eur(SOLO_VALUE)} ÷ ${SOLO_BOOKS.length} tomes, le prix moyen du tableau ci-dessus.</p>
+        <p class="cmp-pertome__detail cmp-pertome__detail--pack"><b>${PACK_PER_TOME}</b> par tome avec le pack : 79 € ÷ ${BOOKS.length} tomes, les ${PACK_ONLY.length} tomes au pack et les ${FREE_BOOKS.length} offerts inclus.</p>
+        <div class="cmp-pertome__track" aria-hidden="true">
+          <span class="cmp-pertome__bar cmp-pertome__bar--solo"></span>
+          <span class="cmp-pertome__bar cmp-pertome__bar--pack" style="width:${PACK_BAR_PCT}%"></span>
+        </div>
+      </div>
+
       <p class="cmp-note">Prix à l'unité constatés sur la boutique. Les tomes marqués « offert » ou « au pack » ne sont pas vendus séparément.</p>
     </div>
   </section>
@@ -246,7 +271,10 @@ const body = `
       <div class="faq">${faqHtml}</div>
       <div class="cmp-final">
         <p><b>${BOOKS.length} tomes, ${TOTAL_PAGES.toLocaleString("fr-FR")} pages, 79 €.</b> Un paiement, trois formats, trente jours pour changer d'avis.</p>
-        <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack ${icon("arrow")}</a>
+        <div class="cmp-final__action">
+          <p class="cmp-guarantee">Garantie 30 jours : remboursement par Gumroad si le contenu ne correspond pas à la description.</p>
+          <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack ${icon("arrow")}</a>
+        </div>
       </div>
     </div>
   </section>

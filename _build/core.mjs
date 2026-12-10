@@ -176,6 +176,37 @@ export function icon(name) {
 }
 
 export function head({ title, description, canonical, extraCss = "", schema = "", bodyClass = "", robots = "index, follow" }) {
+  /* sameAs Gumroad sur l’Organization du JSON-LD fourni ; à défaut,
+     un Organization minimal est émis pour que l’entité soit déclarée partout. */
+  let schemaOut = schema;
+  let hasOrg = false;
+  if (schema) {
+    try {
+      const parsed = JSON.parse(schema);
+      const addSameAs = (node) => {
+        if (Array.isArray(node)) node.forEach(addSameAs);
+        else if (node && typeof node === "object") {
+          if (node["@type"] === "Organization") {
+            hasOrg = true;
+            const sameAs = node.sameAs ? [].concat(node.sameAs) : [];
+            if (!sameAs.includes(GUMROAD_PROFILE)) sameAs.push(GUMROAD_PROFILE);
+            node.sameAs = sameAs;
+          }
+          Object.values(node).forEach(addSameAs);
+        }
+      };
+      addSameAs(parsed);
+      if (hasOrg) schemaOut = JSON.stringify(parsed);
+    } catch { /* schéma non-JSON : laissé tel quel */ }
+  }
+  const orgSchema = hasOrg ? "" : JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "EDN — Référence médicale",
+    url: SITE,
+    logo: `${SITE}/covers/01-lca.jpg`,
+    sameAs: ["https://edgettrading.gumroad.com"],
+  });
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -191,13 +222,14 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="covers/01-lca.jpg">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${bodyClass === "book" ? "book" : "website"}">
   <meta property="og:site_name" content="EDN — Référence médicale">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="${SITE}${canonical}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:image" content="${SITE}/covers/01-lca.jpg">
+  <meta property="og:image:alt" content="Couverture — LCA, Lecture critique d’article">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
@@ -208,6 +240,7 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
        bloquante pour les polices. Les woff2 se chargent en swap. -->
   <style>${FONTS_CSS}</style>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-extra.css">
   <script>
     /* Deux compteurs, un seul point d'entrée.
        1. Vercel Web Analytics (window.va) : inerte tant qu'il n'est pas
@@ -260,7 +293,8 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   ${extraCss}
-  ${schema ? `<script type="application/ld+json">${schema}</script>` : ""}
+  ${schemaOut ? `<script type="application/ld+json">${schemaOut}</script>` : ""}
+  ${orgSchema ? `<script type="application/ld+json">${orgSchema}</script>` : ""}
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">Aller au contenu</a>`;

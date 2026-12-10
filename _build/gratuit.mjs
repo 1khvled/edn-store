@@ -1,6 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
   FREE_BOOKS,
   PACK_URL,
+  ROOT,
   captureBlock,
   TOTAL_PAGES,
   cover,
@@ -13,6 +16,26 @@ import {
   escapeHtml,
 } from "./core.mjs";
 
+/* Poids lu sur le disque au moment du build : la ligne format reste juste
+   si un fichier est remplacé, et elle disparaît proprement s’il est absent. */
+function sizeLabel(file) {
+  try {
+    const bytes = fs.statSync(path.join(ROOT, file)).size;
+    if (bytes < 1024 * 1024) return `environ ${Math.max(1, Math.round(bytes / 1024))} Ko`;
+    return `environ ${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} Mo`;
+  } catch {
+    return null;
+  }
+}
+
+function formatLine(entries) {
+  const parts = entries.map(({ label, file }) => {
+    const size = file ? sizeLabel(file) : null;
+    return size ? `${label} · ${size}` : label;
+  });
+  return `<p class="free-item__format">${parts.join(" · ")}</p>`;
+}
+
 const volumes = FREE_BOOKS.map(
   (b) => `<article class="free-item">
     <div class="free-item__num">${pad(b.n)}</div>
@@ -22,6 +45,12 @@ const volumes = FREE_BOOKS.map(
         <span class="tag tag--oxblood">Tome complet</span>
       </div>
       <p class="free-item__desc">Le volume entier, en Word éditable : ${b.pages.toLocaleString("fr-FR")} pages, l'ensemble des chapitres et des tableaux de la spécialité. L'extrait PDF de huit pages permet de juger la maquette dans le lecteur.</p>
+      ${formatLine([
+        b.free_pdf
+          ? { label: "PDF entier", file: b.free_pdf }
+          : { label: "Extrait PDF · 8 pages", file: preview(b) },
+        { label: "Word .docx", file: b.free_download_url },
+      ])}
       <div class="free-item__meta">
         <span>${b.pages.toLocaleString("fr-FR")} pages</span>
         <span>Word .docx</span>
@@ -70,6 +99,7 @@ const body = `
         <h2 class="h2">Le volume entier, pas un aperçu.</h2>
         <p class="lede">Les tomes 01 et 02 sont offerts en entier, en PDF et en Word éditable : le volume complet, pas un extrait.</p>
       </div>
+      <p class="free-count">7 ressources · 0 € · sans inscription</p>
       <div class="free-list">${volumes}</div>
     </div>
   </section>
@@ -91,6 +121,7 @@ const body = `
               <span class="tag">PDF · 17 pages</span>
             </div>
             <p class="free-item__desc">Le déroulé des 15 stations : consigne, feuille de route du patient standardisé, chronométrage minute par minute et grille d'évaluation sur 20 points.</p>
+            ${formatLine([{ label: "PDF", file: "Guide-Officiel-Stations-ECOS-2026.pdf" }])}
             <div class="free-item__meta"><span>17 pages</span><span>PDF</span><span>Édition 2026</span></div>
           </div>
           <div class="free-item__actions">
@@ -107,6 +138,7 @@ const body = `
               <span class="tag">PDF · Word</span>
             </div>
             <p class="free-item__desc">Cinquante pages de questions à réponses multiples, avec une correction argumentée pour chaque proposition — y compris les distracteurs.</p>
+            ${formatLine([{ label: "PDF", file: "Banque-QCM-100-Questions-Corrigees.pdf" }, { label: "Word .docx", file: "Banque-QCM-100-Questions-Corrigees.docx" }])}
             <div class="free-item__meta"><span>50 pages</span><span>100 questions</span><span>PDF et Word</span></div>
           </div>
           <div class="free-item__actions">
@@ -126,6 +158,7 @@ const body = `
               <span class="tag">PDF · Word</span>
             </div>
             <p class="free-item__desc">Une grille d'audit pour suivre les pièges récurrents : item, nature de l'erreur, cause, date de révision. Douze pages à imprimer ou à remplir dans Word.</p>
+            ${formatLine([{ label: "PDF", file: "Carnet-d-Erreurs-EDN-Major-2025.pdf" }, { label: "Word .docx", file: "Carnet-d-Erreurs-EDN-Major-2025.docx" }])}
             <div class="free-item__meta"><span>12 pages</span><span>PDF et Word</span></div>
           </div>
           <div class="free-item__actions">
@@ -145,6 +178,7 @@ const body = `
               <span class="tag">Word</span>
             </div>
             <p class="free-item__desc">Comment lire un référentiel, hiérarchiser les items Rang A et Rang B, construire un planning de révision et préparer une station ECOS.</p>
+            ${formatLine([{ label: "Word .docx", file: "Guide-Methodologique-EDN-ECOS-Offert.docx" }])}
             <div class="free-item__meta"><span>Word .docx</span><span>Méthode</span></div>
           </div>
           <div class="free-item__actions">
@@ -160,6 +194,7 @@ const body = `
               <span class="tag">Word</span>
             </div>
             <p class="free-item__desc">Les repères anatomiques et les syndromes neurologiques à connaître, présentés en fiches courtes. Un complément au tome 02.</p>
+            ${formatLine([{ label: "Word .docx", file: "Fiches-Anatomie-Semiologie-Neurologie.docx" }])}
             <div class="free-item__meta"><span>Word .docx</span><span>Neurologie</span></div>
           </div>
           <div class="free-item__actions">
@@ -167,6 +202,7 @@ const body = `
           </div>
         </article>
       </div>
+      <p class="free-pack-reminder">Pour poursuivre après ces fichiers, l’ensemble des 28 volumes est réuni dans le pack : <a href="pack.html">Découvrir le pack</a>.</p>
     </div>
   </section>
 

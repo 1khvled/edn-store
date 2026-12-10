@@ -1,0 +1,182 @@
+/* Pourquoi le pack : total vérifiable, prix au tome, garantie finale. */
+
+.cmp-total {
+  margin-top: 18px;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif-text);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-total b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cmp-total__sep {
+  color: var(--oxblood);
+}
+
+.cmp-total__sum {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.cmp-pertome {
+  position: relative;
+  margin-top: clamp(22px, 3vw, 32px);
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--rule);
+  background: var(--cream);
+}
+
+.cmp-pertome__title {
+  margin-bottom: 16px;
+  font-family: var(--serif-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.cmp-pertome__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.cmp-pertome__selector {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.cmp-pertome__selector label {
+  flex: 1 1 220px;
+  padding: 12px 16px;
+  border-radius: 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-pertome__selector label + label {
+  border-left: 1px solid var(--rule);
+}
+
+#cmp-pertome-solo:checked ~ .cmp-pertome__selector label[for="cmp-pertome-solo"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#cmp-pertome-pack:checked ~ .cmp-pertome__selector label[for="cmp-pertome-pack"] {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+#cmp-pertome-solo:focus-visible ~ .cmp-pertome__selector label[for="cmp-pertome-solo"],
+#cmp-pertome-pack:focus-visible ~ .cmp-pertome__selector label[for="cmp-pertome-pack"] {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.cmp-pertome__detail {
+  margin-top: 14px;
+  font-family: var(--serif-text);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-pertome__detail b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cmp-pertome__detail--pack {
+  display: none;
+}
+
+#cmp-pertome-pack:checked ~ .cmp-pertome__detail--solo {
+  display: none;
+}
+
+#cmp-pertome-pack:checked ~ .cmp-pertome__detail--pack {
+  display: block;
+}
+
+.cmp-pertome__track {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.cmp-pertome__bar {
+  display: block;
+  height: 6px;
+  border-radius: 0;
+}
+
+.cmp-pertome__bar--solo {
+  width: 100%;
+  background: var(--ink);
+}
+
+.cmp-pertome__bar--pack {
+  background: var(--oxblood);
+}
+
+#cmp-pertome-solo:checked ~ .cmp-pertome__track .cmp-pertome__bar--pack {
+  background: var(--rule-dark);
+}
+
+#cmp-pertome-pack:checked ~ .cmp-pertome__track .cmp-pertome__bar--solo {
+  background: var(--rule-dark);
+}
+
+.cmp-final__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cmp-guarantee {
+  max-width: 36ch;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+@media (max-width: 860px) {
+  .cmp-pertome__selector {
+    flex-direction: column;
+  }
+
+  .cmp-pertome__selector label + label {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+
+  .cmp-total__sum {
+    white-space: normal;
+  }
+
+  .cmp-final__action {
+    width: 100%;
+  }
+
+  .cmp-guarantee {
+    max-width: none;
+  }
+}

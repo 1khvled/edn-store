@@ -14,11 +14,15 @@
     const counts = {};
     for (const e of list) counts[e.n] = (counts[e.n] || 0) + 1;
     const countsHtml = Object.keys(counts)
-      .sort((a, b) => counts[b] - counts[a])
+      .sort((a, b) => String(a).localeCompare(String(b), "fr"))
       .map((k) => '<div class="bilan-stat"><b>' + counts[k] + "</b><span>" + esc(k) + "</span></div>")
       .join("");
+    const views = counts.view || 0;
+    const clicks = list.length - views;
+    const rate = views ? (clicks / views * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %" : "—";
+    const rateHtml = '<div class="bilan-stat bilan-stat--rate"><b>' + rate + "</b><span>taux de clic — clics / vues</span></div>";
     document.querySelector("[data-bilan-counts]").innerHTML =
-      countsHtml || '<p class="bilan-note">Rien à afficher : naviguez sur le site puis revenez.</p>';
+      countsHtml ? countsHtml + rateHtml : rateHtml + '<p class="bilan-note">Rien à afficher : naviguez sur le site puis revenez.</p>';
 
     const byBook = {};
     for (const e of list) if (e.b) byBook[e.b] = (byBook[e.b] || 0) + 1;
@@ -53,6 +57,36 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
 
+  const buildReport = () => {
+    const list = read();
+    const counts = {};
+    const byBook = {};
+    const byPath = {};
+    for (const e of list) {
+      counts[e.n] = (counts[e.n] || 0) + 1;
+      if (e.b) byBook[e.b] = (byBook[e.b] || 0) + 1;
+      byPath[e.p] = (byPath[e.p] || 0) + 1;
+    }
+    const views = counts.view || 0;
+    const clicks = list.length - views;
+    const rate = views ? (clicks / views * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %" : "—";
+    const lines = [
+      "Bilan local du tunnel — export du " + fmt(Date.now()),
+      list.length + " événement" + (list.length > 1 ? "s" : "") + " · depuis le " + (list.length ? fmt(list[0].t) : "—"),
+      "Taux de clic : " + rate + " (" + clicks + " clics / " + views + " vues)",
+      "",
+      "Événements (par nom) :",
+      ...Object.keys(counts).sort((a, b) => String(a).localeCompare(String(b), "fr")).map((k) => "- " + k + " : " + counts[k]),
+      "",
+      "Par tome :",
+      ...Object.entries(byBook).sort((a, b) => b[1] - a[1]).map(([k, v]) => "- " + k + " : " + v),
+      "",
+      "Par page :",
+      ...Object.entries(byPath).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => "- " + k + " : " + v),
+    ];
+    return lines.join("\n");
+  };
+
   document.querySelector("[data-export=csv]").addEventListener("click", () => {
     const rows = [["date", "event", "book", "path"]];
     for (const e of read()) rows.push([new Date(e.t).toISOString(), e.n, e.b || "", e.p]);
@@ -64,6 +98,17 @@
     download("edn-tunnel-" + new Date().toISOString().slice(0, 10) + ".json",
       JSON.stringify({ exportedAt: new Date().toISOString(), events: read() }, null, 2), "application/json");
   });
+
+  const copyButton = document.querySelector("[data-copy-report]");
+  if (copyButton) {
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildReport());
+      } catch (err) {
+        /* Repli silencieux : presse-papiers indisponible, rien à signaler. */
+      }
+    });
+  }
 
   document.querySelector("[data-clear]").addEventListener("click", () => {
     if (confirm("Effacer le journal de ce navigateur ?")) { localStorage.removeItem(KEY); render(); }

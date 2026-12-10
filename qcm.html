@@ -20,6 +20,7 @@
   <meta property="og:title" content="QCM corrigés — EDN &amp; ECOS 2026 | EDN">
   <meta property="og:description" content="Quarante-six QCM à réponses multiples pour les EDN, corrigés et argumentés, avec filtres par spécialité et score. Entraînement gratuit.">
   <meta property="og:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
+  <meta property="og:image:alt" content="Couverture — LCA, Lecture critique d’article">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QCM corrigés — EDN &amp; ECOS 2026 | EDN">
   <meta name="twitter:description" content="Quarante-six QCM à réponses multiples pour les EDN, corrigés et argumentés, avec filtres par spécialité et score. Entraînement gratuit.">
@@ -119,6 +120,7 @@
 }
 </style>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-extra.css">
   <script>
     /* Deux compteurs, un seul point d'entrée.
        1. Vercel Web Analytics (window.va) : inerte tant qu'il n'est pas
@@ -172,6 +174,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
   
   
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg","sameAs":["https://edgettrading.gumroad.com"]}</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -225,6 +228,11 @@
   <section class="section section--flush">
     <div class="wrap">
       <div class="quiz-wrap" data-quiz>
+        <div class="quiz-status">
+          <p class="quiz-status__line" data-quiz-status data-current="1" data-total="46" aria-live="polite">Question <span data-quiz-status-current>1</span> sur <span data-quiz-status-total>46</span></p>
+          <p class="quiz-status__help">A–E pour cocher, Entrée pour valider</p>
+          <a class="link-quiet quiz-status__link" href="gratuit.html">Voir la correction type</a>
+        </div>
         <div class="quiz-top">
           <div class="quiz-top__filters" data-quiz-filters>
             <button class="filter is-active" type="button" data-specialty="all">Toutes</button>

@@ -47,6 +47,11 @@ const body = `
   <section class="section section--flush">
     <div class="wrap">
       <div class="quiz-wrap" data-quiz>
+        <div class="quiz-status">
+          <p class="quiz-status__line" data-quiz-status data-current="1" data-total="${QCMS.length}" aria-live="polite">Question <span data-quiz-status-current>1</span> sur <span data-quiz-status-total>${QCMS.length}</span></p>
+          <p class="quiz-status__help">A–E pour cocher, Entrée pour valider</p>
+          <a class="link-quiet quiz-status__link" href="gratuit.html">Voir la correction type</a>
+        </div>
         <div class="quiz-top">
           <div class="quiz-top__filters" data-quiz-filters>
             <button class="filter is-active" type="button" data-specialty="all">Toutes</button>

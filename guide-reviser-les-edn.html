@@ -20,6 +20,7 @@
   <meta property="og:title" content="Réviser les EDN : la méthode qui tient sur douze mois | EDN — Référence médicale">
   <meta property="og:description" content="Comment organiser une année de révision EDN : découpage par Collège, rangs A et B, répétition espacée, carnet d&#39;erreurs et QCM. Méthode concrète, sans promesse.">
   <meta property="og:image" content="https://edn-store.vercel.app/covers/01-lca.jpg">
+  <meta property="og:image:alt" content="Couverture — LCA, Lecture critique d’article">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Réviser les EDN : la méthode qui tient sur douze mois | EDN — Référence médicale">
   <meta name="twitter:description" content="Comment organiser une année de révision EDN : découpage par Collège, rangs A et B, répétition espacée, carnet d&#39;erreurs et QCM. Méthode concrète, sans promesse.">
@@ -119,6 +120,7 @@
 }
 </style>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-extra.css">
   <script>
     /* Deux compteurs, un seul point d'entrée.
        1. Vercel Web Analytics (window.va) : inerte tant qu'il n'est pas
@@ -171,7 +173,8 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Réviser les EDN : la méthode qui tient sur douze mois","description":"Comment organiser une année de révision EDN : découpage par Collège, rangs A et B, répétition espacée, carnet d'erreurs et QCM. Méthode concrète, sans promesse.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-reviser-les-edn","author":{"@type":"Organization","name":"EDN — Référence médicale"},"publisher":{"@type":"Organization","name":"EDN — Référence médicale"},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"Méthode"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien d'heures par jour faut-il réviser ?","acceptedAnswer":{"@type":"Answer","text":"Il n'existe pas de chiffre universel : un interne qui travaille et un externe à plein temps n'ont pas le même budget. Ce qui compte est la régularité et la trace écrite de chaque séance, pas le total horaire."}},{"@type":"Question","name":"Faut-il lire tous les Collèges en entier ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il faut lire les rangs A en entier, traiter les rangs B en priorité sur les spécialités que vous visez, et accepter de laisser des chapitres en survol. Un programme « fini » à 80 % et révisé vaut mieux qu'un programme lu à 100 % et oublié."}},{"@type":"Question","name":"Papier ou écran ?","acceptedAnswer":{"@type":"Answer","text":"Les deux, pour des usages différents : l'écran pour chercher et faire des QCM, le papier pour la fiche d'erreurs et les tableaux à annoter. Le format compte moins que le fait de revenir dessus."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"Réviser les EDN : la méthode qui tient sur douze mois","item":"https://edn-store.vercel.app/guide-reviser-les-edn"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Réviser les EDN : la méthode qui tient sur douze mois","description":"Comment organiser une année de révision EDN : découpage par Collège, rangs A et B, répétition espacée, carnet d'erreurs et QCM. Méthode concrète, sans promesse.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-reviser-les-edn","author":{"@type":"Organization","name":"EDN — Référence médicale","sameAs":["https://edgettrading.gumroad.com"]},"publisher":{"@type":"Organization","name":"EDN — Référence médicale","sameAs":["https://edgettrading.gumroad.com"]},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"Méthode"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien d'heures par jour faut-il réviser ?","acceptedAnswer":{"@type":"Answer","text":"Il n'existe pas de chiffre universel : un interne qui travaille et un externe à plein temps n'ont pas le même budget. Ce qui compte est la régularité et la trace écrite de chaque séance, pas le total horaire."}},{"@type":"Question","name":"Faut-il lire tous les Collèges en entier ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il faut lire les rangs A en entier, traiter les rangs B en priorité sur les spécialités que vous visez, et accepter de laisser des chapitres en survol. Un programme « fini » à 80 % et révisé vaut mieux qu'un programme lu à 100 % et oublié."}},{"@type":"Question","name":"Papier ou écran ?","acceptedAnswer":{"@type":"Answer","text":"Les deux, pour des usages différents : l'écran pour chercher et faire des QCM, le papier pour la fiche d'erreurs et les tableaux à annoter. Le format compte moins que le fait de revenir dessus."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"Réviser les EDN : la méthode qui tient sur douze mois","item":"https://edn-store.vercel.app/guide-reviser-les-edn"}]}]}</script>
+  
 </head>
 <body class="guide">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -243,7 +246,12 @@
       <div class="guide-cta">
         <p><b>Les 28 référentiels, composés comme un livre.</b> 10 490 pages, 8 141 tableaux.</p>
         <a class="btn btn--sm" href="catalogue.html">Voir la collection <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div></article>
+      </div>
+        <div class="guide-takeaways">
+          <p class="guide-takeaways__label">À retenir en 3 points</p>
+          <ul class="guide-takeaways__list"><li>Découpez l’année en blocs de Collèges datés, jamais en chapitres sans fin.</li><li>Tenez un carnet d’erreurs : chaque QCM raté devient une ligne à retravailler.</li><li>Gardez le cycle 1 – 3 – 7 – 21 et un jour sans révision chaque semaine.</li></ul>
+        </div>
+      </article>
       <aside class="guide-aside">
         <p class="guide-aside__label">À lire ensuite</p>
         <ul class="guide-aside__list">
