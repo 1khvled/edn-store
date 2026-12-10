@@ -4328,7 +4328,11 @@ img {
   }
 
   .hero {
-    padding-top: 34px;
+    padding-top: 20px;
+  }
+
+  .hero__copy .eyebrow {
+    margin-bottom: 14px;
   }
 
   .hero__grid {
@@ -4341,6 +4345,8 @@ img {
     margin-inline: auto;
     order: -1;
   }
+
+
 
   .hero__title {
     max-width: 12ch;
@@ -4484,7 +4490,7 @@ img {
   }
 
   .display {
-    font-size: clamp(2.9rem, 14vw, 4.6rem);
+    font-size: clamp(2.7rem, 12.6vw, 4.4rem);
   }
 
   .h2 {
@@ -4498,9 +4504,24 @@ img {
     line-height: 0.94;
   }
 
+  /* les couvertures ne doivent pas repousser le bouton d'achat hors de
+     l'écran : 240 px suffisent à montrer qu'il y a un livre */
+  .hero__plate {
+    width: min(240px, 66%);
+  }
+
+  /* la légende répète ce que la couverture dit déjà : elle coûte 28 px
+     au-dessus de la ligne de flottaison sur un téléphone */
   .hero__caption {
-    font-size: 0.75rem;
-    gap: 2px 16px;
+    display: none;
+  }
+
+  .hero__lede {
+    margin-top: 14px;
+  }
+
+  .hero__actions {
+    margin-top: 16px;
   }
 
   .hero__caption-note {
