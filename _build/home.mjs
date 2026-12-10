@@ -22,6 +22,7 @@ import {
   readerUrl,
   writePage,
   escapeHtml,
+  trustRow,
 } from "./core.mjs";
 
 const homeSchema = JSON.stringify({
@@ -114,9 +115,11 @@ const body = `
           <h1 class="display hero__title">Les référentiels des Collèges, composés comme <em>un livre.</em></h1>
           <p class="lede hero__lede">Vingt-huit volumes, ${TOTAL_PAGES.toLocaleString("fr-FR")} pages, ${TOTAL_TABLES.toLocaleString("fr-FR")} tableaux. Le programme des EDN et des ECOS, mis en page pour être lu — pas seulement téléchargé.</p>
           <div class="hero__actions">
-            <a class="btn" href="catalogue.html">Parcourir la collection ${icon("arrow")}</a>
+            <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack — 79 € ${icon("arrow")}</a>
+            <a class="link-arrow" href="catalogue.html">Parcourir la collection ${icon("arrow")}</a>
             <a class="link-arrow" href="reader.html?book=01-lca">Lire un extrait ${icon("arrow")}</a>
           </div>
+          ${trustRow()}
         </div>
         <figure class="hero__plate">
           <div class="hero__stack">
@@ -339,7 +342,7 @@ const body = `
       <div class="free-list">${freeCards}</div>
 
       <div class="section__foot">
-        <p class="caption">Les PDF intégraux des tomes 01 et 02 sont en recomposition. Les fichiers Word sont disponibles immédiatement.</p>
+        <p class="caption">Les tomes 01 et 02 sont offerts en entier, en PDF et en Word éditable : le volume complet, pas un extrait.</p>
         <a class="link-arrow" href="gratuit.html">Toutes les ressources offertes ${icon("arrow")}</a>
       </div>
     </div>

@@ -627,6 +627,11 @@ body.menu-open {
   margin-top: clamp(26px, 3vw, 38px);
 }
 
+.hero__copy .trust {
+  margin-top: 22px;
+  max-width: 460px;
+}
+
 /* The two covers sit in a fixed-ratio stack, so they can never spill over
    the copy — at any width. The caption is a real row under the stack, not an
    overlay on top of the artwork. */

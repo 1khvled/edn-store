@@ -68,7 +68,7 @@ const body = `
       <div class="section__head">
         <p class="eyebrow"><span class="eyebrow__num">02</span> Les deux tomes</p>
         <h2 class="h2">Le volume entier, pas un aperçu.</h2>
-        <p class="lede">Les tomes 01 et 02 sont offerts en Word. Le PDF intégral de ces deux volumes est en recomposition ; l'extrait de huit pages reste disponible.</p>
+        <p class="lede">Les tomes 01 et 02 sont offerts en entier, en PDF et en Word éditable : le volume complet, pas un extrait.</p>
       </div>
       <div class="free-list">${volumes}</div>
     </div>
