@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-29T21:19:35.661Z",
+  "checkedAt": "2026-12-29T22:58:23.101Z",
   "ok": false,
   "auditDate": "2026-12-09T22:14:47.124Z",
-  "ageDays": 19,
+  "ageDays": 20,
   "products": 23,
   "priceMismatch": 22,
   "staleFiles": 23,
   "publishedFalse": 23,
   "reasons": [
-    "audit vieux de 19 jours (max 14)",
+    "audit vieux de 20 jours (max 14)",
     "22/23 prix différents du site",
     "23/23 fichiers antérieurs aux PDF",
     "23/23 produits non publiés"

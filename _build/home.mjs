@@ -123,13 +123,30 @@ const body = `
         </div>
 
         <figure class="hero__plate">
-          <div class="hero__v2-card">
-            <img src="previews/apres-v2.webp" alt="Extrait réel Édition 2.0 — Tableaux couleur, badges Rang A et encadrés Objectifs R2C" width="800" height="1130" fetchpriority="high" decoding="async">
-            <div class="hero__v2-bar">
-              <span><strong>Tome 10 · Gériatrie</strong> — Édition 2.0</span>
-              <a href="#lecteur" style="color:#f3eee3;text-decoration:underline;text-underline-offset:3px;">Feuilleter en direct ↓</a>
-            </div>
+          <div class="hero__fan" aria-label="Aperçu de la collection EDN Édition 2.0">
+            <a class="hero__book hero__book--left" href="livre-02-neurologie.html" aria-label="Tome 02 · Neurologie">
+              <picture class="cover-pic">
+                <source type="image/webp" srcset="covers/02-neurologie-640.webp 640w, covers/02-neurologie-960.webp 960w" sizes="240px">
+                <img src="covers/02-neurologie.jpg" alt="Couverture Tome 02 — Neurologie" width="1600" height="2560" fetchpriority="high" decoding="async">
+              </picture>
+            </a>
+            <a class="hero__book hero__book--center" href="livre-04-cardiologie.html" aria-label="Tome 04 · Cardiologie">
+              <picture class="cover-pic">
+                <source type="image/webp" srcset="covers/04-cardiologie-640.webp 640w, covers/04-cardiologie-960.webp 960w" sizes="280px">
+                <img src="covers/04-cardiologie.jpg" alt="Couverture Tome 04 — Cardiologie" width="1600" height="2560" fetchpriority="high" decoding="async">
+              </picture>
+            </a>
+            <a class="hero__book hero__book--right" href="livre-09-dermatologie.html" aria-label="Tome 09 · Dermatologie">
+              <picture class="cover-pic">
+                <source type="image/webp" srcset="covers/09-dermatologie-640.webp 640w, covers/09-dermatologie-960.webp 960w" sizes="240px">
+                <img src="covers/09-dermatologie.jpg" alt="Couverture Tome 09 — Dermatologie" width="1600" height="2560" fetchpriority="high" decoding="async">
+              </picture>
+            </a>
           </div>
+          <figcaption class="hero__fan-bar">
+            <span><strong>28 volumes · Édition 2.0</strong> — Couvertures &amp; maquette refondues</span>
+            <a href="#lecteur">Feuilleter en direct ↓</a>
+          </figcaption>
         </figure>
       </div>
 
