@@ -158,7 +158,7 @@
         var name = el.getAttribute("data-track");
         var href = el.getAttribute("href") || "";
         if (!name) {
-          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          if (el.hasAttribute("data-paddle-product")) name = el.getAttribute("data-paddle-product") === "pack" ? "cta_pack" : "cta_buy";
           else if (href.indexOf("reader.html") > -1) name = "extract_open";
           else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
           else return;
@@ -173,7 +173,7 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"ECOS : préparer les stations sans y passer l'année","description":"Comment aborder les ECOS : structure d'une station, grille d'évaluation, annonce et communication, entraînement à deux. Méthode et erreurs à éviter.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-preparer-les-ecos","author":{"@type":"Organization","name":"EDN — Référence médicale","sameAs":["https://edgettrading.gumroad.com"]},"publisher":{"@type":"Organization","name":"EDN — Référence médicale","sameAs":["https://edgettrading.gumroad.com"]},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"ECOS"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien de stations faut-il travailler ?","acceptedAnswer":{"@type":"Answer","text":"Mieux vaut dix stations corrigées en profondeur que cinquante enchaînées. La progression vient de la correction, pas du volume."}},{"@type":"Question","name":"Faut-il connaître par cœur les grilles ?","acceptedAnswer":{"@type":"Answer","text":"Non, il faut connaître les gestes qu'elles récompensent : annoncer, examiner en parlant, reformuler, proposer une conduite. Les grilles changent, ces gestes non."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"ECOS : préparer les stations sans y passer l'année","item":"https://edn-store.vercel.app/guide-preparer-les-ecos"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"ECOS : préparer les stations sans y passer l'année","description":"Comment aborder les ECOS : structure d'une station, grille d'évaluation, annonce et communication, entraînement à deux. Méthode et erreurs à éviter.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-preparer-les-ecos","author":{"@type":"Organization","name":"EDN — Référence médicale"},"publisher":{"@type":"Organization","name":"EDN — Référence médicale"},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"ECOS"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien de stations faut-il travailler ?","acceptedAnswer":{"@type":"Answer","text":"Mieux vaut dix stations corrigées en profondeur que cinquante enchaînées. La progression vient de la correction, pas du volume."}},{"@type":"Question","name":"Faut-il connaître par cœur les grilles ?","acceptedAnswer":{"@type":"Answer","text":"Non, il faut connaître les gestes qu'elles récompensent : annoncer, examiner en parlant, reformuler, proposer une conduite. Les grilles changent, ces gestes non."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"ECOS : préparer les stations sans y passer l'année","item":"https://edn-store.vercel.app/guide-preparer-les-ecos"}]}]}</script>
   
 </head>
 <body class="guide">
@@ -202,7 +202,7 @@
   </nav>
   <div class="drawer__foot">
     <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <p class="caption">28 volumes · 10 490 pages · Word, PDF, ePub</p>
+    <p class="caption">28 volumes · 2 800 pages · Word, PDF, ePub</p>
   </div>
 </div>
 
@@ -323,8 +323,9 @@
       <div class="footer__col">
         <h3>Édition</h3>
         <ul>
-          <li><a href="pack.html">Le pack intégral</a></li>
-          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html">Le pack intégral (79 €)</a></li>
+          <li><a href="pourquoi-le-pack.html">Comparatif &amp; calcul</a></li>
+          <li><a href="partenariats.html">Partenariats Corpos &amp; Créateurs</a></li>
           <li><a href="pack.html#questions">Questions fréquentes</a></li>
         </ul>
       </div>

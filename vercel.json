@@ -7,6 +7,7 @@
     { "source": "/gratuit", "destination": "/gratuit.html" },
     { "source": "/pack", "destination": "/pack.html" },
     { "source": "/reader", "destination": "/reader.html" },
+    { "source": "/partenariats", "destination": "/partenariats.html" },
     { "source": "/cgv", "destination": "/cgv.html" },
     { "source": "/remboursement", "destination": "/remboursement.html" },
     { "source": "/confidentialite", "destination": "/confidentialite.html" },

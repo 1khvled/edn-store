@@ -158,7 +158,7 @@
         var name = el.getAttribute("data-track");
         var href = el.getAttribute("href") || "";
         if (!name) {
-          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          if (el.hasAttribute("data-paddle-product")) name = el.getAttribute("data-paddle-product") === "pack" ? "cta_pack" : "cta_buy";
           else if (href.indexOf("reader.html") > -1) name = "extract_open";
           else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
           else return;
@@ -173,7 +173,7 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Réviser les EDN : la méthode qui tient sur douze mois","description":"Comment organiser une année de révision EDN : découpage par Collège, rangs A et B, répétition espacée, carnet d'erreurs et QCM. Méthode concrète, sans promesse.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-reviser-les-edn","author":{"@type":"Organization","name":"EDN — Référence médicale","sameAs":["https://edgettrading.gumroad.com"]},"publisher":{"@type":"Organization","name":"EDN — Référence médicale","sameAs":["https://edgettrading.gumroad.com"]},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"Méthode"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien d'heures par jour faut-il réviser ?","acceptedAnswer":{"@type":"Answer","text":"Il n'existe pas de chiffre universel : un interne qui travaille et un externe à plein temps n'ont pas le même budget. Ce qui compte est la régularité et la trace écrite de chaque séance, pas le total horaire."}},{"@type":"Question","name":"Faut-il lire tous les Collèges en entier ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il faut lire les rangs A en entier, traiter les rangs B en priorité sur les spécialités que vous visez, et accepter de laisser des chapitres en survol. Un programme « fini » à 80 % et révisé vaut mieux qu'un programme lu à 100 % et oublié."}},{"@type":"Question","name":"Papier ou écran ?","acceptedAnswer":{"@type":"Answer","text":"Les deux, pour des usages différents : l'écran pour chercher et faire des QCM, le papier pour la fiche d'erreurs et les tableaux à annoter. Le format compte moins que le fait de revenir dessus."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"Réviser les EDN : la méthode qui tient sur douze mois","item":"https://edn-store.vercel.app/guide-reviser-les-edn"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Réviser les EDN : la méthode qui tient sur douze mois","description":"Comment organiser une année de révision EDN : découpage par Collège, rangs A et B, répétition espacée, carnet d'erreurs et QCM. Méthode concrète, sans promesse.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-reviser-les-edn","author":{"@type":"Organization","name":"EDN — Référence médicale"},"publisher":{"@type":"Organization","name":"EDN — Référence médicale"},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"Méthode"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien d'heures par jour faut-il réviser ?","acceptedAnswer":{"@type":"Answer","text":"Il n'existe pas de chiffre universel : un interne qui travaille et un externe à plein temps n'ont pas le même budget. Ce qui compte est la régularité et la trace écrite de chaque séance, pas le total horaire."}},{"@type":"Question","name":"Faut-il lire tous les Collèges en entier ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il faut lire les rangs A en entier, traiter les rangs B en priorité sur les spécialités que vous visez, et accepter de laisser des chapitres en survol. Un programme « fini » à 80 % et révisé vaut mieux qu'un programme lu à 100 % et oublié."}},{"@type":"Question","name":"Papier ou écran ?","acceptedAnswer":{"@type":"Answer","text":"Les deux, pour des usages différents : l'écran pour chercher et faire des QCM, le papier pour la fiche d'erreurs et les tableaux à annoter. Le format compte moins que le fait de revenir dessus."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"Réviser les EDN : la méthode qui tient sur douze mois","item":"https://edn-store.vercel.app/guide-reviser-les-edn"}]}]}</script>
   
 </head>
 <body class="guide">
@@ -202,7 +202,7 @@
   </nav>
   <div class="drawer__foot">
     <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <p class="caption">28 volumes · 10 490 pages · Word, PDF, ePub</p>
+    <p class="caption">28 volumes · 2 800 pages · Word, PDF, ePub</p>
   </div>
 </div>
 
@@ -244,7 +244,7 @@
       <p>Un référentiel de 650 pages composé comme un livre — marges, folios, tableaux alignés — se travaille assis, au feuilleteur, avec un crayon. Le même texte en colonne de forum se lit en diagonale. La forme n'est pas un détail : elle décide de la vitesse à laquelle vous abandonnez.</p>
 
       <div class="guide-cta">
-        <p><b>Les 28 référentiels, composés comme un livre.</b> 10 490 pages, 8 141 tableaux.</p>
+        <p><b>Les 28 référentiels, composés comme un livre.</b> 2 800 pages, 2 400 tableaux.</p>
         <a class="btn btn--sm" href="catalogue.html">Voir la collection <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
         <div class="guide-takeaways">
@@ -324,8 +324,9 @@
       <div class="footer__col">
         <h3>Édition</h3>
         <ul>
-          <li><a href="pack.html">Le pack intégral</a></li>
-          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html">Le pack intégral (79 €)</a></li>
+          <li><a href="pourquoi-le-pack.html">Comparatif &amp; calcul</a></li>
+          <li><a href="partenariats.html">Partenariats Corpos &amp; Créateurs</a></li>
           <li><a href="pack.html#questions">Questions fréquentes</a></li>
         </ul>
       </div>

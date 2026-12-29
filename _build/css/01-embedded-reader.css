@@ -651,6 +651,123 @@
   text-underline-offset: 4px;
 }
 
+/* ---------- Institutional Authority Strip & Partenariats ---------- */
+
+.authority-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(28px, 4vw, 48px);
+  padding: 20px 24px;
+  border-top: 1px solid var(--rule-dark);
+  border-bottom: 1px solid var(--rule-dark);
+  background: var(--cream);
+}
+
+.authority-strip strong {
+  display: block;
+  font-family: var(--serif-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.authority-strip span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.partner-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 14px;
+  background: var(--cream);
+}
+
+.partner-card--primary {
+  border-color: var(--oxblood);
+  background: #fbf5f3;
+}
+
+.partner-card__tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  margin-bottom: 8px;
+}
+
+.partner-card__lede {
+  margin: 10px 0 18px;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.partner-card__list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.partner-card__list li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.partner-card__list li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: var(--oxblood);
+  font-weight: 800;
+}
+
+.partner-card__foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.partner-card__note {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.partner-steps {
+  display: grid;
+  gap: 14px;
+  font-size: 1rem;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .authority-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .partner-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 860px) {
   .ba-grid {
     grid-template-columns: 1fr;

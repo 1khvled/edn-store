@@ -132,6 +132,14 @@ const body = `
           </div>
         </figure>
       </div>
+
+      <div class="authority-strip" aria-label="Garanties éditoriales">
+        <div><strong>28 Collèges</strong><span>Programme R2C &amp; ECOS 2026</span></div>
+        <div><strong>${TOTAL_PAGES.toLocaleString("fr-FR")} pages</strong><span>PDF A4 couleur + ePub 3 + Word</span></div>
+        <div><strong>1 400+ visuels</strong><span>Photos cliniques, ECG &amp; schémas</span></div>
+        <div><strong>Paiement Paddle</strong><span>CB, Apple Pay, PayPal · TVA incluse</span></div>
+        <div><strong>Garantie 30 jours</strong><span>Remboursement intégral sans friction</span></div>
+      </div>
     </div>
   </section>
 

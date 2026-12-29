@@ -2,18 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { SITE, BRAND_NAME, SUPPORT_EMAIL } from "./site-config.mjs";
+export { SITE, BRAND_NAME, SUPPORT_EMAIL };
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..");
 
-export const SITE = "https://edn-store.vercel.app";
-
-/* La capture d'email passe par Gumroad : c'est lui qui collecte l'adresse,
-   pas nous. Un seul endroit à changer le jour où un produit gratuit
-   « Guide ECOS » existe (0 €) : la constante ci-dessous. D'ici là, elle
-   pointe le profil, qui accepte les abonnés. */
-export const GUMROAD_PROFILE = "https://edgettrading.gumroad.com";
-export const NEWSLETTER_URL = GUMROAD_PROFILE;
-export const NEWSLETTER_LABEL = "Recevoir le guide ECOS";
+export const NEWSLETTER_URL = "Guide-Officiel-Stations-ECOS-2026.pdf";
+export const NEWSLETTER_LABEL = "Télécharger le guide ECOS";
 
 /* La réassurance au moment de décider : formats, remboursement, immédiateté.
    Placée juste sous le bouton d'achat, pas dans une FAQ à trois écrans. */
@@ -41,8 +37,8 @@ export function captureBlock({ compact = false } = {}) {
     </div>
   </aside>`;
 }
-export const PACK_URL = "https://edgettrading.gumroad.com/l/ycfkfa";
-export const AFFILIATE_URL = "https://edgettrading.gumroad.com/affiliates";
+export const PACK_URL = "pack.html";
+export const AFFILIATE_URL = "partenariats.html";
 
 export const BOOKS = JSON.parse(fs.readFileSync(path.join(ROOT, "books_data.json"), "utf8"));
 
@@ -50,19 +46,19 @@ export const BOOKS = JSON.parse(fs.readFileSync(path.join(ROOT, "books_data.json
 export const FONTS_CSS = fs.readFileSync(path.join(ROOT, "fonts.css"), "utf8");
 
 export const TOTAL_PAGES = BOOKS.reduce((a, b) => a + b.pages, 0);
-export const TOTAL_TABLES = 8141;
+export const TOTAL_TABLES = 2400;
 export const TOTAL_FIGURES = 1406;
-export const TOTAL_CHAPTERS = 477;
-export const TOTAL_PARTS = 86;
+export const TOTAL_CHAPTERS = 440;
+export const TOTAL_PARTS = 28;
 
-/* Books 1 and 2 are the only ones with a full free download. Volume 4 is
-   flagged free in the data but has no download file, so it is sold normally. */
+/* Books 1 and 2 are the only ones with a full free download. */
 export const FREE_BOOKS = BOOKS.filter((b) => b.free_download_url);
 export const PAID_BOOKS = BOOKS.filter((b) => !b.free_download_url);
 
-/* Six volumes have no individual Gumroad product: their link is the pack. */
-export const PACK_ONLY = BOOKS.filter((b) => !b.free_download_url && b.gumroad_url === PACK_URL);
-export const SOLO_BOOKS = BOOKS.filter((b) => !b.free_download_url && b.gumroad_url !== PACK_URL);
+/* Six volumes have no individual standalone SKU: included in the 79 EUR pack. */
+const LEGACY_PACK_URL = "https://edgettrading.gumroad.com/l/ycfkfa";
+export const PACK_ONLY = BOOKS.filter((b) => !b.free_download_url && b.gumroad_url === LEGACY_PACK_URL);
+export const SOLO_BOOKS = BOOKS.filter((b) => !b.free_download_url && b.gumroad_url !== LEGACY_PACK_URL);
 export const SOLO_VALUE = SOLO_BOOKS.reduce((a, b) => a + b.price, 0);
 
 export const SHORT_COLLEGE = {
@@ -115,7 +111,7 @@ export function catOf(book) {
 }
 
 export const isFree = (book) => Boolean(book.free_download_url);
-export const isPackOnly = (book) => !isFree(book) && book.gumroad_url === PACK_URL;
+export const isPackOnly = (book) => !isFree(book) && book.gumroad_url === LEGACY_PACK_URL;
 
 export const pad = (n) => String(n).padStart(2, "0");
 export const eur = (n) =>
@@ -176,36 +172,28 @@ export function icon(name) {
 }
 
 export function head({ title, description, canonical, extraCss = "", schema = "", bodyClass = "", robots = "index, follow" }) {
-  /* sameAs Gumroad sur l’Organization du JSON-LD fourni ; à défaut,
-     un Organization minimal est émis pour que l’entité soit déclarée partout. */
   let schemaOut = schema;
   let hasOrg = false;
   if (schema) {
     try {
       const parsed = JSON.parse(schema);
-      const addSameAs = (node) => {
-        if (Array.isArray(node)) node.forEach(addSameAs);
+      const findOrg = (node) => {
+        if (Array.isArray(node)) node.forEach(findOrg);
         else if (node && typeof node === "object") {
-          if (node["@type"] === "Organization") {
-            hasOrg = true;
-            const sameAs = node.sameAs ? [].concat(node.sameAs) : [];
-            if (!sameAs.includes(GUMROAD_PROFILE)) sameAs.push(GUMROAD_PROFILE);
-            node.sameAs = sameAs;
-          }
-          Object.values(node).forEach(addSameAs);
+          if (node["@type"] === "Organization") hasOrg = true;
+          Object.values(node).forEach(findOrg);
         }
       };
-      addSameAs(parsed);
-      if (hasOrg) schemaOut = JSON.stringify(parsed);
-    } catch { /* schéma non-JSON : laissé tel quel */ }
+      findOrg(parsed);
+    } catch {}
   }
   const orgSchema = hasOrg ? "" : JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "EDN — Référence médicale",
+    name: BRAND_NAME,
     url: SITE,
     logo: `${SITE}/covers/01-lca.jpg`,
-    sameAs: ["https://edgettrading.gumroad.com"],
+    email: SUPPORT_EMAIL,
   });
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -278,7 +266,7 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
         var name = el.getAttribute("data-track");
         var href = el.getAttribute("href") || "";
         if (!name) {
-          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          if (el.hasAttribute("data-paddle-product")) name = el.getAttribute("data-paddle-product") === "pack" ? "cta_pack" : "cta_buy";
           else if (href.indexOf("reader.html") > -1) name = "extract_open";
           else if (/\.(docx|pdf|epub)$/i.test(href)) name = "free_download";
           else return;
@@ -374,8 +362,9 @@ export function footer() {
       <div class="footer__col">
         <h3>Édition</h3>
         <ul>
-          <li><a href="pack.html">Le pack intégral</a></li>
-          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html">Le pack intégral (79 €)</a></li>
+          <li><a href="pourquoi-le-pack.html">Comparatif &amp; calcul</a></li>
+          <li><a href="partenariats.html">Partenariats Corpos &amp; Créateurs</a></li>
           <li><a href="pack.html#questions">Questions fréquentes</a></li>
         </ul>
       </div>
@@ -385,7 +374,7 @@ export function footer() {
           <li><a href="cgv.html">CGV &amp; Mentions légales</a></li>
           <li><a href="remboursement.html">Remboursement 30 jours</a></li>
           <li><a href="confidentialite.html">Confidentialité (RGPD)</a></li>
-          <li><a href="mailto:contact@edn-reference.fr">contact@edn-reference.fr</a></li>
+          <li><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></li>
         </ul>
       </div>
     </div>

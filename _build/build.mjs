@@ -29,6 +29,7 @@ for (const mod of [
   "./gratuit.mjs",
   "./qcm.mjs",
   "./reader-page.mjs",
+  "./partenariats.mjs",
   "./legal.mjs",
   "./notfound.mjs",
 ]) {
@@ -56,6 +57,7 @@ const pages = [
   ["/reader", "0.7"],
   ["/qcm", "0.7"],
   ["/gratuit", "0.7"],
+  ["/partenariats", "0.7"],
   ["/cgv", "0.3"],
   ["/remboursement", "0.3"],
   ["/confidentialite", "0.3"],

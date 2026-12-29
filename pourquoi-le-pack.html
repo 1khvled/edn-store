@@ -158,7 +158,7 @@
         var name = el.getAttribute("data-track");
         var href = el.getAttribute("href") || "";
         if (!name) {
-          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          if (el.hasAttribute("data-paddle-product")) name = el.getAttribute("data-paddle-product") === "pack" ? "cta_pack" : "cta_buy";
           else if (href.indexOf("reader.html") > -1) name = "extract_open";
           else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
           else return;
@@ -173,8 +173,8 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Le pack des 28 référentiels EDN — édition 2026","description":"Les 28 référentiels des Collèges pour les EDN et les ECOS : 10 490 pages, 8 141 tableaux, en Word, PDF et ePub.","image":"https://edn-store.vercel.app/covers/01-lca.jpg","brand":{"@type":"Brand","name":"EDN — Référence médicale"},"category":"Révision médicale","offers":{"@type":"Offer","price":"79.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://edgettrading.gumroad.com/l/ycfkfa","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"FR","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30}},"isRelatedTo":[{"@type":"Book","name":"LCA - Lecture Critique d'Article","url":"https://edn-store.vercel.app/livre-01-lca"},{"@type":"Book","name":"Neurologie","url":"https://edn-store.vercel.app/livre-02-neurologie"},{"@type":"Book","name":"Infectiologie","url":"https://edn-store.vercel.app/livre-03-infectiologie"},{"@type":"Book","name":"Cardiologie","url":"https://edn-store.vercel.app/livre-04-cardiologie"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi 79 € et pas moins ?","acceptedAnswer":{"@type":"Answer","text":"Parce que c'est le prix de onze tomes vendus séparément, pour vingt-huit. Le contenu n'est pas une sélection : 28 référentiels, 10 490 pages, 8 141 tableaux. Le prix bas vient du volume et de la vente directe, pas d'un contenu réduit."}},{"@type":"Question","name":"Puis-je acheter un seul tome ?","acceptedAnswer":{"@type":"Answer","text":"Oui — 20 tomes sont vendus à l'unité, de 14,99 € à 34,99 € selon le volume. Les 6 autres n'existent que dans le pack, et les tomes 01 et 02 sont offerts."}},{"@type":"Question","name":"Les fichiers restent-ils à moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Un paiement unique via Paddle, pas d'abonnement ni de renouvellement. Vous recevez PDF, ePub 3 et Word éditable immédiatement après la commande."}},{"@type":"Question","name":"Et si le contenu ne me convient pas ?","acceptedAnswer":{"@type":"Answer","text":"Remboursement sous 30 jours via Paddle si le contenu ne correspond pas à la description. Les deux tomes gratuits et les extraits en ligne vous permettent déjà de juger la qualité avant d'acheter."}},{"@type":"Question","name":"Le pack est-il mis à jour ?","acceptedAnswer":{"@type":"Answer","text":"L'édition 2026 est la version vendue. Les corrections de composition sont apportées aux fichiers sans surcoût ; un nouveau millésime ferait l'objet d'une nouvelle édition."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Le pack","item":"https://edn-store.vercel.app/pack"},{"@type":"ListItem","position":3,"name":"Pourquoi le pack","item":"https://edn-store.vercel.app/pourquoi-le-pack"}]}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg","sameAs":["https://edgettrading.gumroad.com"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Le pack des 28 référentiels EDN — édition 2026","description":"Les 28 référentiels des Collèges pour les EDN et les ECOS : 2 800 pages, 2 400 tableaux, en Word, PDF et ePub.","image":"https://edn-store.vercel.app/covers/01-lca.jpg","brand":{"@type":"Brand","name":"EDN — Référence médicale"},"category":"Révision médicale","offers":{"@type":"Offer","price":"79.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"pack.html","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"FR","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30}},"isRelatedTo":[{"@type":"Book","name":"LCA - Lecture Critique d'Article","url":"https://edn-store.vercel.app/livre-01-lca"},{"@type":"Book","name":"Neurologie","url":"https://edn-store.vercel.app/livre-02-neurologie"},{"@type":"Book","name":"Infectiologie","url":"https://edn-store.vercel.app/livre-03-infectiologie"},{"@type":"Book","name":"Cardiologie","url":"https://edn-store.vercel.app/livre-04-cardiologie"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi 79 € et pas moins ?","acceptedAnswer":{"@type":"Answer","text":"Parce que c'est le prix de onze tomes vendus séparément, pour vingt-huit. Le contenu n'est pas une sélection : 28 référentiels, 2 800 pages, 2 400 tableaux. Le prix bas vient du volume et de la vente directe, pas d'un contenu réduit."}},{"@type":"Question","name":"Puis-je acheter un seul tome ?","acceptedAnswer":{"@type":"Answer","text":"Oui — 20 tomes sont vendus à l'unité, de 14,99 € à 34,99 € selon le volume. Les 6 autres n'existent que dans le pack, et les tomes 01 et 02 sont offerts."}},{"@type":"Question","name":"Les fichiers restent-ils à moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Un paiement unique via Paddle, pas d'abonnement ni de renouvellement. Vous recevez PDF, ePub 3 et Word éditable immédiatement après la commande."}},{"@type":"Question","name":"Et si le contenu ne me convient pas ?","acceptedAnswer":{"@type":"Answer","text":"Remboursement sous 30 jours via Paddle si le contenu ne correspond pas à la description. Les deux tomes gratuits et les extraits en ligne vous permettent déjà de juger la qualité avant d'acheter."}},{"@type":"Question","name":"Le pack est-il mis à jour ?","acceptedAnswer":{"@type":"Answer","text":"L'édition 2026 est la version vendue. Les corrections de composition sont apportées aux fichiers sans surcoût ; un nouveau millésime ferait l'objet d'une nouvelle édition."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Le pack","item":"https://edn-store.vercel.app/pack"},{"@type":"ListItem","position":3,"name":"Pourquoi le pack","item":"https://edn-store.vercel.app/pourquoi-le-pack"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg","email":"contact@edn-reference.fr"}</script>
 </head>
 <body class="compare">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -202,7 +202,7 @@
   </nav>
   <div class="drawer__foot">
     <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <p class="caption">28 volumes · 10 490 pages · Word, PDF, ePub</p>
+    <p class="caption">28 volumes · 2 800 pages · Word, PDF, ePub</p>
   </div>
 </div>
 
@@ -246,7 +246,7 @@
         </article>
       </div>
 
-      <p class="cmp-saving"><b>84 % d'économie</b> — 410,80 € gardés, pour 10 490 pages et 8 141 tableaux.</p>
+      <p class="cmp-saving"><b>84 % d'économie</b> — 410,80 € gardés, pour 2 800 pages et 2 400 tableaux.</p>
       <p class="cmp-provenance">Prix affichés ici : ceux de l&#39;édition 2026. Relevé boutique du 9 décembre 2026 — l&#39;écart éventuel est suivi et publié sur /bilan.</p>
     </div>
   </section>
@@ -268,177 +268,177 @@
     <td class="cmp-n">01</td>
     <td class="cmp-t"><a href="livre-01-lca.html">LCA - Lecture Critique d&#39;Article</a></td>
     <td class="cmp-c">CUESP</td>
-    <td class="cmp-p">345</td>
+    <td class="cmp-p">147</td>
     <td class="cmp-v"><span class="cmp-free">offert</span></td>
   </tr><tr>
     <td class="cmp-n">02</td>
     <td class="cmp-t"><a href="livre-02-neurologie.html">Neurologie</a></td>
     <td class="cmp-c">CEN</td>
-    <td class="cmp-p">845</td>
+    <td class="cmp-p">224</td>
     <td class="cmp-v"><span class="cmp-free">offert</span></td>
   </tr><tr>
     <td class="cmp-n">03</td>
     <td class="cmp-t"><a href="livre-03-infectiologie.html">Infectiologie</a></td>
     <td class="cmp-c">CMIT</td>
-    <td class="cmp-p">432</td>
+    <td class="cmp-p">100</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">04</td>
     <td class="cmp-t"><a href="livre-04-cardiologie.html">Cardiologie</a></td>
     <td class="cmp-c">CNEC</td>
-    <td class="cmp-p">653</td>
+    <td class="cmp-p">163</td>
     <td class="cmp-v">34,99 €</td>
   </tr><tr>
     <td class="cmp-n">05</td>
     <td class="cmp-t"><a href="livre-05-pneumologie.html">Pneumologie</a></td>
     <td class="cmp-c">CEP</td>
-    <td class="cmp-p">362</td>
+    <td class="cmp-p">137</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">06</td>
     <td class="cmp-t"><a href="livre-06-urgences.html">Urgences &amp; Réanimation</a></td>
     <td class="cmp-c">CFMU</td>
-    <td class="cmp-p">337</td>
+    <td class="cmp-p">103</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">07</td>
     <td class="cmp-t"><a href="livre-07-medecine-interne.html">Médecine Interne</a></td>
     <td class="cmp-c">CEMI</td>
-    <td class="cmp-p">368</td>
+    <td class="cmp-p">94</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">08</td>
     <td class="cmp-t"><a href="livre-08-hematologie.html">Hématologie</a></td>
     <td class="cmp-c">SFH</td>
-    <td class="cmp-p">445</td>
+    <td class="cmp-p">101</td>
     <td class="cmp-v">29,99 €</td>
   </tr><tr>
     <td class="cmp-n">09</td>
     <td class="cmp-t"><a href="livre-09-dermatologie.html">Dermatologie</a></td>
     <td class="cmp-c">CEDF</td>
-    <td class="cmp-p">414</td>
+    <td class="cmp-p">85</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">10</td>
     <td class="cmp-t"><a href="livre-10-geriatrie.html">Gériatrie</a></td>
     <td class="cmp-c">CNEG</td>
-    <td class="cmp-p">53</td>
+    <td class="cmp-p">26</td>
     <td class="cmp-v">14,99 €</td>
   </tr><tr>
     <td class="cmp-n">11</td>
     <td class="cmp-t"><a href="livre-11-digestif.html">Hépato-Gastro-Entérologie</a></td>
     <td class="cmp-c">CDU-HGE</td>
-    <td class="cmp-p">626</td>
+    <td class="cmp-p">159</td>
     <td class="cmp-v">34,99 €</td>
   </tr><tr>
     <td class="cmp-n">12</td>
     <td class="cmp-t"><a href="livre-12-urologie.html">Urologie</a></td>
     <td class="cmp-c">CFEU</td>
-    <td class="cmp-p">286</td>
+    <td class="cmp-p">93</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">13</td>
     <td class="cmp-t"><a href="livre-13-nephrologie.html">Néphrologie</a></td>
     <td class="cmp-c">CUEN</td>
-    <td class="cmp-p">342</td>
+    <td class="cmp-p">84</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">14</td>
     <td class="cmp-t"><a href="livre-14-douleur-anesthesie.html">Douleur &amp; Anesthésie</a></td>
     <td class="cmp-c">CNEAR / SFETD</td>
-    <td class="cmp-p">277</td>
+    <td class="cmp-p">55</td>
     <td class="cmp-v">19,99 €</td>
   </tr><tr>
     <td class="cmp-n">15</td>
     <td class="cmp-t"><a href="livre-15-endocrinologie.html">Endocrinologie - Diabète - Métabolisme</a></td>
     <td class="cmp-c">CEEDMM</td>
-    <td class="cmp-p">266</td>
+    <td class="cmp-p">69</td>
     <td class="cmp-v">19,99 €</td>
   </tr><tr>
     <td class="cmp-n">16</td>
     <td class="cmp-t"><a href="livre-16-nutrition-activite-physique.html">Nutrition &amp; Activité Physique</a></td>
     <td class="cmp-c">Collège Nutrition</td>
-    <td class="cmp-p">152</td>
+    <td class="cmp-p">47</td>
     <td class="cmp-v">14,99 €</td>
   </tr><tr>
     <td class="cmp-n">17</td>
     <td class="cmp-t"><a href="livre-17-rhumatologie.html">Rhumatologie</a></td>
     <td class="cmp-c">COFER</td>
-    <td class="cmp-p">327</td>
+    <td class="cmp-p">85</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">18</td>
     <td class="cmp-t"><a href="livre-18-orthopedie.html">Chirurgie Orthopédique &amp; Traumatologie</a></td>
     <td class="cmp-c">CFCOT</td>
-    <td class="cmp-p">273</td>
+    <td class="cmp-p">82</td>
     <td class="cmp-v">19,99 €</td>
   </tr><tr>
     <td class="cmp-n">19</td>
     <td class="cmp-t"><a href="livre-19-ophtalmologie.html">Ophtalmologie</a></td>
     <td class="cmp-c">COUF</td>
-    <td class="cmp-p">161</td>
+    <td class="cmp-p">81</td>
     <td class="cmp-v">19,99 €</td>
   </tr><tr>
     <td class="cmp-n">20</td>
     <td class="cmp-t"><a href="livre-20-mt-sp-ml-therapeutique.html">Santé Publique, Médecine Légale &amp; Thérapeutique</a></td>
     <td class="cmp-c">CUESP / Thérapeutique</td>
-    <td class="cmp-p">686</td>
+    <td class="cmp-p">165</td>
     <td class="cmp-v"><span class="cmp-packonly">au pack</span></td>
   </tr><tr>
     <td class="cmp-n">21</td>
     <td class="cmp-t"><a href="livre-21-oncologie.html">Oncologie &amp; Cancérologie</a></td>
     <td class="cmp-c">CNEC Cancérologie</td>
-    <td class="cmp-p">211</td>
+    <td class="cmp-p">38</td>
     <td class="cmp-v"><span class="cmp-packonly">au pack</span></td>
   </tr><tr>
     <td class="cmp-n">22</td>
     <td class="cmp-t"><a href="livre-22-mpr.html">Médecine Physique et de Réadaptation (MPR)</a></td>
     <td class="cmp-c">COFEMER</td>
-    <td class="cmp-p">152</td>
+    <td class="cmp-p">47</td>
     <td class="cmp-v"><span class="cmp-packonly">au pack</span></td>
   </tr><tr>
     <td class="cmp-n">23</td>
     <td class="cmp-t"><a href="livre-23-psychiatrie.html">Psychiatrie &amp; Addictologie</a></td>
     <td class="cmp-c">CNUP</td>
-    <td class="cmp-p">571</td>
+    <td class="cmp-p">134</td>
     <td class="cmp-v"><span class="cmp-packonly">au pack</span></td>
   </tr><tr>
     <td class="cmp-n">24</td>
     <td class="cmp-t"><a href="livre-24-orl.html">Oto-Rhino-Laryngologie (ORL)</a></td>
     <td class="cmp-c">ORL</td>
-    <td class="cmp-p">298</td>
+    <td class="cmp-p">77</td>
     <td class="cmp-v">24,99 €</td>
   </tr><tr>
     <td class="cmp-n">25</td>
     <td class="cmp-t"><a href="livre-25-cmf.html">Chirurgie Maxillo-Faciale &amp; Stomatologie</a></td>
     <td class="cmp-c">CMF</td>
-    <td class="cmp-p">185</td>
+    <td class="cmp-p">46</td>
     <td class="cmp-v">19,99 €</td>
   </tr><tr>
     <td class="cmp-n">26</td>
     <td class="cmp-t"><a href="livre-26-gynecologie.html">Gynécologie &amp; Obstétrique</a></td>
     <td class="cmp-c">CNGOF</td>
-    <td class="cmp-p">724</td>
+    <td class="cmp-p">162</td>
     <td class="cmp-v">34,99 €</td>
   </tr><tr>
     <td class="cmp-n">27</td>
     <td class="cmp-t"><a href="livre-27-pediatrie.html">Pédiatrie</a></td>
     <td class="cmp-c">Collège Pédiatrie</td>
-    <td class="cmp-p">610</td>
+    <td class="cmp-p">159</td>
     <td class="cmp-v"><span class="cmp-packonly">au pack</span></td>
   </tr><tr>
     <td class="cmp-n">28</td>
     <td class="cmp-t"><a href="livre-28-genetique.html">Génétique Médicale</a></td>
     <td class="cmp-c">Génétique</td>
-    <td class="cmp-p">89</td>
+    <td class="cmp-p">37</td>
     <td class="cmp-v"><span class="cmp-packonly">au pack</span></td>
   </tr></tbody>
           <tfoot>
             <tr>
               <td></td>
               <td>28 tomes</td>
-              <td>477 chapitres</td>
-              <td class="cmp-num">10 490</td>
+              <td>440 chapitres</td>
+              <td class="cmp-num">2 800</td>
               <td class="cmp-num">489,80 €</td>
             </tr>
           </tfoot>
@@ -492,7 +492,7 @@
       <h2 class="h3 faq__title">Questions fréquentes</h2>
       <div class="faq"><details class="faq__item">
       <summary>Pourquoi 79 € et pas moins ?</summary>
-      <div class="faq__a"><p>Parce que c&#39;est le prix de onze tomes vendus séparément, pour vingt-huit. Le contenu n&#39;est pas une sélection : 28 référentiels, 10 490 pages, 8 141 tableaux. Le prix bas vient du volume et de la vente directe, pas d&#39;un contenu réduit.</p></div>
+      <div class="faq__a"><p>Parce que c&#39;est le prix de onze tomes vendus séparément, pour vingt-huit. Le contenu n&#39;est pas une sélection : 28 référentiels, 2 800 pages, 2 400 tableaux. Le prix bas vient du volume et de la vente directe, pas d&#39;un contenu réduit.</p></div>
     </details><details class="faq__item">
       <summary>Puis-je acheter un seul tome ?</summary>
       <div class="faq__a"><p>Oui — 20 tomes sont vendus à l&#39;unité, de 14,99 € à 34,99 € selon le volume. Les 6 autres n&#39;existent que dans le pack, et les tomes 01 et 02 sont offerts.</p></div>
@@ -507,10 +507,10 @@
       <div class="faq__a"><p>L&#39;édition 2026 est la version vendue. Les corrections de composition sont apportées aux fichiers sans surcoût ; un nouveau millésime ferait l&#39;objet d&#39;une nouvelle édition.</p></div>
     </details></div>
       <div class="cmp-final">
-        <p><b>28 tomes, 10 490 pages, 79 €.</b> Un paiement, trois formats, trente jours pour changer d'avis.</p>
+        <p><b>28 tomes, 2 800 pages, 79 €.</b> Un paiement, trois formats, trente jours pour changer d'avis.</p>
         <div class="cmp-final__action">
           <p class="cmp-guarantee">Garantie 30 jours : remboursement par Gumroad si le contenu ne correspond pas à la description.</p>
-          <a class="btn" href="https://edgettrading.gumroad.com/l/ycfkfa" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn" href="pack.html" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </div>
@@ -539,8 +539,9 @@
       <div class="footer__col">
         <h3>Édition</h3>
         <ul>
-          <li><a href="pack.html">Le pack intégral</a></li>
-          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html">Le pack intégral (79 €)</a></li>
+          <li><a href="pourquoi-le-pack.html">Comparatif &amp; calcul</a></li>
+          <li><a href="partenariats.html">Partenariats Corpos &amp; Créateurs</a></li>
           <li><a href="pack.html#questions">Questions fréquentes</a></li>
         </ul>
       </div>

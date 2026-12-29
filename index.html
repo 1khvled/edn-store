@@ -158,7 +158,7 @@
         var name = el.getAttribute("data-track");
         var href = el.getAttribute("href") || "";
         if (!name) {
-          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          if (el.hasAttribute("data-paddle-product")) name = el.getAttribute("data-paddle-product") === "pack" ? "cta_pack" : "cta_buy";
           else if (href.indexOf("reader.html") > -1) name = "extract_open";
           else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
           else return;
@@ -173,7 +173,7 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg","sameAs":["https://edgettrading.gumroad.com"]},{"@type":"WebSite","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","inLanguage":"fr"},{"@type":"Product","name":"Pack intégral EDN & ECOS 2026 — 28 référentiels des Collèges","description":"Les 28 référentiels des Collèges réécrits en Édition 2.0 (PDF couleur interactif iPad, ePub 3, Word) + Guide 15 stations ECOS + 100 QCM corrigés.","image":"https://edn-store.vercel.app/covers/01-lca.jpg","offers":{"@type":"Offer","price":"79.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://edn-store.vercel.app/pack"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg"},{"@type":"WebSite","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","inLanguage":"fr"},{"@type":"Product","name":"Pack intégral EDN & ECOS 2026 — 28 référentiels des Collèges","description":"Les 28 référentiels des Collèges réécrits en Édition 2.0 (PDF couleur interactif iPad, ePub 3, Word) + Guide 15 stations ECOS + 100 QCM corrigés.","image":"https://edn-store.vercel.app/covers/01-lca.jpg","offers":{"@type":"Offer","price":"79.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://edn-store.vercel.app/pack"}}]}</script>
   
 </head>
 <body class="">
@@ -202,7 +202,7 @@
   </nav>
   <div class="drawer__foot">
     <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <p class="caption">28 volumes · 10 490 pages · Word, PDF, ePub</p>
+    <p class="caption">28 volumes · 2 800 pages · Word, PDF, ePub</p>
   </div>
 </div>
 
@@ -237,6 +237,14 @@
             </div>
           </div>
         </figure>
+      </div>
+
+      <div class="authority-strip" aria-label="Garanties éditoriales">
+        <div><strong>28 Collèges</strong><span>Programme R2C &amp; ECOS 2026</span></div>
+        <div><strong>2 800 pages</strong><span>PDF A4 couleur + ePub 3 + Word</span></div>
+        <div><strong>1 400+ visuels</strong><span>Photos cliniques, ECG &amp; schémas</span></div>
+        <div><strong>Paiement Paddle</strong><span>CB, Apple Pay, PayPal · TVA incluse</span></div>
+        <div><strong>Garantie 30 jours</strong><span>Remboursement intégral sans friction</span></div>
       </div>
     </div>
   </section>
@@ -300,7 +308,7 @@
     <span class="pr__hint">Flèches ← → pour tourner les pages · Zoomez ou passez en plein écran</span>
   </div>
 </div>
-<script type="application/json" id="embedded-reader-books">[{"n":1,"slug":"01-lca","title":"LCA - Lecture Critique d'Article","college":"CUESP","pages":345,"price":24.99,"free":true,"packOnly":false,"pdf":"EDN-Tome-01-LCA-Offert.pdf","file":"previews/preview-01-lca.pdf"},{"n":2,"slug":"02-neurologie","title":"Neurologie","college":"CEN","pages":845,"price":34.99,"free":true,"packOnly":false,"pdf":"EDN-Tome-02-Neurologie-Offert.pdf","file":"previews/preview-02-neurologie.pdf"},{"n":3,"slug":"03-infectiologie","title":"Infectiologie","college":"CMIT","pages":432,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-03-infectiologie.pdf"},{"n":4,"slug":"04-cardiologie","title":"Cardiologie","college":"CNEC","pages":653,"price":34.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-04-cardiologie.pdf"},{"n":5,"slug":"05-pneumologie","title":"Pneumologie","college":"CEP","pages":362,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-05-pneumologie.pdf"},{"n":6,"slug":"06-urgences","title":"Urgences & Réanimation","college":"CFMU","pages":337,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-06-urgences.pdf"},{"n":7,"slug":"07-medecine-interne","title":"Médecine Interne","college":"CEMI","pages":368,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-07-medecine-interne.pdf"},{"n":8,"slug":"08-hematologie","title":"Hématologie","college":"SFH","pages":445,"price":29.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-08-hematologie.pdf"},{"n":9,"slug":"09-dermatologie","title":"Dermatologie","college":"CEDF","pages":414,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-09-dermatologie.pdf"},{"n":10,"slug":"10-geriatrie","title":"Gériatrie","college":"CNEG","pages":53,"price":14.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-10-geriatrie.pdf"},{"n":11,"slug":"11-digestif","title":"Hépato-Gastro-Entérologie","college":"CDU-HGE","pages":626,"price":34.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-11-digestif.pdf"},{"n":12,"slug":"12-urologie","title":"Urologie","college":"CFEU","pages":286,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-12-urologie.pdf"},{"n":13,"slug":"13-nephrologie","title":"Néphrologie","college":"CUEN","pages":342,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-13-nephrologie.pdf"},{"n":14,"slug":"14-douleur-anesthesie","title":"Douleur & Anesthésie","college":"CNEAR / SFETD","pages":277,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-14-douleur-anesthesie.pdf"},{"n":15,"slug":"15-endocrinologie","title":"Endocrinologie - Diabète - Métabolisme","college":"CEEDMM","pages":266,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-15-endocrinologie.pdf"},{"n":16,"slug":"16-nutrition-activite-physique","title":"Nutrition & Activité Physique","college":"Collège Nutrition","pages":152,"price":14.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-16-nutrition-activite-physique.pdf"},{"n":17,"slug":"17-rhumatologie","title":"Rhumatologie","college":"COFER","pages":327,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-17-rhumatologie.pdf"},{"n":18,"slug":"18-orthopedie","title":"Chirurgie Orthopédique & Traumatologie","college":"CFCOT","pages":273,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-18-orthopedie.pdf"},{"n":19,"slug":"19-ophtalmologie","title":"Ophtalmologie","college":"COUF","pages":161,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-19-ophtalmologie.pdf"},{"n":20,"slug":"20-mt-sp-ml-therapeutique","title":"Santé Publique, Médecine Légale & Thérapeutique","college":"CUESP / Thérapeutique","pages":686,"price":34.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-20-mt-sp-ml-therapeutique.pdf"},{"n":21,"slug":"21-oncologie","title":"Oncologie & Cancérologie","college":"CNEC Cancérologie","pages":211,"price":19.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-21-oncologie.pdf"},{"n":22,"slug":"22-mpr","title":"Médecine Physique et de Réadaptation (MPR)","college":"COFEMER","pages":152,"price":14.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-22-mpr.pdf"},{"n":23,"slug":"23-psychiatrie","title":"Psychiatrie & Addictologie","college":"CNUP","pages":571,"price":29.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-23-psychiatrie.pdf"},{"n":24,"slug":"24-orl","title":"Oto-Rhino-Laryngologie (ORL)","college":"ORL","pages":298,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-24-orl.pdf"},{"n":25,"slug":"25-cmf","title":"Chirurgie Maxillo-Faciale & Stomatologie","college":"CMF","pages":185,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-25-cmf.pdf"},{"n":26,"slug":"26-gynecologie","title":"Gynécologie & Obstétrique","college":"CNGOF","pages":724,"price":34.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-26-gynecologie.pdf"},{"n":27,"slug":"27-pediatrie","title":"Pédiatrie","college":"Collège Pédiatrie","pages":610,"price":29.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-27-pediatrie.pdf"},{"n":28,"slug":"28-genetique","title":"Génétique Médicale","college":"Génétique","pages":89,"price":14.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-28-genetique.pdf"}]</script>
+<script type="application/json" id="embedded-reader-books">[{"n":1,"slug":"01-lca","title":"LCA - Lecture Critique d'Article","college":"CUESP","pages":147,"price":24.99,"free":true,"packOnly":false,"pdf":"EDN-Tome-01-LCA-Offert.pdf","file":"previews/preview-01-lca.pdf"},{"n":2,"slug":"02-neurologie","title":"Neurologie","college":"CEN","pages":224,"price":34.99,"free":true,"packOnly":false,"pdf":"EDN-Tome-02-Neurologie-Offert.pdf","file":"previews/preview-02-neurologie.pdf"},{"n":3,"slug":"03-infectiologie","title":"Infectiologie","college":"CMIT","pages":100,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-03-infectiologie.pdf"},{"n":4,"slug":"04-cardiologie","title":"Cardiologie","college":"CNEC","pages":163,"price":34.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-04-cardiologie.pdf"},{"n":5,"slug":"05-pneumologie","title":"Pneumologie","college":"CEP","pages":137,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-05-pneumologie.pdf"},{"n":6,"slug":"06-urgences","title":"Urgences & Réanimation","college":"CFMU","pages":103,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-06-urgences.pdf"},{"n":7,"slug":"07-medecine-interne","title":"Médecine Interne","college":"CEMI","pages":94,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-07-medecine-interne.pdf"},{"n":8,"slug":"08-hematologie","title":"Hématologie","college":"SFH","pages":101,"price":29.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-08-hematologie.pdf"},{"n":9,"slug":"09-dermatologie","title":"Dermatologie","college":"CEDF","pages":85,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-09-dermatologie.pdf"},{"n":10,"slug":"10-geriatrie","title":"Gériatrie","college":"CNEG","pages":26,"price":14.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-10-geriatrie.pdf"},{"n":11,"slug":"11-digestif","title":"Hépato-Gastro-Entérologie","college":"CDU-HGE","pages":159,"price":34.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-11-digestif.pdf"},{"n":12,"slug":"12-urologie","title":"Urologie","college":"CFEU","pages":93,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-12-urologie.pdf"},{"n":13,"slug":"13-nephrologie","title":"Néphrologie","college":"CUEN","pages":84,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-13-nephrologie.pdf"},{"n":14,"slug":"14-douleur-anesthesie","title":"Douleur & Anesthésie","college":"CNEAR / SFETD","pages":55,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-14-douleur-anesthesie.pdf"},{"n":15,"slug":"15-endocrinologie","title":"Endocrinologie - Diabète - Métabolisme","college":"CEEDMM","pages":69,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-15-endocrinologie.pdf"},{"n":16,"slug":"16-nutrition-activite-physique","title":"Nutrition & Activité Physique","college":"Collège Nutrition","pages":47,"price":14.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-16-nutrition-activite-physique.pdf"},{"n":17,"slug":"17-rhumatologie","title":"Rhumatologie","college":"COFER","pages":85,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-17-rhumatologie.pdf"},{"n":18,"slug":"18-orthopedie","title":"Chirurgie Orthopédique & Traumatologie","college":"CFCOT","pages":82,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-18-orthopedie.pdf"},{"n":19,"slug":"19-ophtalmologie","title":"Ophtalmologie","college":"COUF","pages":81,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-19-ophtalmologie.pdf"},{"n":20,"slug":"20-mt-sp-ml-therapeutique","title":"Santé Publique, Médecine Légale & Thérapeutique","college":"CUESP / Thérapeutique","pages":165,"price":34.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-20-mt-sp-ml-therapeutique.pdf"},{"n":21,"slug":"21-oncologie","title":"Oncologie & Cancérologie","college":"CNEC Cancérologie","pages":38,"price":19.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-21-oncologie.pdf"},{"n":22,"slug":"22-mpr","title":"Médecine Physique et de Réadaptation (MPR)","college":"COFEMER","pages":47,"price":14.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-22-mpr.pdf"},{"n":23,"slug":"23-psychiatrie","title":"Psychiatrie & Addictologie","college":"CNUP","pages":134,"price":29.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-23-psychiatrie.pdf"},{"n":24,"slug":"24-orl","title":"Oto-Rhino-Laryngologie (ORL)","college":"ORL","pages":77,"price":24.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-24-orl.pdf"},{"n":25,"slug":"25-cmf","title":"Chirurgie Maxillo-Faciale & Stomatologie","college":"CMF","pages":46,"price":19.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-25-cmf.pdf"},{"n":26,"slug":"26-gynecologie","title":"Gynécologie & Obstétrique","college":"CNGOF","pages":162,"price":34.99,"free":false,"packOnly":false,"pdf":"","file":"previews/preview-26-gynecologie.pdf"},{"n":27,"slug":"27-pediatrie","title":"Pédiatrie","college":"Collège Pédiatrie","pages":159,"price":29.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-27-pediatrie.pdf"},{"n":28,"slug":"28-genetique","title":"Génétique Médicale","college":"Génétique","pages":37,"price":14.99,"free":false,"packOnly":true,"pdf":"","file":"previews/preview-28-genetique.pdf"}]</script>
     </div>
   </section>
 
@@ -601,196 +609,196 @@
     <span class="index__num">01</span>
     <span class="index__title">LCA - Lecture Critique d&#39;Article</span>
     <span class="index__college" title="Collège Universitaire des Enseignants de Santé Publique (CUESP)">Collège Universitaire des Enseignants de Santé Publique (CUESP)</span>
-    <span class="index__pages">345 p.</span>
+    <span class="index__pages">147 p.</span>
     <span class="index__price is-free">Offert</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-02-neurologie.html">
     <span class="index__num">02</span>
     <span class="index__title">Neurologie</span>
     <span class="index__college" title="Collège des Enseignants de Neurologie (CEN)">Collège des Enseignants de Neurologie (CEN)</span>
-    <span class="index__pages">845 p.</span>
+    <span class="index__pages">224 p.</span>
     <span class="index__price is-free">Offert</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-03-infectiologie.html">
     <span class="index__num">03</span>
     <span class="index__title">Infectiologie</span>
     <span class="index__college" title="Collège des Universitaires de Maladies Infectieuses (CMIT)">Collège des Universitaires de Maladies Infectieuses (CMIT)</span>
-    <span class="index__pages">432 p.</span>
+    <span class="index__pages">100 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-04-cardiologie.html">
     <span class="index__num">04</span>
     <span class="index__title">Cardiologie</span>
     <span class="index__college" title="Collège National des Enseignants de Cardiologie (CNEC)">Collège National des Enseignants de Cardiologie (CNEC)</span>
-    <span class="index__pages">653 p.</span>
+    <span class="index__pages">163 p.</span>
     <span class="index__price">34,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-05-pneumologie.html">
     <span class="index__num">05</span>
     <span class="index__title">Pneumologie</span>
     <span class="index__college" title="Collège des Enseignants de Pneumologie (CEP)">Collège des Enseignants de Pneumologie (CEP)</span>
-    <span class="index__pages">362 p.</span>
+    <span class="index__pages">137 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-06-urgences.html">
     <span class="index__num">06</span>
     <span class="index__title">Urgences &amp; Réanimation</span>
     <span class="index__college" title="Collège Français de Médecine d&#39;Urgence &amp; Réanimation (CFMU)">Collège Français de Médecine d&#39;Urgence &amp; Réanimation (CFMU)</span>
-    <span class="index__pages">337 p.</span>
+    <span class="index__pages">103 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-07-medecine-interne.html">
     <span class="index__num">07</span>
     <span class="index__title">Médecine Interne</span>
     <span class="index__college" title="Collège National des Enseignants de Médecine Interne (CEMI)">Collège National des Enseignants de Médecine Interne (CEMI)</span>
-    <span class="index__pages">368 p.</span>
+    <span class="index__pages">94 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-08-hematologie.html">
     <span class="index__num">08</span>
     <span class="index__title">Hématologie</span>
     <span class="index__college" title="Société Française d&#39;Hématologie (SFH)">Société Française d&#39;Hématologie (SFH)</span>
-    <span class="index__pages">445 p.</span>
+    <span class="index__pages">101 p.</span>
     <span class="index__price">29,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-09-dermatologie.html">
     <span class="index__num">09</span>
     <span class="index__title">Dermatologie</span>
     <span class="index__college" title="Collège des Enseignants en Dermatologie de France (CEDF)">Collège des Enseignants en Dermatologie de France (CEDF)</span>
-    <span class="index__pages">414 p.</span>
+    <span class="index__pages">85 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-10-geriatrie.html">
     <span class="index__num">10</span>
     <span class="index__title">Gériatrie</span>
     <span class="index__college" title="Collège National des Enseignants de Gériatrie (CNEG)">Collège National des Enseignants de Gériatrie (CNEG)</span>
-    <span class="index__pages">53 p.</span>
+    <span class="index__pages">26 p.</span>
     <span class="index__price">14,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-11-digestif.html">
     <span class="index__num">11</span>
     <span class="index__title">Hépato-Gastro-Entérologie</span>
     <span class="index__college" title="Collège des Enseignants d&#39;Hépato-Gastro-Entérologie (CDU-HGE)">Collège des Enseignants d&#39;Hépato-Gastro-Entérologie (CDU-HGE)</span>
-    <span class="index__pages">626 p.</span>
+    <span class="index__pages">159 p.</span>
     <span class="index__price">34,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-12-urologie.html">
     <span class="index__num">12</span>
     <span class="index__title">Urologie</span>
     <span class="index__college" title="Collège Français des Enseignants d&#39;Urologie (CFEU)">Collège Français des Enseignants d&#39;Urologie (CFEU)</span>
-    <span class="index__pages">286 p.</span>
+    <span class="index__pages">93 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-13-nephrologie.html">
     <span class="index__num">13</span>
     <span class="index__title">Néphrologie</span>
     <span class="index__college" title="Collège Universitaire des Enseignants de Néphrologie (CUEN)">Collège Universitaire des Enseignants de Néphrologie (CUEN)</span>
-    <span class="index__pages">342 p.</span>
+    <span class="index__pages">84 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-14-douleur-anesthesie.html">
     <span class="index__num">14</span>
     <span class="index__title">Douleur &amp; Anesthésie</span>
     <span class="index__college" title="Collège des Enseignants d&#39;Anesthésie-Réanimation &amp; Douleur (CNEAR/SFETD)">Collège des Enseignants d&#39;Anesthésie-Réanimation &amp; Douleur (CNEAR/SFETD)</span>
-    <span class="index__pages">277 p.</span>
+    <span class="index__pages">55 p.</span>
     <span class="index__price">19,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-15-endocrinologie.html">
     <span class="index__num">15</span>
     <span class="index__title">Endocrinologie - Diabète - Métabolisme</span>
     <span class="index__college" title="Collège des Enseignants d&#39;Endocrinologie &amp; Métabolisme (CEEDMM)">Collège des Enseignants d&#39;Endocrinologie &amp; Métabolisme (CEEDMM)</span>
-    <span class="index__pages">266 p.</span>
+    <span class="index__pages">69 p.</span>
     <span class="index__price">19,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-16-nutrition-activite-physique.html">
     <span class="index__num">16</span>
     <span class="index__title">Nutrition &amp; Activité Physique</span>
     <span class="index__college" title="Collège des Enseignants de Nutrition &amp; Diététique">Collège des Enseignants de Nutrition &amp; Diététique</span>
-    <span class="index__pages">152 p.</span>
+    <span class="index__pages">47 p.</span>
     <span class="index__price">14,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-17-rhumatologie.html">
     <span class="index__num">17</span>
     <span class="index__title">Rhumatologie</span>
     <span class="index__college" title="Collège Français des Enseignants en Rhumatologie (COFER)">Collège Français des Enseignants en Rhumatologie (COFER)</span>
-    <span class="index__pages">327 p.</span>
+    <span class="index__pages">85 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-18-orthopedie.html">
     <span class="index__num">18</span>
     <span class="index__title">Chirurgie Orthopédique &amp; Traumatologie</span>
     <span class="index__college" title="Collège Français de Chirurgie Orthopédique &amp; Traumatologie (CFCOT)">Collège Français de Chirurgie Orthopédique &amp; Traumatologie (CFCOT)</span>
-    <span class="index__pages">273 p.</span>
+    <span class="index__pages">82 p.</span>
     <span class="index__price">19,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-19-ophtalmologie.html">
     <span class="index__num">19</span>
     <span class="index__title">Ophtalmologie</span>
     <span class="index__college" title="Collège des Ophtalmologistes Universitaires de France (COUF)">Collège des Ophtalmologistes Universitaires de France (COUF)</span>
-    <span class="index__pages">161 p.</span>
+    <span class="index__pages">81 p.</span>
     <span class="index__price">19,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-20-mt-sp-ml-therapeutique.html">
     <span class="index__num">20</span>
     <span class="index__title">Santé Publique, Médecine Légale &amp; Thérapeutique</span>
     <span class="index__college" title="Collèges CUESP / Thérapeutique / Médecine Légale">Collèges CUESP / Thérapeutique / Médecine Légale</span>
-    <span class="index__pages">686 p.</span>
+    <span class="index__pages">165 p.</span>
     <span class="index__price">Au pack</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-21-oncologie.html">
     <span class="index__num">21</span>
     <span class="index__title">Oncologie &amp; Cancérologie</span>
     <span class="index__college" title="Collège National des Enseignants de Cancérologie (CNEC)">Collège National des Enseignants de Cancérologie (CNEC)</span>
-    <span class="index__pages">211 p.</span>
+    <span class="index__pages">38 p.</span>
     <span class="index__price">Au pack</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-22-mpr.html">
     <span class="index__num">22</span>
     <span class="index__title">Médecine Physique et de Réadaptation (MPR)</span>
     <span class="index__college" title="Collège Français des Enseignants Universitaires de MPR (COFEMER)">Collège Français des Enseignants Universitaires de MPR (COFEMER)</span>
-    <span class="index__pages">152 p.</span>
+    <span class="index__pages">47 p.</span>
     <span class="index__price">Au pack</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-23-psychiatrie.html">
     <span class="index__num">23</span>
     <span class="index__title">Psychiatrie &amp; Addictologie</span>
     <span class="index__college" title="Collège National des Enseignants de Psychiatrie (CNUP)">Collège National des Enseignants de Psychiatrie (CNUP)</span>
-    <span class="index__pages">571 p.</span>
+    <span class="index__pages">134 p.</span>
     <span class="index__price">Au pack</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-24-orl.html">
     <span class="index__num">24</span>
     <span class="index__title">Oto-Rhino-Laryngologie (ORL)</span>
     <span class="index__college" title="Collège Français d&#39;ORL et de Chirurgie Cervico-Faciale">Collège Français d&#39;ORL et de Chirurgie Cervico-Faciale</span>
-    <span class="index__pages">298 p.</span>
+    <span class="index__pages">77 p.</span>
     <span class="index__price">24,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-25-cmf.html">
     <span class="index__num">25</span>
     <span class="index__title">Chirurgie Maxillo-Faciale &amp; Stomatologie</span>
     <span class="index__college" title="Collège des Enseignants de Chirurgie Maxillo-Faciale">Collège des Enseignants de Chirurgie Maxillo-Faciale</span>
-    <span class="index__pages">185 p.</span>
+    <span class="index__pages">46 p.</span>
     <span class="index__price">19,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-26-gynecologie.html">
     <span class="index__num">26</span>
     <span class="index__title">Gynécologie &amp; Obstétrique</span>
     <span class="index__college" title="Collège National des Gynécologues et Obstétriciens (CNGOF)">Collège National des Gynécologues et Obstétriciens (CNGOF)</span>
-    <span class="index__pages">724 p.</span>
+    <span class="index__pages">162 p.</span>
     <span class="index__price">34,99 €</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-27-pediatrie.html">
     <span class="index__num">27</span>
     <span class="index__title">Pédiatrie</span>
     <span class="index__college" title="Collège des Enseignants de Pédiatrie">Collège des Enseignants de Pédiatrie</span>
-    <span class="index__pages">610 p.</span>
+    <span class="index__pages">159 p.</span>
     <span class="index__price">Au pack</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a><a class="index__row" href="livre-28-genetique.html">
     <span class="index__num">28</span>
     <span class="index__title">Génétique Médicale</span>
     <span class="index__college" title="Collège des Enseignants de Génétique Médicale">Collège des Enseignants de Génétique Médicale</span>
-    <span class="index__pages">89 p.</span>
+    <span class="index__pages">37 p.</span>
     <span class="index__price">Au pack</span>
     <span class="index__action">Feuilleter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a>
@@ -863,8 +871,9 @@
       <div class="footer__col">
         <h3>Édition</h3>
         <ul>
-          <li><a href="pack.html">Le pack intégral</a></li>
-          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html">Le pack intégral (79 €)</a></li>
+          <li><a href="pourquoi-le-pack.html">Comparatif &amp; calcul</a></li>
+          <li><a href="partenariats.html">Partenariats Corpos &amp; Créateurs</a></li>
           <li><a href="pack.html#questions">Questions fréquentes</a></li>
         </ul>
       </div>

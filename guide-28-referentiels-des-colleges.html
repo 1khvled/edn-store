@@ -158,7 +158,7 @@
         var name = el.getAttribute("data-track");
         var href = el.getAttribute("href") || "";
         if (!name) {
-          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          if (el.hasAttribute("data-paddle-product")) name = el.getAttribute("data-paddle-product") === "pack" ? "cta_pack" : "cta_buy";
           else if (href.indexOf("reader.html") > -1) name = "extract_open";
           else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
           else return;
@@ -173,7 +173,7 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Les 28 référentiels des Collèges, dans l'ordre du programme","description":"La liste complète des 28 référentiels EDN, Collège par Collège, avec le nombre de pages de chaque tome et un accès direct à l'extrait.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-28-referentiels-des-colleges","author":{"@type":"Organization","name":"EDN — Référence médicale","sameAs":["https://edgettrading.gumroad.com"]},"publisher":{"@type":"Organization","name":"EDN — Référence médicale","sameAs":["https://edgettrading.gumroad.com"]},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"Programme"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Les 28 tomes couvrent-ils tout le programme ?","acceptedAnswer":{"@type":"Answer","text":"Ils reprennent les 28 référentiels des Collèges qui structurent le programme du 2e cycle. C'est le découpage officiel des enseignants, pas une sélection."}},{"@type":"Question","name":"Peut-on acheter un seul tome ?","acceptedAnswer":{"@type":"Answer","text":"Oui, 20 tomes sont vendus à l'unité. Six tomes ne le sont pas et sont réunis dans le pack, avec les deux tomes offerts."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"Les 28 référentiels des Collèges, dans l'ordre du programme","item":"https://edn-store.vercel.app/guide-28-referentiels-des-colleges"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Les 28 référentiels des Collèges, dans l'ordre du programme","description":"La liste complète des 28 référentiels EDN, Collège par Collège, avec le nombre de pages de chaque tome et un accès direct à l'extrait.","inLanguage":"fr","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":"https://edn-store.vercel.app/guide-28-referentiels-des-colleges","author":{"@type":"Organization","name":"EDN — Référence médicale"},"publisher":{"@type":"Organization","name":"EDN — Référence médicale"},"image":"https://edn-store.vercel.app/covers/01-lca.jpg","about":"Programme"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Les 28 tomes couvrent-ils tout le programme ?","acceptedAnswer":{"@type":"Answer","text":"Ils reprennent les 28 référentiels des Collèges qui structurent le programme du 2e cycle. C'est le découpage officiel des enseignants, pas une sélection."}},{"@type":"Question","name":"Peut-on acheter un seul tome ?","acceptedAnswer":{"@type":"Answer","text":"Oui, 20 tomes sont vendus à l'unité. Six tomes ne le sont pas et sont réunis dans le pack, avec les deux tomes offerts."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://edn-store.vercel.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://edn-store.vercel.app/guides"},{"@type":"ListItem","position":3,"name":"Les 28 référentiels des Collèges, dans l'ordre du programme","item":"https://edn-store.vercel.app/guide-28-referentiels-des-colleges"}]}]}</script>
   
 </head>
 <body class="guide">
@@ -202,7 +202,7 @@
   </nav>
   <div class="drawer__foot">
     <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <p class="caption">28 volumes · 10 490 pages · Word, PDF, ePub</p>
+    <p class="caption">28 volumes · 2 800 pages · Word, PDF, ePub</p>
   </div>
 </div>
 
@@ -232,196 +232,196 @@
               <span class="guide-index__n">01</span>
               <span class="guide-index__t">LCA - Lecture Critique d&#39;Article</span>
               <span class="guide-index__c">CUESP</span>
-              <span class="guide-index__p">345 p.</span>
+              <span class="guide-index__p">147 p.</span>
             </a>
           </li><li>
             <a href="livre-02-neurologie.html">
               <span class="guide-index__n">02</span>
               <span class="guide-index__t">Neurologie</span>
               <span class="guide-index__c">CEN</span>
-              <span class="guide-index__p">845 p.</span>
+              <span class="guide-index__p">224 p.</span>
             </a>
           </li><li>
             <a href="livre-03-infectiologie.html">
               <span class="guide-index__n">03</span>
               <span class="guide-index__t">Infectiologie</span>
               <span class="guide-index__c">CMIT</span>
-              <span class="guide-index__p">432 p.</span>
+              <span class="guide-index__p">100 p.</span>
             </a>
           </li><li>
             <a href="livre-04-cardiologie.html">
               <span class="guide-index__n">04</span>
               <span class="guide-index__t">Cardiologie</span>
               <span class="guide-index__c">CNEC</span>
-              <span class="guide-index__p">653 p.</span>
+              <span class="guide-index__p">163 p.</span>
             </a>
           </li><li>
             <a href="livre-05-pneumologie.html">
               <span class="guide-index__n">05</span>
               <span class="guide-index__t">Pneumologie</span>
               <span class="guide-index__c">CEP</span>
-              <span class="guide-index__p">362 p.</span>
+              <span class="guide-index__p">137 p.</span>
             </a>
           </li><li>
             <a href="livre-06-urgences.html">
               <span class="guide-index__n">06</span>
               <span class="guide-index__t">Urgences &amp; Réanimation</span>
               <span class="guide-index__c">CFMU</span>
-              <span class="guide-index__p">337 p.</span>
+              <span class="guide-index__p">103 p.</span>
             </a>
           </li><li>
             <a href="livre-07-medecine-interne.html">
               <span class="guide-index__n">07</span>
               <span class="guide-index__t">Médecine Interne</span>
               <span class="guide-index__c">CEMI</span>
-              <span class="guide-index__p">368 p.</span>
+              <span class="guide-index__p">94 p.</span>
             </a>
           </li><li>
             <a href="livre-08-hematologie.html">
               <span class="guide-index__n">08</span>
               <span class="guide-index__t">Hématologie</span>
               <span class="guide-index__c">SFH</span>
-              <span class="guide-index__p">445 p.</span>
+              <span class="guide-index__p">101 p.</span>
             </a>
           </li><li>
             <a href="livre-09-dermatologie.html">
               <span class="guide-index__n">09</span>
               <span class="guide-index__t">Dermatologie</span>
               <span class="guide-index__c">CEDF</span>
-              <span class="guide-index__p">414 p.</span>
+              <span class="guide-index__p">85 p.</span>
             </a>
           </li><li>
             <a href="livre-10-geriatrie.html">
               <span class="guide-index__n">10</span>
               <span class="guide-index__t">Gériatrie</span>
               <span class="guide-index__c">CNEG</span>
-              <span class="guide-index__p">53 p.</span>
+              <span class="guide-index__p">26 p.</span>
             </a>
           </li><li>
             <a href="livre-11-digestif.html">
               <span class="guide-index__n">11</span>
               <span class="guide-index__t">Hépato-Gastro-Entérologie</span>
               <span class="guide-index__c">CDU-HGE</span>
-              <span class="guide-index__p">626 p.</span>
+              <span class="guide-index__p">159 p.</span>
             </a>
           </li><li>
             <a href="livre-12-urologie.html">
               <span class="guide-index__n">12</span>
               <span class="guide-index__t">Urologie</span>
               <span class="guide-index__c">CFEU</span>
-              <span class="guide-index__p">286 p.</span>
+              <span class="guide-index__p">93 p.</span>
             </a>
           </li><li>
             <a href="livre-13-nephrologie.html">
               <span class="guide-index__n">13</span>
               <span class="guide-index__t">Néphrologie</span>
               <span class="guide-index__c">CUEN</span>
-              <span class="guide-index__p">342 p.</span>
+              <span class="guide-index__p">84 p.</span>
             </a>
           </li><li>
             <a href="livre-14-douleur-anesthesie.html">
               <span class="guide-index__n">14</span>
               <span class="guide-index__t">Douleur &amp; Anesthésie</span>
               <span class="guide-index__c">CNEAR / SFETD</span>
-              <span class="guide-index__p">277 p.</span>
+              <span class="guide-index__p">55 p.</span>
             </a>
           </li><li>
             <a href="livre-15-endocrinologie.html">
               <span class="guide-index__n">15</span>
               <span class="guide-index__t">Endocrinologie - Diabète - Métabolisme</span>
               <span class="guide-index__c">CEEDMM</span>
-              <span class="guide-index__p">266 p.</span>
+              <span class="guide-index__p">69 p.</span>
             </a>
           </li><li>
             <a href="livre-16-nutrition-activite-physique.html">
               <span class="guide-index__n">16</span>
               <span class="guide-index__t">Nutrition &amp; Activité Physique</span>
               <span class="guide-index__c">Collège Nutrition</span>
-              <span class="guide-index__p">152 p.</span>
+              <span class="guide-index__p">47 p.</span>
             </a>
           </li><li>
             <a href="livre-17-rhumatologie.html">
               <span class="guide-index__n">17</span>
               <span class="guide-index__t">Rhumatologie</span>
               <span class="guide-index__c">COFER</span>
-              <span class="guide-index__p">327 p.</span>
+              <span class="guide-index__p">85 p.</span>
             </a>
           </li><li>
             <a href="livre-18-orthopedie.html">
               <span class="guide-index__n">18</span>
               <span class="guide-index__t">Chirurgie Orthopédique &amp; Traumatologie</span>
               <span class="guide-index__c">CFCOT</span>
-              <span class="guide-index__p">273 p.</span>
+              <span class="guide-index__p">82 p.</span>
             </a>
           </li><li>
             <a href="livre-19-ophtalmologie.html">
               <span class="guide-index__n">19</span>
               <span class="guide-index__t">Ophtalmologie</span>
               <span class="guide-index__c">COUF</span>
-              <span class="guide-index__p">161 p.</span>
+              <span class="guide-index__p">81 p.</span>
             </a>
           </li><li>
             <a href="livre-20-mt-sp-ml-therapeutique.html">
               <span class="guide-index__n">20</span>
               <span class="guide-index__t">Santé Publique, Médecine Légale &amp; Thérapeutique</span>
               <span class="guide-index__c">CUESP / Thérapeutique</span>
-              <span class="guide-index__p">686 p.</span>
+              <span class="guide-index__p">165 p.</span>
             </a>
           </li><li>
             <a href="livre-21-oncologie.html">
               <span class="guide-index__n">21</span>
               <span class="guide-index__t">Oncologie &amp; Cancérologie</span>
               <span class="guide-index__c">CNEC Cancérologie</span>
-              <span class="guide-index__p">211 p.</span>
+              <span class="guide-index__p">38 p.</span>
             </a>
           </li><li>
             <a href="livre-22-mpr.html">
               <span class="guide-index__n">22</span>
               <span class="guide-index__t">Médecine Physique et de Réadaptation (MPR)</span>
               <span class="guide-index__c">COFEMER</span>
-              <span class="guide-index__p">152 p.</span>
+              <span class="guide-index__p">47 p.</span>
             </a>
           </li><li>
             <a href="livre-23-psychiatrie.html">
               <span class="guide-index__n">23</span>
               <span class="guide-index__t">Psychiatrie &amp; Addictologie</span>
               <span class="guide-index__c">CNUP</span>
-              <span class="guide-index__p">571 p.</span>
+              <span class="guide-index__p">134 p.</span>
             </a>
           </li><li>
             <a href="livre-24-orl.html">
               <span class="guide-index__n">24</span>
               <span class="guide-index__t">Oto-Rhino-Laryngologie (ORL)</span>
               <span class="guide-index__c">ORL</span>
-              <span class="guide-index__p">298 p.</span>
+              <span class="guide-index__p">77 p.</span>
             </a>
           </li><li>
             <a href="livre-25-cmf.html">
               <span class="guide-index__n">25</span>
               <span class="guide-index__t">Chirurgie Maxillo-Faciale &amp; Stomatologie</span>
               <span class="guide-index__c">CMF</span>
-              <span class="guide-index__p">185 p.</span>
+              <span class="guide-index__p">46 p.</span>
             </a>
           </li><li>
             <a href="livre-26-gynecologie.html">
               <span class="guide-index__n">26</span>
               <span class="guide-index__t">Gynécologie &amp; Obstétrique</span>
               <span class="guide-index__c">CNGOF</span>
-              <span class="guide-index__p">724 p.</span>
+              <span class="guide-index__p">162 p.</span>
             </a>
           </li><li>
             <a href="livre-27-pediatrie.html">
               <span class="guide-index__n">27</span>
               <span class="guide-index__t">Pédiatrie</span>
               <span class="guide-index__c">Collège Pédiatrie</span>
-              <span class="guide-index__p">610 p.</span>
+              <span class="guide-index__p">159 p.</span>
             </a>
           </li><li>
             <a href="livre-28-genetique.html">
               <span class="guide-index__n">28</span>
               <span class="guide-index__t">Génétique Médicale</span>
               <span class="guide-index__c">Génétique</span>
-              <span class="guide-index__p">89 p.</span>
+              <span class="guide-index__p">37 p.</span>
             </a>
           </li>
       </ol>
@@ -430,7 +430,7 @@
       <p>Le découpage suit les Collèges eux-mêmes, pas une répartition arbitraire : une spécialité peut avoir plusieurs Collèges (santé publique, thérapeutique, médecine légale) et certains domaines sont transversaux. C'est ce découpage qui rend les tomes utilisables en révision : un Collège = une unité de travail.</p>
 
       <div class="guide-cta">
-        <p><b>10 490 pages</b>, 8 141 tableaux, 28 volumes — ou 79 € pour l'ensemble.</p>
+        <p><b>2 800 pages</b>, 2 400 tableaux, 28 volumes — ou 79 € pour l'ensemble.</p>
         <a class="btn btn--sm" href="pack.html">Le pack complet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
         <div class="guide-takeaways">
@@ -507,8 +507,9 @@
       <div class="footer__col">
         <h3>Édition</h3>
         <ul>
-          <li><a href="pack.html">Le pack intégral</a></li>
-          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html">Le pack intégral (79 €)</a></li>
+          <li><a href="pourquoi-le-pack.html">Comparatif &amp; calcul</a></li>
+          <li><a href="partenariats.html">Partenariats Corpos &amp; Créateurs</a></li>
           <li><a href="pack.html#questions">Questions fréquentes</a></li>
         </ul>
       </div>

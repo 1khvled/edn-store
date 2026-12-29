@@ -158,7 +158,7 @@
         var name = el.getAttribute("data-track");
         var href = el.getAttribute("href") || "";
         if (!name) {
-          if (href.indexOf("gumroad.com") > -1) name = href.indexOf("ycfkfa") > -1 ? "cta_pack" : "cta_buy";
+          if (el.hasAttribute("data-paddle-product")) name = el.getAttribute("data-paddle-product") === "pack" ? "cta_pack" : "cta_buy";
           else if (href.indexOf("reader.html") > -1) name = "extract_open";
           else if (/.(docx|pdf|epub)$/i.test(href)) name = "free_download";
           else return;
@@ -174,7 +174,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
   
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg","sameAs":["https://edgettrading.gumroad.com"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EDN — Référence médicale","url":"https://edn-store.vercel.app","logo":"https://edn-store.vercel.app/covers/01-lca.jpg","email":"contact@edn-reference.fr"}</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -202,7 +202,7 @@
   </nav>
   <div class="drawer__foot">
     <a class="btn" href="pack.html">Le pack intégral — 79 € <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <p class="caption">28 volumes · 10 490 pages · Word, PDF, ePub</p>
+    <p class="caption">28 volumes · 2 800 pages · Word, PDF, ePub</p>
   </div>
 </div>
 
@@ -252,10 +252,10 @@
         <h2 class="free-item__title">LCA - Lecture Critique d&#39;Article</h2>
         <span class="tag tag--oxblood">Tome complet</span>
       </div>
-      <p class="free-item__desc">Le volume entier, en Word éditable : 345 pages, l'ensemble des chapitres et des tableaux de la spécialité. L'extrait PDF de huit pages permet de juger la maquette dans le lecteur.</p>
+      <p class="free-item__desc">Le volume entier, en Word éditable : 147 pages, l'ensemble des chapitres et des tableaux de la spécialité. L'extrait PDF de huit pages permet de juger la maquette dans le lecteur.</p>
       <p class="free-item__format">PDF entier · environ 19,3 Mo · Word .docx · environ 245 Ko</p>
       <div class="free-item__meta">
-        <span>345 pages</span>
+        <span>147 pages</span>
         <span>Word .docx</span>
         <span>Extrait PDF · 8 pages</span>
         <span>Collège Universitaire des Enseignants de Santé Publique (CUESP)</span>
@@ -264,7 +264,7 @@
     <div class="free-item__actions">
       <a class="btn btn--sm" href="reader.html?book=01-lca">Lire l'extrait <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="free-item__links">
-        <a href="EDN-Tome-01-LCA-Offert.pdf" download data-track="free_download">Le tome entier en PDF — 345 pages</a>
+        <a href="EDN-Tome-01-LCA-Offert.pdf" download data-track="free_download">Le tome entier en PDF — 147 pages</a>
         <a href="EDN-Tome-01-LCA-Offert.docx" download>Télécharger le Word</a>
       </div>
     </div>
@@ -275,10 +275,10 @@
         <h2 class="free-item__title">Neurologie</h2>
         <span class="tag tag--oxblood">Tome complet</span>
       </div>
-      <p class="free-item__desc">Le volume entier, en Word éditable : 845 pages, l'ensemble des chapitres et des tableaux de la spécialité. L'extrait PDF de huit pages permet de juger la maquette dans le lecteur.</p>
+      <p class="free-item__desc">Le volume entier, en Word éditable : 224 pages, l'ensemble des chapitres et des tableaux de la spécialité. L'extrait PDF de huit pages permet de juger la maquette dans le lecteur.</p>
       <p class="free-item__format">PDF entier · environ 29,2 Mo · Word .docx · environ 652 Ko</p>
       <div class="free-item__meta">
-        <span>845 pages</span>
+        <span>224 pages</span>
         <span>Word .docx</span>
         <span>Extrait PDF · 8 pages</span>
         <span>Collège des Enseignants de Neurologie (CEN)</span>
@@ -287,7 +287,7 @@
     <div class="free-item__actions">
       <a class="btn btn--sm" href="reader.html?book=02-neurologie">Lire l'extrait <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="free-item__links">
-        <a href="EDN-Tome-02-Neurologie-Offert.pdf" download data-track="free_download">Le tome entier en PDF — 845 pages</a>
+        <a href="EDN-Tome-02-Neurologie-Offert.pdf" download data-track="free_download">Le tome entier en PDF — 224 pages</a>
         <a href="EDN-Tome-02-Neurologie-Offert.docx" download>Télécharger le Word</a>
       </div>
     </div>
@@ -433,8 +433,9 @@
       <div class="footer__col">
         <h3>Édition</h3>
         <ul>
-          <li><a href="pack.html">Le pack intégral</a></li>
-          <li><a href="pack.html#formats">Formats & livraison</a></li>
+          <li><a href="pack.html">Le pack intégral (79 €)</a></li>
+          <li><a href="pourquoi-le-pack.html">Comparatif &amp; calcul</a></li>
+          <li><a href="partenariats.html">Partenariats Corpos &amp; Créateurs</a></li>
           <li><a href="pack.html#questions">Questions fréquentes</a></li>
         </ul>
       </div>
