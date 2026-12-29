@@ -1,6 +1,5 @@
 import {
   BOOKS,
-  CATEGORIES,
   FREE_BOOKS,
   PACK_URL,
   SITE,
@@ -9,9 +8,9 @@ import {
   TOTAL_FIGURES,
   TOTAL_PAGES,
   TOTAL_TABLES,
-  catOf,
   chaptersOf,
   cover,
+  embeddedReaderHtml,
   eur,
   icon,
   isFree,
@@ -24,6 +23,8 @@ import {
   escapeHtml,
   trustRow,
 } from "./core.mjs";
+
+const SAVING = Math.round((1 - 79 / SOLO_VALUE) * 100);
 
 const homeSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -41,15 +42,17 @@ const homeSchema = JSON.stringify({
       inLanguage: "fr",
     },
     {
-      "@type": "ItemList",
-      name: "Les 28 référentiels EDN 2026",
-      numberOfItems: 28,
-      itemListElement: BOOKS.slice(0, 12).map((b) => ({
-        "@type": "ListItem",
-        position: b.n,
-        name: b.title,
-        url: `${SITE}/reader?book=${b.slug}`,
-      })),
+      "@type": "Product",
+      name: "Pack intégral EDN & ECOS 2026 — 28 référentiels des Collèges",
+      description: "Les 28 référentiels des Collèges réécrits en Édition 2.0 (PDF couleur interactif iPad, ePub 3, Word) + Guide 15 stations ECOS + 100 QCM corrigés.",
+      image: `${SITE}/covers/01-lca.jpg`,
+      offers: {
+        "@type": "Offer",
+        price: "79.00",
+        priceCurrency: "EUR",
+        availability: "https://schema.org/InStock",
+        url: `${SITE}/pack`,
+      },
     },
   ],
 });
@@ -62,15 +65,9 @@ const row = (b) => {
     <span class="index__college" title="${escapeHtml(b.college || "")}">${escapeHtml(b.college || "")}</span>
     <span class="index__pages">${b.pages.toLocaleString("fr-FR")} p.</span>
     <span class="index__price${isFree(b) ? " is-free" : ""}">${price}</span>
-    <span class="index__action">Voir ${icon("arrow")}</span>
+    <span class="index__action">Feuilleter ${icon("arrow")}</span>
   </a>`;
 };
-
-/* trois tomes pour la section « À l'intérieur » : un transversal, un
-   clinique, une spécialité lourde */
-const lookBooks = ["01-lca", "04-cardiologie", "26-gynecologie"]
-  .map((slug) => BOOKS.find((b) => b.slug === slug))
-  .filter(Boolean);
 
 const shelf = BOOKS.map(
   (b) => `<a class="shelf__item" href="livre-${b.slug}.html">
@@ -85,21 +82,20 @@ const freeCards = FREE_BOOKS.map(
     <div>
       <div class="free-item__head">
         <h3 class="free-item__title">${escapeHtml(b.title)}</h3>
-        <span class="tag tag--oxblood">Offert</span>
+        <span class="tag tag--oxblood">Offert · 0 €</span>
       </div>
-      <p class="free-item__desc">Le tome entier — pas un extrait — en PDF et en Word éditable. ${b.pages.toLocaleString("fr-FR")} pages, ${chaptersOf(b, 2).length ? "chapitres et tableaux des Collèges" : "tableaux des Collèges"} : de quoi juger la mise en page avant d'acheter le reste.</p>
+      <p class="free-item__desc">Le tome entier — pas un aperçu — téléchargeable sans inscription. Jugez la nouvelle mise en page couleur, les badges Rang A/B et les vrais tableaux avant d'acheter le pack.</p>
       <div class="free-item__meta">
-        <span>${b.pages.toLocaleString("fr-FR")} pages</span>
         <span>PDF complet</span>
         <span>Word .docx</span>
-        <span>0 €</span>
+        <span>Sans carte bancaire</span>
       </div>
     </div>
     <div class="free-item__actions">
-      <a class="btn btn--sm" href="reader.html?book=${b.slug}">Lire l'extrait ${icon("arrow")}</a>
+      <a class="btn btn--sm" href="${b.free_pdf || preview(b)}" download data-track="free_download">Télécharger le PDF ${icon("download")}</a>
       <div class="free-item__links">
-        <a href="${b.free_pdf || preview(b)}" download data-track="free_download">${b.free_pdf ? "Le tome entier en PDF" : "L'extrait en PDF"}</a>
-        <a href="${b.free_download_url}" download>Télécharger le Word</a>
+        <a href="reader.html?book=${b.slug}">Ouvrir dans le lecteur</a>
+        <a href="${b.free_download_url}" download>Version Word (.docx)</a>
       </div>
     </div>
   </article>`
@@ -111,34 +107,30 @@ const body = `
     <div class="wrap">
       <div class="hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__num">01</span> Édition 2026 · R2C & ECOS</p>
-          <h1 class="display hero__title">Les référentiels des Collèges, composés comme <em>un livre.</em></h1>
-          <p class="lede hero__lede">Vingt-huit volumes, ${TOTAL_PAGES.toLocaleString("fr-FR")} pages, ${TOTAL_TABLES.toLocaleString("fr-FR")} tableaux. Le programme des EDN et des ECOS, mis en page pour être lu — pas seulement téléchargé.</p>
+          <div class="hero__chips">
+            <span class="hero__chip hero__chip--accent">Édition 2.0 · R2C &amp; ECOS 2026</span>
+            <span class="hero__chip">28 Collèges</span>
+            <span class="hero__chip">2,82 € / tome</span>
+          </div>
+          <h1 class="display hero__title">Les 28 référentiels EDN, <em>enfin lisibles.</em></h1>
+          <p class="lede hero__lede">Arrêtez de perdre des heures sur des pavés bruts. Toute la médecine des Collèges réécrite avec de vrais tableaux cliniques, badges <strong>Rang A / Rang B</strong>, encadrés <strong>Pièges EDN</strong> &amp; <strong>Red Flags</strong> — en PDF couleur iPad, ePub 3 et Word.</p>
           <div class="hero__actions">
-            <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack — 79 € ${icon("arrow")}</a>
-            <a class="link-arrow" href="catalogue.html">Parcourir la collection ${icon("arrow")}</a>
-            <a class="link-arrow" href="reader.html?book=01-lca">Lire un extrait ${icon("arrow")}</a>
+            <a class="btn" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €" data-track="cta_pack">Débloquer les 28 tomes — 79 € ${icon("arrow")}</a>
+            <a class="link-arrow" href="#lecteur">Tester le lecteur PDF ici ${icon("arrow")}</a>
+            <a class="link-arrow" href="gratuit.html">2 tomes gratuits (0 €) ${icon("arrow")}</a>
           </div>
           ${trustRow()}
         </div>
-        <figure class="hero__plate">
-          <div class="hero__stack">
-            <picture class="cover cover--back"><source type="image/webp" srcset="covers/04-cardiologie-640.webp 640w, covers/04-cardiologie-960.webp 960w" sizes="(min-width: 900px) 30vw, 46vw"><img src="covers/04-cardiologie.jpg" alt="Tome 04 — Cardiologie" width="1600" height="2560" decoding="async" fetchpriority="low"></picture>
-            <picture class="cover cover--front"><source type="image/webp" srcset="covers/01-lca-640.webp 640w, covers/01-lca-960.webp 960w" sizes="(min-width: 900px) 34vw, 52vw"><img src="covers/01-lca.jpg" alt="Tome 01 — LCA" width="1600" height="2560" decoding="async" fetchpriority="high"></picture>
-          </div>
-          <figcaption class="hero__caption">
-            <span><b>Tome 01</b> LCA</span>
-            <span><b>Tome 04</b> Cardiologie</span>
-            <span class="hero__caption-note">Édition 2026</span>
-          </figcaption>
-        </figure>
-      </div>
 
-      <div class="hero__stats">
-        <div class="hero__stat"><b>28</b><span>volumes</span></div>
-        <div class="hero__stat"><b>${TOTAL_PAGES.toLocaleString("fr-FR")}</b><span>pages composées</span></div>
-        <div class="hero__stat"><b>${TOTAL_TABLES.toLocaleString("fr-FR")}</b><span>tableaux</span></div>
-        <div class="hero__stat"><b>${TOTAL_CHAPTERS}</b><span>chapitres</span></div>
+        <figure class="hero__plate">
+          <div class="hero__v2-card">
+            <img src="previews/apres-v2.webp" alt="Extrait réel Édition 2.0 — Tableaux couleur, badges Rang A et encadrés Objectifs R2C" width="800" height="1130" fetchpriority="high" decoding="async">
+            <div class="hero__v2-bar">
+              <span><strong>Tome 10 · Gériatrie</strong> — Édition 2.0</span>
+              <a href="#lecteur" style="color:#f3eee3;text-decoration:underline;text-underline-offset:3px;">Feuilleter en direct ↓</a>
+            </div>
+          </div>
+        </figure>
       </div>
     </div>
   </section>
@@ -146,35 +138,103 @@ const body = `
   <section class="section section--flush" id="lecteur">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">02</span> Le lecteur</p>
-        <h2 class="h2">Ouvrez un volume, sans quitter la page.</h2>
-        <p class="lede">Le lecteur rend le PDF page par page, à l'écran. Feuilletez l'extrait ci-dessous : c'est le même moteur que dans la collection complète.</p>
+        <h2 class="h2">Testez les 28 livres directement dans ce lecteur PDF.</h2>
+        <p class="lede">Changez de spécialité en un clic, passez en double page, zoomez ou activez le mode nuit. Vous voyez exactement les pages livrées après achat.</p>
       </div>
 
-      <div class="demo" data-demo data-src="previews/preview-01-lca.pdf">
-        <div class="demo__bar">
-          <div class="demo__title"><b>Tome 01 — LCA</b><span>Extrait · 8 pages</span></div>
-          <div class="demo__controls">
-            <button class="demo__btn" type="button" data-demo-prev aria-label="Page précédente">${icon("chevronLeft")}</button>
-            <span class="demo__count" data-demo-count aria-live="polite">2–3 / 8</span>
-            <button class="demo__btn" type="button" data-demo-next aria-label="Page suivante">${icon("chevronRight")}</button>
-            <a class="btn btn--sm demo__open" href="reader.html?book=01-lca">Ouvrir <span>le lecteur</span> ${icon("arrow")}</a>
-          </div>
-        </div>
-        <div class="demo__stage">
-          <div class="demo__spread" data-demo-spread>
-            <canvas data-demo-canvas aria-label="Aperçu du tome 01, page de gauche"></canvas>
-            <canvas data-demo-canvas aria-label="Aperçu du tome 01, page de droite"></canvas>
-          </div>
-          <img class="demo__fallback" data-demo-fallback src="previews/preview-01-lca-spread.webp" alt="" aria-hidden="true" width="1550" height="1095" decoding="async">
-          <div class="demo__status" data-demo-status>Chargement de l'extrait</div>
-        </div>
+      ${embeddedReaderHtml({ defaultSlug: "01-lca", showSwitcher: true })}
+    </div>
+  </section>
+
+  <section class="section" id="avant-apres">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="h2">Avant / Après : pourquoi vous révisez 2× plus vite.</h2>
+        <p class="lede">Faites glisser le curseur entre un export PDF brut noir &amp; blanc et la nouvelle Édition 2.0 pensée pour la mémoire visuelle et GoodNotes.</p>
       </div>
 
-      <div class="notes">
-        <div class="notes__item"><span class="notes__num">I.</span><p>Navigation au clavier, sommaire, vignettes et recherche plein texte dans le lecteur complet.</p></div>
-        <div class="notes__item"><span class="notes__num">II.</span><p>Trois modes de lecture : page simple, double page, défilement continu. Zoom jusqu'à 300 %.</p></div>
-        <div class="notes__item"><span class="notes__num">III.</span><p>La page reprend la maquette du livre imprimé : marges, folios, titres courants, tableaux.</p></div>
+      <div class="ba-grid">
+        <div class="ba-stage" data-ba>
+          <img class="ba-stage__img" src="previews/apres-v2.webp" alt="Édition 2.0 couleur : tableaux alignés, badges Rang A/B et encadrés cliniques" loading="lazy" decoding="async">
+          <img class="ba-stage__img ba-stage__before" src="previews/avant-brut.webp" alt="Ancien PDF noir et blanc sans tableaux ni repères visuels" loading="lazy" decoding="async">
+          <div class="ba-stage__divider" aria-hidden="true"><span class="ba-stage__knob">↔</span></div>
+          <span class="ba-stage__tag ba-stage__tag--before">Avant · Pavé brut</span>
+          <span class="ba-stage__tag ba-stage__tag--after">Édition 2.0 · Couleur</span>
+          <input class="ba-stage__range" type="range" min="8" max="92" value="50" data-ba-range aria-label="Comparer l'ancien PDF brut et la nouvelle Édition 2.0">
+        </div>
+
+        <div class="ba-points">
+          <div class="ba-point">
+            <h3>Badges Rang A &amp; Rang B sur chaque notion</h3>
+            <p>Vous distinguez immédiatement le socle obligatoire (Rang A) des questions discriminantes (Rang B) sans relire 30 pages d'affilée.</p>
+          </div>
+          <div class="ba-point">
+            <h3>Vrais tableaux &amp; photos cliniques légendées</h3>
+            <p>Diagnostics différentiels, scores HAS, posologies, radios d'orthopédie, photos de dermatologie et algorithmes vectoriels ultra-nets au zoom 300 %.</p>
+          </div>
+          <div class="ba-point">
+            <h3>Boîtes Urgences, Pièges d'annales &amp; Synthèse Express</h3>
+            <p>Chaque chapitre s'ouvre sur les Objectifs R2C et se termine par une fiche Synthèse Express en 5 points pour réviser la veille de la conférence ou des ECOS.</p>
+          </div>
+          <div class="ba-point">
+            <h3>Sommaire paginé 100 % cliquable sur iPad &amp; PC</h3>
+            <p>Importez directement dans GoodNotes, Notability, Apple Books ou Kindle. Zéro DRM, impression A4 autorisée, Word modifiable inclus.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="comparatif">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="h2">Collèges papier (950 €) vs Pack EDN 2.0 (79 €).</h2>
+        <p class="lede">Un seul achat, zéro abonnement, pour couvrir toute la DFASM jusqu'aux ECOS.</p>
+      </div>
+
+      <div class="vs-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Critère</th>
+              <th>28 Collèges papier</th>
+              <th>Fiches dispersées / PDF bruts</th>
+              <th class="is-win">Pack EDN Édition 2.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Coût total</strong></td>
+              <td>~850 € à 1 100 €</td>
+              <td>200 €+ d'abonnements / an</td>
+              <td class="is-win">79 € une seule fois (2,82 € / tome)</td>
+            </tr>
+            <tr>
+              <td><strong>Lisibilité &amp; Rang A / B</strong></td>
+              <td>Dense, lourd à annoter</td>
+              <td>Pavés texte sans grille</td>
+              <td class="is-win">Tableaux couleur, Rang A/B, Pièges EDN &amp; Red Flags</td>
+            </tr>
+            <tr>
+              <td><strong>Transport &amp; Recherche</strong></td>
+              <td>18 kg de livres, pas de Ctrl+F</td>
+              <td>Éparpillé, non paginé</td>
+              <td class="is-win">PDF A4 iPad + ePub 3 + Word · Recherche instantanée</td>
+            </tr>
+            <tr>
+              <td><strong>Bonus ECOS &amp; QCM</strong></td>
+              <td>Vendus séparément</td>
+              <td>Non inclus</td>
+              <td class="is-win">Guide 15 stations ECOS + 100 QCM + Carnet d'erreurs inclus</td>
+            </tr>
+            <tr>
+              <td><strong>Risque à l'achat</strong></td>
+              <td>Aucun essai complet</td>
+              <td>Abonnement reconduit</td>
+              <td class="is-win">2 tomes gratuits avant achat + Garantie 30 jours Paddle</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -182,20 +242,14 @@ const body = `
   <section class="section" id="collection">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">03</span> La collection</p>
-        <h2 class="h2">Vingt-huit volumes, une seule maquette.</h2>
-        <p class="lede">De la LCA à la génétique. Chaque tome reprend les chapitres de la spécialité, dans l'ordre du programme R2C.</p>
-      </div>
-
-      <div class="home-collection__meta">
-        <p class="home-collection__count"><b>${BOOKS.length}</b> <span>tomes</span></p>
-        <a class="link-arrow" href="pourquoi-le-pack.html">Pourquoi le pack plutôt que les tomes à l’unité ? ${icon("arrow")}</a>
+        <h2 class="h2">Les 28 spécialités du programme R2C.</h2>
+        <p class="lede">Cliquez sur n'importe quel volume pour ouvrir son lecteur PDF dédié, consulter son sommaire et voir son prix.</p>
       </div>
 
       <div class="shelf" data-shelf>${shelf}</div>
 
       <div class="section__foot">
-        <a class="link-arrow" href="catalogue.html">Voir les 28 volumes ${icon("arrow")}</a>
+        <a class="link-arrow" href="catalogue.html">Rechercher dans le catalogue complet ${icon("arrow")}</a>
         <div class="shelf__nav">
           <button class="shelf__arrow" type="button" data-shelf-prev aria-label="Volumes précédents">${icon("chevronLeft")}</button>
           <button class="shelf__arrow" type="button" data-shelf-next aria-label="Volumes suivants">${icon("chevronRight")}</button>
@@ -204,47 +258,46 @@ const body = `
     </div>
   </section>
 
+  <section class="offer" id="offre">
+    <div class="wrap">
+      <div class="offer__grid">
+        <div>
+          <h2 class="display display--md offer__title">Tout le programme EDN. <em>79 €.</em></h2>
+          <p class="lede offer__lede">Les 20 tomes vendus séparément totalisent ${eur(SOLO_VALUE)}. Le pack réunit les 28 référentiels — y compris les 6 tomes exclusifs au pack — plus les bonus ECOS &amp; QCM et toutes les mises à jour 2026.</p>
+          <ul class="offer__list">
+            <li><span>28 référentiels des Collèges (PDF Édition 2.0 + Word)</span><b>Inclus</b></li>
+            <li><span>28 fichiers ePub 3 pour téléphone &amp; liseuse</span><b>Inclus</b></li>
+            <li><span>Guide des 15 stations ECOS 2026 (grilles sur 20)</span><b>Inclus</b></li>
+            <li><span>Banque de 100 QCM corrigés + Carnet d'erreurs</span><b>Inclus</b></li>
+            <li><span>Mises à jour 2026 gratuites sans repayer</span><b>Inclus</b></li>
+            <li><span>Valeur à l'unité (20 tomes vendus seuls)</span><b>${eur(SOLO_VALUE)}</b></li>
+          </ul>
+        </div>
+        <aside class="offer__card">
+          <p class="offer__price">79 <small>€</small></p>
+          <p class="offer__note">Économisez ${SAVING} % (${eur(SOLO_VALUE - 79)}) · Paiement unique · TVA incluse</p>
+          <div class="offer__actions">
+            <a class="btn btn--light" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Acheter le pack — 79 € ${icon("arrow")}</a>
+            <a class="link-arrow" href="pourquoi-le-pack.html">Voir le détail tome par tome ${icon("arrow")}</a>
+          </div>
+          <p class="offer__fine">Paiement sécurisé Paddle (CB, Apple Pay, Google Pay, PayPal). Livraison immédiate · <a href="remboursement.html" style="color:inherit;text-decoration:underline;">Satisfait ou remboursé 30 jours</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-  <section class="section lookhome" id="interieur">
+  <section class="section" id="offerts">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">04</span> À l’intérieur</p>
-        <h2 class="h2">À l’intérieur d’un tome, page par page.</h2>
-        <p class="lede">Les premières pages, telles qu’elles sont composées : présentation du référentiel, table des matières, début du cours.</p>
+        <h2 class="h2">Pas encore convaincu ? Prenez 2 tomes complets à 0 €.</h2>
+        <p class="lede">Zéro formulaire, zéro carte bancaire. Téléchargez les volumes entiers et jugez la maquette directement sur votre iPad ou votre ordinateur.</p>
       </div>
 
-      <div class="lookhome__tabs" role="tablist" aria-label="Choisir un tome à feuilleter">
-        ${lookBooks
-          .map(
-            (b, i) => `<button class="lookhome__tab${i === 0 ? " is-active" : ""}" type="button" role="tab"
-              aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"
-              data-lookbook="${b.slug}">
-              <span class="lookhome__tab-n">${pad(b.n)}</span>
-              <span class="lookhome__tab-t">${escapeHtml(b.title)}</span>
-            </button>`
-          )
-          .join("")}
-      </div>
-
-      <div class="lookhome__hintrow">
-        <p class="lookhome__hint">${icon("expand")} Cliquez une page pour l’ouvrir en grand dans le lecteur.</p>
-        <a class="link-arrow" href="catalogue.html">Voir tout le catalogue ${icon("arrow")}</a>
-      </div>
-
-      <div class="lookhome__stage" data-lookstage>
-        ${[1, 2, 3]
-          .map(
-            (n) => `<a class="lookhome__page" href="${readerUrl(lookBooks[0])}&p=${n}" data-lookpage="${n}" data-track="extract_open" data-book="${lookBooks[0].slug}">
-              <img src="previews/pages/${lookBooks[0].slug}-${n}.webp" alt="Page ${n} du ${escapeHtml(lookBooks[0].title)}" width="560" height="792" loading="lazy" decoding="async">
-              <span class="lookhome__num">p. ${n}</span>
-            </a>`
-          )
-          .join("")}
-      </div>
+      <div class="free-list">${freeCards}</div>
 
       <div class="section__foot">
-        <a class="btn btn--sm" href="${readerUrl(lookBooks[0])}" data-track="extract_open" data-lookcta>Lire les 8 pages ${icon("arrow")}</a>
-        <a class="link-arrow" href="catalogue.html">Les ${BOOKS.length} tomes au catalogue ${icon("arrow")}</a>
+        <p class="caption">Plus le Guide des 15 stations ECOS, 100 QCM corrigés et le Carnet d'erreurs gratuits.</p>
+        <a class="link-arrow" href="gratuit.html">Voir les 7 ressources gratuites ${icon("arrow")}</a>
       </div>
     </div>
   </section>
@@ -252,9 +305,8 @@ const body = `
   <section class="section" id="index">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">05</span> L'index général</p>
-        <h2 class="h2">Tout le programme, en une table.</h2>
-        <p class="lede">Le prix de chaque volume, son nombre de pages et son Collège de référence. Cliquez pour ouvrir l'extrait.</p>
+        <h2 class="h2">Inventaire complet des 28 tomes.</h2>
+        <p class="lede">Cliquez sur une spécialité pour lire son extrait PDF interactif.</p>
       </div>
 
       <div class="index">
@@ -263,147 +315,61 @@ const body = `
         </div>
         ${BOOKS.map(row).join("")}
       </div>
-
-      <div class="section__foot">
-        <p class="caption">Les volumes 01 et 02 sont offerts en Word. Six tomes ne sont pas vendus séparément : ils sont réunis dans le pack.</p>
-        <a class="link-arrow" href="pack.html">Le pack des 28 — 79 € ${icon("arrow")}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="methode">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">06</span> La fabrique</p>
-        <h2 class="h2">Ce qui distingue cette édition.</h2>
-        <p class="lede">Pas un assemblage de fichiers. Un travail de composition, mesuré volume par volume.</p>
-      </div>
-
-      <div class="method">
-        <article class="method__item">
-          <span class="method__num">01</span>
-          <h3 class="h3">Une maquette, pas un export.</h3>
-          <p>Une grille unique pour les 28 spécialités : marges constantes, hiérarchie de titres, folios, têtes de chapitre. Le PDF et l'ePub sortent du même texte.</p>
-        </article>
-        <article class="method__item">
-          <span class="method__num">02</span>
-          <h3 class="h3">${TOTAL_TABLES.toLocaleString("fr-FR")} tableaux remis sur grille.</h3>
-          <p>Les tableaux de synthèse sont le cœur du programme. Colonnes alignées, en-têtes répétés, cellules qui ne débordent pas de la page.</p>
-        </article>
-        <article class="method__item">
-          <span class="method__num">03</span>
-          <h3 class="h3">Trois formats, un seul texte.</h3>
-          <p>Word pour annoter, PDF pour imprimer, ePub pour lire sur téléphone. ${TOTAL_FIGURES.toLocaleString("fr-FR")} illustrations et schémas légendés.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="quote">
-    <div class="wrap">
-      <div class="quote__inner">
-        <blockquote>« Un référentiel ne s'apprend pas dans un fichier <em>mal composé.</em> »</blockquote>
-        <div class="quote__meta">
-          Note d'édition<br>
-          EDN — Référence médicale, 2026
-          <br><a href="pack.html#formats">Lire la note sur les formats</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="offer" id="offre">
-    <div class="wrap">
-      <div class="offer__grid">
-          <div>
-            <p class="eyebrow eyebrow--light"><span class="eyebrow__num">06</span> L'offre</p>
-            <h2 class="display display--md offer__title">Les 28 volumes. <em>79 €.</em></h2>
-            <p class="lede offer__lede">Le pack réunit l'intégralité de la collection — les 20 tomes vendus à l'unité, les 2 tomes offerts et les 6 tomes qui ne sont pas proposés séparément.</p>
-            <ul class="offer__list">
-              <li><span>Les 28 volumes, PDF et Word</span><b>Inclus</b></li>
-              <li><span>Les 28 ePub pour téléphone et liseuse</span><b>Inclus</b></li>
-              <li><span>La banque de QCM corrigés</span><b>Inclus</b></li>
-              <li><span>Le guide des 15 stations ECOS</span><b>Inclus</b></li>
-              <li><span>Les mises à jour de l'édition 2026</span><b>Inclus</b></li>
-              <li><span>Prix des 20 tomes à l'unité</span><b>${eur(SOLO_VALUE)}</b></li>
-            </ul>
-          </div>
-          <aside class="offer__card">
-            <p class="offer__price">79 <small>€</small></p>
-            <p class="offer__note">Paiement unique · accès immédiat · TVA incluse</p>
-            <div class="offer__actions">
-              <a class="btn btn--light" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Acheter le pack ${icon("arrow")}</a>
-              <a class="link-arrow" href="pack.html">Voir le détail du pack ${icon("arrow")}</a>
-            </div>
-            <p class="offer__fine">Fichiers livrés par Gumroad. Remboursement sous 30 jours si le contenu ne correspond pas à la description.</p>
-          </aside>
-        </div>
-      </div>
-  </section>
-
-  <section class="section" id="offerts">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">07</span> Extraits offerts</p>
-        <h2 class="h2">Deux volumes complets, offerts.</h2>
-        <p class="lede">Pas un chapitre arraché : le tome entier, en Word, pour lire la maquette et le niveau de détail avant de décider.</p>
-      </div>
-
-      <div class="free-list">${freeCards}</div>
-
-      <div class="section__foot">
-        <p class="caption">Les tomes 01 et 02 sont offerts en entier, en PDF et en Word éditable : le volume complet, pas un extrait.</p>
-        <a class="link-arrow" href="gratuit.html">Toutes les ressources offertes ${icon("arrow")}</a>
-      </div>
     </div>
   </section>
 
   <section class="section" id="questions">
     <div class="wrap wrap--narrow">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">08</span> Questions</p>
-        <h2 class="h2">Avant d'acheter.</h2>
+        <h2 class="h2">Questions fréquentes.</h2>
       </div>
 
       <div class="faq">
         <details>
           <summary>Que contient exactement le pack à 79 € ?</summary>
-          <p>Les 28 volumes de la collection, chacun en PDF, Word éditable et ePub. S'y ajoutent la banque de QCM corrigés, le guide des 15 stations ECOS et les mises à jour de l'édition 2026. Les fichiers sont livrés par Gumroad, immédiatement après le paiement.</p>
+          <p>Les 28 référentiels complets en PDF couleur interactif (Édition 2.0), ePub 3 et Word éditable, plus le guide des 15 stations ECOS, la banque de 100 QCM corrigés, le carnet d'erreurs et toutes les mises à jour de l'édition 2026.</p>
         </details>
         <details>
-          <summary>Les volumes sont-ils vendus séparément ?</summary>
-          <p>Vingt tomes sont proposés à l'unité, de ${eur(14.99)} à ${eur(34.99)}. Six tomes — santé publique, oncologie, MPR, psychiatrie, pédiatrie et génétique — ne sont pas vendus séparément : ils sont réunis dans le pack.</p>
+          <summary>Est-ce compatible avec GoodNotes, Notability et l'impression A4 ?</summary>
+          <p>Oui. Les PDF Édition 2.0 sont composés en A4 sans DRM, avec sommaire cliquable et signets par chapitre : import direct dans GoodNotes/Notability/OneNote et impression personnelle libre.</p>
         </details>
         <details>
-          <summary>Puis-je imprimer les PDF ?</summary>
-          <p>Oui. Les fichiers sont composés au format livre, sans verrouillage. L'impression reste destinée à un usage personnel ; la revente ou la diffusion des fichiers n'est pas autorisée.</p>
+          <summary>Est-ce un abonnement ou un paiement unique ?</summary>
+          <p>Paiement unique de 79 € (TVA incluse) via Paddle (CB, Apple Pay, Google Pay, PayPal). Aucun prélèvement mensuel : les fichiers vous appartiennent définitivement.</p>
         </details>
         <details>
-          <summary>Les fichiers sont-ils à jour au regard de la réforme R2C ?</summary>
-          <p>La collection suit le programme R2C 2026 et les référentiels des Collèges. Les mises à jour éditoriales de l'année sont incluses dans le pack, sans supplément.</p>
+          <summary>Puis-je acheter une seule spécialité ?</summary>
+          <p>Oui, 20 tomes sont vendus à l'unité de ${eur(14.99)} à ${eur(34.99)}. Mais dès 3 tomes, le pack intégral à 79 € (2,82 € par tome) revient moins cher.</p>
         </details>
         <details>
-          <summary>Sur quels appareils puis-je lire les fichiers ?</summary>
-          <p>Le PDF s'ouvre partout, y compris dans le lecteur de ce site. Le Word se modifie sur ordinateur. L'ePub est prévu pour les téléphones, tablettes et liseuses. Aucune application propriétaire n'est nécessaire.</p>
-        </details>
-        <details>
-          <summary>Et si le contenu ne me convient pas ?</summary>
-          <p>Gumroad applique une garantie de remboursement de 30 jours. Écrivez depuis la page de commande : le remboursement est traité sans justification à fournir.</p>
+          <summary>Et si la collection ne me convient pas ?</summary>
+          <p>Vous disposez d'une garantie satisfait ou remboursé de 30 jours traitée par Paddle (<a href="remboursement.html">voir notre politique</a>). Et vous pouvez déjà tester le lecteur PDF ci-dessus ainsi que 2 tomes complets gratuits avant de payer.</p>
         </details>
       </div>
     </div>
   </section>
-</main>`;
+</main>
+
+<div class="sticky-offer" data-home-sticky aria-hidden="true">
+  <div class="sticky-offer__copy">
+    <strong>Pack EDN 2026 — 28 tomes · 79 €</strong>
+    <span>soit 2,82 € / tome · PDF couleur + ePub 3 + Word · Garanti 30 jours</span>
+  </div>
+  <div class="sticky-offer__actions">
+    <a class="sticky-offer__free" href="gratuit.html">2 tomes offerts</a>
+    <a class="btn btn--sm btn--light" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Acheter — 79 €</a>
+  </div>
+</div>`;
 
 writePage(
   "index.html",
   page({
-    title: "EDN — Référence médicale · Les 28 référentiels des Collèges, édition 2026",
-    description: `Les 28 référentiels des Collèges pour les EDN et les ECOS. ${TOTAL_PAGES.toLocaleString("fr-FR")} pages, ${TOTAL_TABLES.toLocaleString("fr-FR")} tableaux, un lecteur PDF intégré. Pack complet à 79 €.`,
+    title: "EDN 2026 — Les 28 référentiels des Collèges réécrits (PDF, ePub 3, Word)",
+    description: "Les 28 référentiels des Collèges pour les EDN & ECOS réécrits en Édition 2.0 : tableaux couleur, badges Rang A/B, Pièges EDN, lecteur PDF interactif et 2 tomes gratuits. Pack complet à 79 €.",
     canonical: "/",
     active: "home",
     body,
-    extraHead: '<script src="vendor/pdfjs/pdf.min.js"></script>',
+    extraHead: '<script src="vendor/pdfjs/pdf.min.js" defer></script>',
     schema: homeSchema,
   })
 );

@@ -19,9 +19,9 @@ export const NEWSLETTER_LABEL = "Recevoir le guide ECOS";
    Placée juste sous le bouton d'achat, pas dans une FAQ à trois écrans. */
 export function trustRow({ refund = true } = {}) {
   const items = [
-    ["Word · PDF · ePub", "trois formats"],
+    ["PDF · ePub 3 · Word", "trois formats"],
     refund ? ["30 jours", "remboursé"] : ["Sans inscription", "0 €"],
-    ["Immédiat", "par Gumroad"],
+    ["Immédiat", "paiement Paddle"],
   ];
   return `<ul class="trust">
     ${items.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("")}
@@ -31,13 +31,13 @@ export function trustRow({ refund = true } = {}) {
 export function captureBlock({ compact = false } = {}) {
   return `<aside class="capture${compact ? " capture--compact" : ""}">
     <div class="capture__copy">
-      <p class="capture__kicker">Offert · sans inscription sur ce site</p>
-      <p class="capture__title">Le guide des 15 stations ECOS 2026.</p>
-      <p class="capture__text">Un fichier PDF de 17 pages : le déroulé de chaque station, les points qui éliminent, la grille d'évaluation. Envoyé par Gumroad — l'adresse ne sert qu'à cela.</p>
+      <p class="capture__kicker">Offert · accès direct 0 €</p>
+      <p class="capture__title">Le guide des 15 stations ECOS 2026 + 2 tomes complets.</p>
+      <p class="capture__text">Téléchargez gratuitement le guide ECOS (17 pages, grilles sur 20 points, points éliminatoires) ainsi que deux volumes entiers pour juger la nouvelle Édition 2.0 avant d'acheter le pack.</p>
     </div>
     <div class="capture__actions">
-      <a class="btn btn--sm" href="${NEWSLETTER_URL}" target="_blank" rel="noopener noreferrer" data-track="newsletter">${NEWSLETTER_LABEL} ${icon("arrow")}</a>
-      <span class="capture__note">Gumroad · désabonnement en un clic</span>
+      <a class="btn btn--sm" href="Guide-Officiel-Stations-ECOS-2026.pdf" download data-track="free_download">Télécharger le guide ECOS ${icon("arrow")}</a>
+      <span class="capture__note">PDF · 17 pages · téléchargement direct</span>
     </div>
   </aside>`;
 }
@@ -380,25 +380,127 @@ export function footer() {
         </ul>
       </div>
       <div class="footer__col">
-        <h3>Contact</h3>
+        <h3>Informations légales</h3>
         <ul>
-          <li><a href="https://edgettrading.gumroad.com" target="_blank" rel="noopener noreferrer">Une question ? Gumroad ${icon("external")}</a></li>
-          <li><a href="https://edgettrading.gumroad.com/affiliates" target="_blank" rel="noopener noreferrer">Programme affilié ${icon("external")}</a></li>
-          <li><a href="reader.html">Ouvrir le lecteur</a></li>
+          <li><a href="cgv.html">CGV &amp; Mentions légales</a></li>
+          <li><a href="remboursement.html">Remboursement 30 jours</a></li>
+          <li><a href="confidentialite.html">Confidentialité (RGPD)</a></li>
+          <li><a href="mailto:contact@edn-reference.fr">contact@edn-reference.fr</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__capture">
-      <p><b>Le guide des 15 stations ECOS 2026</b> est offert — déroulé, points éliminatoires, grille.</p>
-      <a class="link-arrow" href="${NEWSLETTER_URL}" target="_blank" rel="noopener noreferrer" data-track="newsletter">${NEWSLETTER_LABEL} ${icon("arrow")}</a>
+      <p><b>Le guide des 15 stations ECOS 2026</b> est offert — déroulé, points éliminatoires, grille sur 20.</p>
+      <a class="link-arrow" href="Guide-Officiel-Stations-ECOS-2026.pdf" download data-track="free_download">Télécharger le guide ECOS ${icon("arrow")}</a>
     </div>
     <div class="footer__mark" aria-hidden="true">EDN</div>
     <div class="footer__bottom">
-      <span>© 2026 EDN — Référence médicale. Collection indépendante, conforme aux référentiels des Collèges R2C 2026.</span>
-      <span>Édition 2026 · R2C / ECOS · <a href="pack.html">79 €</a></span>
+      <span>© 2026 EDN — Référence médicale. Paiement sécurisé et facturation par Paddle.com (Merchant of Record).</span>
+      <span>Édition 2.0 · R2C / ECOS · <a href="pack.html">79 €</a></span>
     </div>
   </div>
 </footer>`;
+}
+
+export function embeddedReaderHtml({ defaultSlug = "01-lca", showSwitcher = true } = {}) {
+  const defaultBook = BOOKS.find((b) => b.slug === defaultSlug) || BOOKS[0];
+  const featuredSlugs = [
+    "01-lca",
+    "09-dermatologie",
+    "18-orthopedie",
+    "06-urgences",
+    "03-infectiologie",
+    "15-endocrinologie",
+    "17-rhumatologie",
+    "10-geriatrie",
+  ];
+  const featured = featuredSlugs.map((s) => BOOKS.find((b) => b.slug === s)).filter(Boolean);
+  const shortTabLabel = {
+    "01-lca": "LCA (Offert)",
+    "09-dermatologie": "Dermatologie",
+    "18-orthopedie": "Orthopédie",
+    "06-urgences": "Urgences",
+    "03-infectiologie": "Infectiologie",
+    "15-endocrinologie": "Endocrino",
+    "17-rhumatologie": "Rhumato",
+    "10-geriatrie": "Gériatrie",
+  };
+  const dataJson = JSON.stringify(
+    BOOKS.map((b) => ({
+      n: b.n,
+      slug: b.slug,
+      title: b.title,
+      college: SHORT_COLLEGE[b.slug] || b.college || "",
+      pages: b.pages,
+      price: b.price,
+      free: isFree(b),
+      packOnly: isPackOnly(b),
+      pdf: b.free_pdf || "",
+      file: preview(b),
+    }))
+  ).replace(/</g, "\\u003c");
+
+  const switcher = showSwitcher
+    ? `<div class="pr__tabs-bar">
+        <div class="pr__tabs" role="tablist" aria-label="Choisir une spécialité à feuilleter">
+          ${featured
+            .map(
+              (b) => `<button type="button" class="pr__tab" role="tab" aria-selected="${b.slug === defaultBook.slug}" data-pr-tab="${b.slug}">${escapeHtml(shortTabLabel[b.slug] || b.title)}</button>`
+            )
+            .join("")}
+        </div>
+        <div class="pr__select-wrap">
+          <label class="sr-only" for="pr-select-${defaultBook.slug}">Tous les 28 tomes</label>
+          <select id="pr-select-${defaultBook.slug}" class="pr__select" data-pr-select aria-label="Choisir parmi les 28 tomes">
+            ${BOOKS.map((b) => `<option value="${b.slug}"${b.slug === defaultBook.slug ? " selected" : ""}>${pad(b.n)} · ${escapeHtml(b.title)}</option>`).join("")}
+          </select>
+        </div>
+      </div>`
+    : "";
+
+  return `
+<div class="pr" data-pdf-reader data-slug="${defaultBook.slug}" data-src="${preview(defaultBook)}" data-start-page="3" tabindex="0" aria-label="Lecteur PDF interactif EDN">
+  ${switcher}
+  <div class="pr__toolbar">
+    <div class="pr__doc">
+      <span class="pr__doc-title" data-pr-title>Tome ${pad(defaultBook.n)} — ${escapeHtml(defaultBook.title)}</span>
+      <span class="pr__doc-meta" data-pr-meta>${escapeHtml(SHORT_COLLEGE[defaultBook.slug] || defaultBook.college || "")} · Extrait 8 pages</span>
+    </div>
+    <div class="pr__controls">
+      <button class="pr__btn" type="button" data-pr-prev aria-label="Page précédente">${icon("chevronLeft")}</button>
+      <span class="pr__count" data-pr-count aria-live="polite">3–4 / 8</span>
+      <button class="pr__btn" type="button" data-pr-next aria-label="Page suivante">${icon("chevronRight")}</button>
+      <button class="pr__btn" type="button" data-pr-zoomout aria-label="Dézoomer">−</button>
+      <button class="pr__btn" type="button" data-pr-zoom title="Réinitialiser le zoom">100 %</button>
+      <button class="pr__btn" type="button" data-pr-zoomin aria-label="Zoomer">+</button>
+      <button class="pr__btn" type="button" data-pr-mode aria-pressed="true">Double page</button>
+      <button class="pr__btn" type="button" data-pr-night aria-pressed="false" title="Mode lecture nuit">Nuit</button>
+      <button class="pr__btn" type="button" data-pr-fullscreen aria-label="Plein écran">${icon("expand")}</button>
+      <a class="pr__btn" data-pr-openfull href="${readerUrl(defaultBook)}">Grand lecteur</a>
+      <a class="pr__btn pr__btn--cta" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Pack 79 €</a>
+    </div>
+  </div>
+  <div class="pr__stage" data-pr-stage>
+    <div class="pr__spread" data-pr-spread>
+      <canvas class="pr__canvas" data-pr-canvas aria-label="Page PDF de gauche"></canvas>
+      <canvas class="pr__canvas" data-pr-canvas aria-label="Page PDF de droite"></canvas>
+    </div>
+    <img class="pr__fallback" data-pr-fallback src="${showSwitcher ? "previews/preview-01-lca-spread.webp" : `previews/pages/${defaultBook.slug}-2.webp`}" alt="Aperçu PDF — ${escapeHtml(defaultBook.title)}" decoding="async">
+    <div class="pr__status" data-pr-status>Chargement du lecteur PDF…</div>
+    <div class="pr__end" data-pr-end hidden>
+      <span class="pr__end-title" data-pr-end-title>Envie de la suite ?</span>
+      <div class="pr__end-actions">
+        <a class="pr__btn pr__btn--cta" data-pr-end-buy href="pack.html" data-paddle-product="pack">Débloquer les 28 tomes — 79 €</a>
+        <button class="pr__btn" type="button" data-pr-end-close aria-label="Fermer">×</button>
+      </div>
+    </div>
+  </div>
+  <div class="pr__footer">
+    <div class="pr__dots" data-pr-dots aria-label="Accès rapide aux pages"></div>
+    <span class="pr__hint">Flèches ← → pour tourner les pages · Zoomez ou passez en plein écran</span>
+  </div>
+</div>
+${showSwitcher ? `<script type="application/json" id="embedded-reader-books">${dataJson}</script>` : ""}`;
 }
 
 export function page({ title, description, canonical, active, body, extraCss = "", extraHead = "", schema = "", bodyClass = "", robots }) {
@@ -407,6 +509,9 @@ ${header(active)}
 ${body}
 ${footer()}
 ${extraHead}
+<script src="paddle-config.js" defer></script>
+<script src="paddle-checkout.js" defer></script>
+<script src="embedded-reader.js" defer></script>
 <script src="site.js" defer></script>
 </body>
 </html>
@@ -417,6 +522,8 @@ export function pageBare({ title, description, canonical, body, extraCss = "", e
   return `${head({ title, description, canonical, extraCss, schema, bodyClass })}
 ${body}
 ${extraHead}
+<script src="paddle-config.js" defer></script>
+<script src="paddle-checkout.js" defer></script>
 </body>
 </html>
 `;

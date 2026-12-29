@@ -82,11 +82,11 @@ const faq = [
   ],
   [
     "Les fichiers restent-ils à moi ?",
-    "Oui. Un paiement unique, pas d'abonnement ni de renouvellement. Vous recevez Word, PDF et ePub, et les fichiers restent téléchargeables depuis Gumroad.",
+    "Oui. Un paiement unique via Paddle, pas d'abonnement ni de renouvellement. Vous recevez PDF, ePub 3 et Word éditable immédiatement après la commande.",
   ],
   [
     "Et si le contenu ne me convient pas ?",
-    "Remboursement sous 30 jours par Gumroad si le contenu ne correspond pas à la description. Les extraits de huit pages existent précisément pour éviter ce cas : vous lisez avant d'acheter.",
+    "Remboursement sous 30 jours via Paddle si le contenu ne correspond pas à la description. Les deux tomes gratuits et les extraits en ligne vous permettent déjà de juger la qualité avant d'acheter.",
   ],
   [
     "Le pack est-il mis à jour ?",
@@ -188,7 +188,7 @@ const body = `
             <li>Word, PDF et ePub, téléchargement immédiat</li>
             <li>soit ${PER_TOME} € le tome — ${UNIT_EQUIV} fois moins cher</li>
           </ul>
-          <a class="btn cmp-panel__cta" href="${PACK_URL}" target="_blank" rel="noopener noreferrer" data-track="cta_pack">Acheter le pack ${icon("arrow")}</a>
+          <a class="btn cmp-panel__cta" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €" data-track="cta_pack">Acheter le pack — 79 € ${icon("arrow")}</a>
         </article>
       </div>
 

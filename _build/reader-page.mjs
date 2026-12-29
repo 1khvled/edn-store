@@ -76,7 +76,7 @@ const body = `
       <button class="rd-icon rd-night-toggle" type="button" data-rd-night aria-label="Mode nuit" aria-pressed="false" title="Mode nuit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <a class="rd-buy" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Le pack — 79 €</a>
+      <a class="rd-buy" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Le pack — 79 €</a>
     </div>
   </header>
 

@@ -125,18 +125,21 @@
         buy.href = book.pdf || book.download;
         buy.setAttribute("download", "");
         buy.removeAttribute("target");
+        buy.removeAttribute("data-paddle-product");
         buy.textContent = book.pdf ? "Télécharger le PDF complet" : "Télécharger le tome";
         buy.dataset.track = "free_download";
       } else if (book.packOnly) {
-        buy.href = book.buy;
-        buy.setAttribute("target", "_blank");
-        buy.setAttribute("rel", "noopener noreferrer");
+        buy.href = "pack.html";
+        buy.removeAttribute("target");
+        buy.setAttribute("data-paddle-product", "pack");
+        buy.setAttribute("data-paddle-label", "Pack intégral 28 tomes — 79 €");
         buy.textContent = "Acheter le pack — 79 €";
         buy.dataset.track = "cta_pack";
       } else {
-        buy.href = book.buy;
-        buy.setAttribute("target", "_blank");
-        buy.setAttribute("rel", "noopener noreferrer");
+        buy.href = "pack.html";
+        buy.removeAttribute("target");
+        buy.setAttribute("data-paddle-product", book.slug);
+        buy.setAttribute("data-paddle-label", `Tome ${String(book.n).padStart(2, "0")} · ${book.title}`);
         buy.textContent = "Acheter ce tome — " + euro(book.price);
         buy.dataset.track = "cta_buy";
       }

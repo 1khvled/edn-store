@@ -29,6 +29,7 @@ for (const mod of [
   "./gratuit.mjs",
   "./qcm.mjs",
   "./reader-page.mjs",
+  "./legal.mjs",
   "./notfound.mjs",
 ]) {
   await import(mod);
@@ -55,6 +56,9 @@ const pages = [
   ["/reader", "0.7"],
   ["/qcm", "0.7"],
   ["/gratuit", "0.7"],
+  ["/cgv", "0.3"],
+  ["/remboursement", "0.3"],
+  ["/confidentialite", "0.3"],
   /* one URL per tome: 28 doors instead of one */
   ...BOOKS.map((b) => [`/livre-${b.slug}`, "0.8"]),
   /* the acquisition hub */

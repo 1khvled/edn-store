@@ -58,7 +58,7 @@ const body = `
         </div>
         <aside class="pack-price">
           <p class="pack-price__value">79 <small>€</small></p>
-          <p class="pack-price__note">Paiement unique · TVA incluse · fichiers livrés immédiatement par Gumroad.</p>
+          <p class="pack-price__note">Paiement unique · TVA incluse · paiement sécurisé par Paddle (CB, Apple Pay, PayPal).</p>
           <div class="pack-includes">
             <p class="pack-includes__title">Ce que vous recevez</p>
             <ul class="pack-includes__list">
@@ -71,7 +71,7 @@ const body = `
           </div>
           ${trustRow()}
           <div class="pack-price__actions">
-            <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Acheter le pack ${icon("arrow")}</a>
+            <a class="btn" href="#checkout-pack" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Acheter le pack — 79 € ${icon("arrow")}</a>
             <a class="link-arrow" href="#contenu">Voir les 28 volumes ${icon("arrow")}</a>
             <a class="link-arrow" href="pourquoi-le-pack.html">Pourquoi 79 € — le calcul ${icon("arrow")}</a>
           </div>
@@ -120,8 +120,8 @@ const body = `
             <li><span>Livraison</span><span>Immédiate</span></li>
             <li><span>Mises à jour</span><span>Incluses</span></li>
           </ul>
-          <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Acheter — 79 € ${icon("arrow")}</a>
-          <p class="pack-aside__fine">Paiement sécurisé par Gumroad. Carte bancaire, PayPal et Apple Pay acceptés.</p>
+          <a class="btn" href="#checkout-pack" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Acheter — 79 € ${icon("arrow")}</a>
+          <p class="pack-aside__fine">Paiement sécurisé par Paddle (Merchant of Record). Carte bancaire, Apple Pay, Google Pay et PayPal acceptés · <a href="remboursement.html">Garantie 30 jours</a>.</p>
         </aside>
       </div>
     </div>
@@ -154,8 +154,8 @@ const body = `
       </div>
 
       <div class="pack-note">
-        <p><strong>Livraison.</strong> Gumroad envoie un lien de téléchargement immédiatement après le paiement, et le conserve dans votre bibliothèque. Aucun compte sur ce site n'est nécessaire.</p>
-        <p><strong>Mises à jour.</strong> Les corrections et compléments de l'édition 2026 sont ajoutés au même produit Gumroad. Vous recevez une notification, sans payer à nouveau.</p>
+        <p><strong>Livraison.</strong> Paddle valide votre paiement et vous recevez immédiatement votre facture TVA et votre lien de téléchargement par e-mail. Aucun compte à créer sur ce site.</p>
+        <p><strong>Mises à jour.</strong> Les nouveaux tomes refondus de l'Édition 2.0 et les corrections 2026 sont inclus sans jamais repayer.</p>
       </div>
     </div>
   </section>
@@ -227,7 +227,7 @@ const body = `
       <div class="faq">
         <details>
           <summary>Comment vais-je recevoir les fichiers ?</summary>
-          <p>Après le paiement, Gumroad affiche un lien de téléchargement et l'envoie par courriel. Les fichiers restent disponibles dans votre bibliothèque Gumroad. Vous pouvez les télécharger autant de fois que nécessaire.</p>
+          <p>Immédiatement après le paiement sécurisé sur Paddle (carte bancaire, Apple Pay, Google Pay ou PayPal), vous recevez votre facture TVA et votre lien de téléchargement par e-mail.</p>
         </details>
         <details>
           <summary>Les 28 volumes sont-ils vraiment inclus ?</summary>
@@ -243,7 +243,7 @@ const body = `
         </details>
         <details>
           <summary>Et si le pack ne me convient pas ?</summary>
-          <p>Gumroad applique une garantie de 30 jours. Le remboursement se demande depuis la page de commande, sans justification à fournir.</p>
+          <p>Vous disposez d'une garantie de remboursement de 30 jours via Paddle (<a href="remboursement.html">politique de remboursement</a>), traitée sous 24 à 48 h.</p>
         </details>
       </div>
     </div>
@@ -255,8 +255,8 @@ const body = `
         <p class="eyebrow"><span class="eyebrow__num">07</span> Dernier point</p>
         <h2 class="display display--md">Le programme complet, pour le prix de deux tomes.</h2>
         <div class="pack-close__actions">
-          <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Acheter le pack — 79 € ${icon("arrow")}</a>
-          <a class="link-arrow" href="reader.html?book=01-lca">Lire un extrait d'abord ${icon("arrow")}</a>
+          <a class="btn" href="#checkout-pack" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Acheter le pack — 79 € ${icon("arrow")}</a>
+          <a class="link-arrow" href="reader.html?book=10-geriatrie">Lire un extrait v2 d'abord ${icon("arrow")}</a>
         </div>
       </div>
     </div>

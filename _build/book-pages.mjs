@@ -11,6 +11,7 @@ import {
   TOTAL_TABLES,
   chaptersOf,
   cover,
+  embeddedReaderHtml,
   escapeHtml,
   eur,
   icon,
@@ -106,7 +107,8 @@ function ctaBlock(b) {
     return `
       <div class="book-buy__price"><b>79 €</b><span>les 28 tomes</span></div>
       ${packPerTome()}
-      <a class="btn book-buy__cta" href="${PACK_URL}" target="_blank" rel="noopener noreferrer" data-track="cta_pack" data-book="${b.slug}">Acheter le pack ${icon("arrow")}</a>
+      <a class="btn book-buy__cta" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €" data-track="cta_pack" data-book="${b.slug}">Acheter le pack — 79 € ${icon("arrow")}</a>
+      ${trustRow()}
       <p class="book-buy__note">Ce tome n'est pas vendu séparément. Il est inclus dans le pack des 28, avec les deux tomes offerts et les outils de révision.</p>
       <a class="link-arrow book-buy__second" href="${readerUrl(b)}">Lire l'extrait en ligne ${icon("arrow")}</a>
       ${comparePackLink()}`;
@@ -114,25 +116,26 @@ function ctaBlock(b) {
   return `
     <div class="book-buy__price"><b>${priceLabel(b)}</b><span>le tome</span></div>
     ${packPerTome()}
-    <a class="btn book-buy__cta" href="${b.gumroad_url}" target="_blank" rel="noopener noreferrer" data-track="cta_buy" data-book="${b.slug}">Acheter ce tome ${icon("arrow")}</a>
+    <a class="btn book-buy__cta" href="pack.html" data-paddle-product="${b.slug}" data-paddle-label="Tome ${pad(b.n)} · ${escapeHtml(b.title)} — ${priceLabel(b)}" data-track="cta_buy" data-book="${b.slug}">Acheter ce tome ${icon("arrow")}</a>
     ${trustRow()}
-    <p class="book-buy__note">Paiement unique, TVA incluse.</p>
+    <p class="book-buy__note">Paiement unique via Paddle, TVA incluse · <a href="remboursement.html">remboursé 30 jours</a>.</p>
     <a class="link-arrow book-buy__second" href="${readerUrl(b)}">Lire l'extrait en ligne ${icon("arrow")}</a>
     <div class="book-buy__pack">
       <p>Ou les 28 tomes, <b>79 €</b> au lieu de ${eur(SOLO_VALUE)}</p>
-      <a class="link-arrow" href="pack.html" data-track="cta_pack" data-book="${b.slug}">Voir le pack — ${SAVING} % d'économie ${icon("arrow")}</a>
+      <a class="link-arrow" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €" data-track="cta_pack" data-book="${b.slug}">Prendre le pack — ${SAVING} % d'économie ${icon("arrow")}</a>
       ${comparePackLink()}
       <a class="link-arrow book-buy__calc" href="pourquoi-le-pack.html">Le calcul, tome par tome ${icon("arrow")}</a>
     </div>`;
 }
 
 function buyBar(b) {
-  const href = isFree(b) ? b.free_download_url : buyUrl(b);
-  const label = isFree(b) ? "Télécharger" : isPackOnly(b) ? "Voir le pack" : "Acheter";
+  const href = isFree(b) ? (b.free_pdf || b.free_download_url) : "pack.html";
+  const label = isFree(b) ? "Télécharger" : isPackOnly(b) ? "Pack 79 €" : "Acheter";
   const price = isFree(b) ? "Offert" : isPackOnly(b) ? "79 €" : priceLabel(b);
+  const paddleKey = isPackOnly(b) ? "pack" : b.slug;
   const attrs = isFree(b)
     ? 'download data-track="free_download"'
-    : 'target="_blank" rel="noopener noreferrer" data-track="' + (isPackOnly(b) ? "cta_pack" : "cta_buy") + '"';
+    : `data-paddle-product="${paddleKey}" data-paddle-label="${isPackOnly(b) ? "Pack intégral 28 tomes — 79 €" : escapeHtml(b.title)}" data-track="${isPackOnly(b) ? "cta_pack" : "cta_buy"}"`;
   return `<div class="buybar" data-buybar>
   <div class="buybar__inner">
     <div class="buybar__meta">
@@ -236,27 +239,24 @@ function build(b) {
     <div class="wrap book-layout">
       <div class="book-main">
         <div class="book-block">
-          <p class="eyebrow"><span class="eyebrow__num">01</span> Le sommaire</p>
-          <h2 class="h3">Ce que contient ce volume</h2>
+          <h2 class="h3">Sommaire de ce volume</h2>
           ${chaptersBlock(b)}
         </div>
 
         <div class="book-block">
-          <p class="eyebrow"><span class="eyebrow__num">02</span> Les fichiers</p>
           <h2 class="h3">Ce que vous recevez</h2>
           <ul class="book-receive">
             <li><b>Le Word</b> — éditable, pour surligner et annoter.</li>
             <li><b>Le PDF</b> — la maquette imprimée, lisible sur écran et sur papier.</li>
             <li><b>L'ePub</b> — pour lire sur téléphone ou liseuse, hors connexion.</li>
           </ul>
-          <p class="book-note">Livraison immédiate par Gumroad, sans abonnement ni renouvellement. Remboursement sous 30 jours si le contenu ne correspond pas.</p>
+          <p class="book-note">Paiement unique sécurisé par Paddle (CB, Apple Pay, PayPal), sans abonnement ni renouvellement. <a href="remboursement.html">Remboursement sous 30 jours</a>.</p>
         </div>
 
         <div class="book-block">
-          <p class="eyebrow"><span class="eyebrow__num">03</span> Feuilleter</p>
-          <h2 class="h3">Les premières pages, avant d'acheter.</h2>
-          <p class="book-note">Comme en librairie : la présentation du référentiel, la table des matières et le début d'un chapitre. Cliquez sur une page pour l'ouvrir en grand.</p>
-          ${lookStrip(b)}
+          <h2 class="h3">Feuilleter l'extrait PDF (8 pages)</h2>
+          <p class="book-note">Lisez directement les premières pages de ce volume ci-dessous — sommaire, début du cours, tableaux et encadrés. Utilisez les flèches ou passez en plein écran.</p>
+          ${embeddedReaderHtml({ defaultSlug: b.slug, showSwitcher: false })}
         </div>
       </div>
 
@@ -275,7 +275,6 @@ function build(b) {
   <section class="section">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow"><span class="eyebrow__num">04</span> À côté</p>
         <h2 class="h2">Les tomes voisins.</h2>
         <p class="lede">${TOTAL_PAGES.toLocaleString("fr-FR")} pages et ${TOTAL_TABLES.toLocaleString("fr-FR")} tableaux au total, sur les 28 référentiels.</p>
       </div>

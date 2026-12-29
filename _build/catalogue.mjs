@@ -147,7 +147,7 @@ const body = `
         <p class="lede">Le prix des 20 tomes vendus à l'unité atteint ${eur(489.8)}. Le pack réunit ces 20 tomes, les 2 tomes offerts et les 6 tomes non vendus séparément.</p>
       </div>
       <div class="section__foot" style="margin-top:0">
-        <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Acheter le pack ${icon("arrow")}</a>
+        <a class="btn" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Acheter le pack — 79 € ${icon("arrow")}</a>
         <a class="link-arrow" href="pack.html">Voir ce que contient le pack ${icon("arrow")}</a>
       </div>
     </div>

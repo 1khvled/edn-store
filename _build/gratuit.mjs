@@ -212,7 +212,7 @@ const body = `
         <p class="eyebrow"><span class="eyebrow__num">04</span> La suite</p>
         <h2 class="display display--md">Si les extraits vous conviennent, la collection continue.</h2>
         <div class="pack-close__actions">
-          <a class="btn" href="${PACK_URL}" target="_blank" rel="noopener noreferrer">Les 28 volumes — 79 € ${icon("arrow")}</a>
+          <a class="btn" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Les 28 volumes — 79 € ${icon("arrow")}</a>
           <a class="link-arrow" href="catalogue.html">Voir le catalogue ${icon("arrow")}</a>
         </div>
       </div>

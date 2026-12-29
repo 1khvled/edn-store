@@ -1,0 +1,364 @@
+/* ==========================================================================
+   EDN — Interactive Embedded PDF Reader + Before/After Slider
+   Works on both index.html (with 28-book switcher) and every livre-*.html page.
+   ========================================================================== */
+(() => {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+  /* ---------------------------------------------------------------------- */
+  /* 1. Interactive Before / After Comparison Slider                        */
+  /* ---------------------------------------------------------------------- */
+
+  $$("[data-ba]").forEach((root) => {
+    const range = $("[data-ba-range]", root);
+    if (!range) return;
+    const sync = () => {
+      const v = Math.min(95, Math.max(5, Number(range.value) || 52));
+      root.style.setProperty("--ba-pos", `${v}%`);
+    };
+    range.addEventListener("input", sync);
+    range.addEventListener("change", sync);
+    sync();
+  });
+
+  /* ---------------------------------------------------------------------- */
+  /* 2. Sticky Home Conversion Bar                                          */
+  /* ---------------------------------------------------------------------- */
+
+  const stickyBar = $("[data-home-sticky]");
+  if (stickyBar) {
+    const hero = $(".hero");
+    const footer = $(".footer");
+    const updateSticky = () => {
+      const heroBottom = hero ? hero.getBoundingClientRect().bottom : -1;
+      const footerTop = footer ? footer.getBoundingClientRect().top : window.innerHeight + 100;
+      const show = heroBottom < 0 && footerTop > window.innerHeight - 20;
+      stickyBar.classList.toggle("is-visible", show);
+      stickyBar.setAttribute("aria-hidden", String(!show));
+    };
+    window.addEventListener("scroll", updateSticky, { passive: true });
+    updateSticky();
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 3. Interactive Embedded PDF Reader (PDF.js)                            */
+  /* ---------------------------------------------------------------------- */
+
+  const readers = $$("[data-pdf-reader]");
+  if (!readers.length) return;
+
+  function ensurePdfJs(cb) {
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
+      return cb(window.pdfjsLib);
+    }
+    const existing = document.querySelector('script[src*="pdf.min.js"]');
+    if (existing) {
+      existing.addEventListener("load", () => {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
+          cb(window.pdfjsLib);
+        }
+      });
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = "vendor/pdfjs/pdf.min.js";
+    s.async = true;
+    s.onload = () => {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
+        cb(window.pdfjsLib);
+      }
+    };
+    document.head.appendChild(s);
+  }
+
+  function mountReader(el) {
+    const stage = $("[data-pr-stage]", el);
+    const spread = $("[data-pr-spread]", el);
+    const canvases = $$("[data-pr-canvas]", el);
+    const ctxs = canvases.map((c) => c.getContext("2d", { alpha: false }));
+    const status = $("[data-pr-status]", el);
+    const fallback = $("[data-pr-fallback]", el);
+    const titleEl = $("[data-pr-title]", el);
+    const metaEl = $("[data-pr-meta]", el);
+    const counterEl = $("[data-pr-count]", el);
+    const pageDotsEl = $("[data-pr-dots]", el);
+    const prevBtn = $("[data-pr-prev]", el);
+    const nextBtn = $("[data-pr-next]", el);
+    const zoomOutBtn = $("[data-pr-zoomout]", el);
+    const zoomInBtn = $("[data-pr-zoomin]", el);
+    const zoomLabel = $("[data-pr-zoom]", el);
+    const modeBtn = $("[data-pr-mode]", el);
+    const nightBtn = $("[data-pr-night]", el);
+    const fullBtn = $("[data-pr-fullscreen]", el);
+    const openFullLink = $("[data-pr-openfull]", el);
+    const selectEl = $("[data-pr-select]", el);
+    const tabs = $$("[data-pr-tab]", el);
+    const endBanner = $("[data-pr-end]", el);
+    const endTitle = $("[data-pr-end-title]", el);
+    const endBuy = $("[data-pr-end-buy]", el);
+    const endClose = $("[data-pr-end-close]", el);
+
+    const booksScript = $("#embedded-reader-books");
+    const booksList = booksScript ? JSON.parse(booksScript.textContent) : [];
+    const bySlug = new Map(booksList.map((b) => [b.slug, b]));
+
+    let pdfjs = null;
+    let doc = null;
+    let currentSlug = el.dataset.slug || (booksList[0] && booksList[0].slug) || "01-lca";
+    let currentSrc = el.dataset.src || `previews/preview-${currentSlug}.pdf`;
+    let pageNo = Number(el.dataset.startPage) || 3;
+    let total = 8;
+    let columns = window.innerWidth > 860 ? 2 : 1;
+    let zoom = 1;
+    let rendering = false;
+    let queued = false;
+    let loadSeq = 0;
+    let endClosed = false;
+
+    const eur = (n) =>
+      new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
+
+    function syncTabs(slug, shouldScroll = false) {
+      tabs.forEach((t) => {
+        const active = t.dataset.prTab === slug;
+        t.setAttribute("aria-selected", String(active));
+        if (active && shouldScroll && typeof t.scrollIntoView === "function") {
+          try {
+            t.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest", behavior: "smooth" });
+          } catch {}
+        }
+      });
+      if (selectEl && selectEl.value !== slug) selectEl.value = slug;
+    }
+
+    function buildDots() {
+      if (!pageDotsEl) return;
+      pageDotsEl.innerHTML = "";
+      for (let i = 1; i <= total; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pr__dot";
+        b.textContent = String(i);
+        b.setAttribute("aria-label", `Aller à la page ${i}`);
+        b.addEventListener("click", () => show(i));
+        pageDotsEl.appendChild(b);
+      }
+    }
+
+    function updateChrome() {
+      const shown =
+        columns === 2 && pageNo + 1 <= total ? `${pageNo}–${pageNo + 1}` : `${pageNo}`;
+      if (counterEl) counterEl.textContent = `${shown} / ${total}`;
+      if (prevBtn) prevBtn.disabled = pageNo <= 1;
+      if (nextBtn) nextBtn.disabled = pageNo + (columns === 2 ? 1 : 0) >= total;
+      if (zoomLabel) zoomLabel.textContent = `${Math.round(zoom * 100)} %`;
+      if (modeBtn) {
+        modeBtn.setAttribute("aria-pressed", String(columns === 2));
+        modeBtn.textContent = columns === 2 ? "Double page" : "1 page";
+      }
+      if (pageDotsEl) {
+        $$(".pr__dot", pageDotsEl).forEach((d, idx) => {
+          const p = idx + 1;
+          const active = p === pageNo || (columns === 2 && p === pageNo + 1);
+          d.classList.toggle("is-active", active);
+          d.setAttribute("aria-current", active ? "page" : "false");
+        });
+      }
+      if (endBanner) {
+        const atEnd = total > 0 && pageNo + (columns === 2 ? 1 : 0) >= total && !endClosed;
+        endBanner.hidden = !atEnd;
+        const book = bySlug.get(currentSlug);
+        if (atEnd && book && endTitle && endBuy) {
+          endTitle.textContent = `Vous venez de feuilleter ${book.title} (extrait de ${total} pages).`;
+          if (book.free && book.pdf) {
+            endBuy.textContent = "Télécharger ce tome gratuit (PDF)";
+            endBuy.href = book.pdf;
+            endBuy.setAttribute("download", "");
+            endBuy.removeAttribute("data-paddle-product");
+          } else {
+            endBuy.textContent = "Débloquer les 28 tomes — 79 €";
+            endBuy.href = "pack.html";
+            endBuy.removeAttribute("download");
+            endBuy.setAttribute("data-paddle-product", "pack");
+            endBuy.setAttribute("data-paddle-label", "Pack intégral 28 tomes — 79 €");
+          }
+        }
+      }
+    }
+
+    async function paint() {
+      if (!doc) return;
+      const nums = columns === 2 && pageNo < total ? [pageNo, pageNo + 1] : [pageNo];
+      const pages = [];
+      for (const n of nums) pages.push(await doc.getPage(n));
+
+      const base = pages[0].getViewport({ scale: 1 });
+      const cs = getComputedStyle(stage);
+      const padX = (parseFloat(cs.paddingLeft) || 16) * 2;
+      const padY = (parseFloat(cs.paddingTop) || 16) * 2;
+      const availW = Math.max(240, stage.clientWidth - padX);
+      const availH = Math.max(360, stage.clientHeight - padY);
+      const gap = nums.length > 1 ? 14 : 0;
+      const fitScale = Math.min((availW - gap) / (base.width * nums.length), availH / base.height);
+      const scale = fitScale * zoom;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvases.forEach((c) => {
+        c.style.display = "none";
+      });
+
+      for (let i = 0; i < pages.length; i++) {
+        const canvas = canvases[i];
+        const vp = pages[i].getViewport({ scale });
+        canvas.style.display = "block";
+        canvas.width = Math.round(vp.width * dpr);
+        canvas.height = Math.round(vp.height * dpr);
+        canvas.style.width = `${Math.round(vp.width)}px`;
+        canvas.style.height = `${Math.round(vp.height)}px`;
+        await pages[i].render({
+          canvasContext: ctxs[i],
+          viewport: vp,
+          transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
+        }).promise;
+      }
+
+      if (fallback) fallback.hidden = true;
+      if (status) status.hidden = true;
+      if (spread) spread.classList.add("is-ready");
+    }
+
+    async function show(n) {
+      if (!doc) return;
+      const maxStart = columns === 2 ? Math.max(1, total - 1) : total;
+      pageNo = Math.min(Math.max(1, Math.round(n)), maxStart);
+      if (rendering) {
+        queued = true;
+        return;
+      }
+      rendering = true;
+      try {
+        await paint();
+      } catch (err) {
+        console.warn("[EDN PDF Reader]", err);
+      } finally {
+        rendering = false;
+        updateChrome();
+        if (queued) {
+          queued = false;
+          show(pageNo);
+        }
+      }
+    }
+
+    async function loadBook(slug, startAt, userTriggered = false) {
+      if (!pdfjs) return;
+      const seq = ++loadSeq;
+      currentSlug = slug;
+      endClosed = false;
+      const book = bySlug.get(slug);
+      currentSrc = (book && book.file) || el.dataset.src || `previews/preview-${slug}.pdf`;
+      syncTabs(slug, userTriggered);
+
+      if (book) {
+        if (titleEl) titleEl.textContent = `Tome ${String(book.n).padStart(2, "0")} — ${book.title}`;
+        if (metaEl) {
+          const priceStr = book.free ? "Offert (0 €)" : book.packOnly ? "Inclus dans le pack" : eur(book.price);
+          metaEl.textContent = `${book.college || "Référentiel"} · ${priceStr}`;
+        }
+      }
+      if (openFullLink) openFullLink.href = `reader.html?book=${encodeURIComponent(slug)}`;
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Chargement du PDF…";
+      }
+
+      try {
+        const loaded = await pdfjs.getDocument(currentSrc).promise;
+        if (seq !== loadSeq) return;
+        doc = loaded;
+        total = doc.numPages;
+        buildDots();
+        await show(startAt || (total >= 4 ? 3 : 1));
+      } catch (err) {
+        if (seq !== loadSeq) return;
+        console.warn("[EDN PDF Reader] Load failed:", err);
+        if (status) {
+          status.hidden = false;
+          status.textContent = "Impossible de charger cet extrait — ouvrez le lecteur complet.";
+        }
+      }
+    }
+
+    prevBtn?.addEventListener("click", () => show(pageNo - columns));
+    nextBtn?.addEventListener("click", () => show(pageNo + columns));
+    zoomOutBtn?.addEventListener("click", () => {
+      zoom = Math.max(0.75, +(zoom - 0.15).toFixed(2));
+      show(pageNo);
+    });
+    zoomInBtn?.addEventListener("click", () => {
+      zoom = Math.min(2.0, +(zoom + 0.15).toFixed(2));
+      show(pageNo);
+    });
+    zoomLabel?.addEventListener("click", () => {
+      zoom = 1;
+      show(pageNo);
+    });
+    modeBtn?.addEventListener("click", () => {
+      columns = columns === 2 ? 1 : 2;
+      show(pageNo);
+    });
+    nightBtn?.addEventListener("click", () => {
+      const dark = el.classList.toggle("is-night");
+      nightBtn.setAttribute("aria-pressed", String(dark));
+    });
+    fullBtn?.addEventListener("click", () => {
+      if (document.fullscreenElement === el) {
+        document.exitFullscreen?.();
+      } else {
+        el.requestFullscreen?.();
+      }
+    });
+    endClose?.addEventListener("click", () => {
+      endClosed = true;
+      if (endBanner) endBanner.hidden = true;
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => loadBook(tab.dataset.prTab, 3, true));
+    });
+    selectEl?.addEventListener("change", () => loadBook(selectEl.value, 3, true));
+
+    el.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        show(pageNo - columns);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        show(pageNo + columns);
+      }
+    });
+
+    let rTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(rTimer);
+      rTimer = setTimeout(() => {
+        if (window.innerWidth <= 760 && columns === 2) columns = 1;
+        show(pageNo);
+      }, 180);
+    });
+
+    ensurePdfJs((lib) => {
+      pdfjs = lib;
+      loadBook(currentSlug, pageNo);
+    });
+  }
+
+  readers.forEach(mountReader);
+})();
