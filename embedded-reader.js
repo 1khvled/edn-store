@@ -44,6 +44,26 @@
   }
 
   /* ---------------------------------------------------------------------- */
+  /* 2b. Instant 28-Volume Gallery Filter                                   */
+  /* ---------------------------------------------------------------------- */
+
+  $$("[data-lp-filter-group]").forEach((bar) => {
+    const target = document.querySelector(bar.dataset.lpFilterGroup);
+    if (!target) return;
+    const buttons = $$("[data-lp-filter]", bar);
+    const items = $$("[data-cat]", target);
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.lpFilter;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        items.forEach((el) => {
+          el.hidden = cat !== "all" && el.dataset.cat !== cat;
+        });
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------------------- */
   /* 3. Interactive Embedded PDF Reader (PDF.js)                            */
   /* ---------------------------------------------------------------------- */
 

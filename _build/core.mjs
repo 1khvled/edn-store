@@ -469,16 +469,19 @@ export function embeddedReaderHtml({ defaultSlug = "01-lca", showSwitcher = true
       <span class="pr__doc-meta" data-pr-meta>${escapeHtml(SHORT_COLLEGE[defaultBook.slug] || defaultBook.college || "")} · Extrait 8 pages</span>
     </div>
     <div class="pr__controls">
-      <button class="pr__btn" type="button" data-pr-prev aria-label="Page précédente">${icon("chevronLeft")}</button>
-      <span class="pr__count" data-pr-count aria-live="polite">3–4 / 8</span>
-      <button class="pr__btn" type="button" data-pr-next aria-label="Page suivante">${icon("chevronRight")}</button>
-      <button class="pr__btn" type="button" data-pr-zoomout aria-label="Dézoomer">−</button>
-      <button class="pr__btn" type="button" data-pr-zoom title="Réinitialiser le zoom">100 %</button>
-      <button class="pr__btn" type="button" data-pr-zoomin aria-label="Zoomer">+</button>
+      <div class="pr__group" role="group" aria-label="Navigation des pages">
+        <button class="pr__btn" type="button" data-pr-prev aria-label="Page précédente">${icon("chevronLeft")}</button>
+        <span class="pr__count" data-pr-count aria-live="polite">3–4 / 8</span>
+        <button class="pr__btn" type="button" data-pr-next aria-label="Page suivante">${icon("chevronRight")}</button>
+      </div>
+      <div class="pr__group" role="group" aria-label="Zoom">
+        <button class="pr__btn" type="button" data-pr-zoomout aria-label="Dézoomer">−</button>
+        <button class="pr__btn" type="button" data-pr-zoom title="Réinitialiser le zoom">100 %</button>
+        <button class="pr__btn" type="button" data-pr-zoomin aria-label="Zoomer">+</button>
+      </div>
       <button class="pr__btn" type="button" data-pr-mode aria-pressed="true">Double page</button>
       <button class="pr__btn" type="button" data-pr-night aria-pressed="false" title="Mode lecture nuit">Nuit</button>
       <button class="pr__btn" type="button" data-pr-fullscreen aria-label="Plein écran">${icon("expand")}</button>
-      <a class="pr__btn" data-pr-openfull href="${readerUrl(defaultBook)}">Grand lecteur</a>
       <a class="pr__btn pr__btn--cta" href="pack.html" data-paddle-product="pack" data-paddle-label="Pack intégral 28 tomes — 79 €">Pack 79 €</a>
     </div>
   </div>
