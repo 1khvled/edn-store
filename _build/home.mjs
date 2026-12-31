@@ -33,7 +33,7 @@ const homeSchema = JSON.stringify({
       "@type": "Organization",
       name: "EDN — Référence médicale",
       url: SITE,
-      logo: `${SITE}/covers/01-lca.jpg`,
+      logo: `${SITE}/logo.svg`,
     },
     {
       "@type": "WebSite",

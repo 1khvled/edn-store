@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 88" width="370" height="88" role="img" aria-label="EDN — Référence médicale">
+  <!-- Standalone editorial seal -->
+  <g transform="translate(8,8)">
+    <rect width="72" height="72" rx="14" fill="#6a1c1c"/>
+    <rect x="5" y="5" width="62" height="62" rx="10" fill="none" stroke="#d4af68" stroke-width="1.1" stroke-opacity="0.55"/>
+    <path d="M15 24.5c7.2-2.5 14.4-2 21 2.4 6.6-4.4 13.8-4.9 21-2.4v25.8c-6.8-2.2-13.9-1.7-21 2.9-7.1-4.6-14.2-5.1-21-2.9V24.5z"
+          fill="none" stroke="#f6f1e6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="36" y1="26.8" x2="36" y2="53.1" stroke="#d4af68" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M36 12v8.2M31.9 16.1h8.2" stroke="#d4af68" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M21 32.8c3.5-.6 7-.3 9.9.9M21 38.6c3.5-.6 7-.3 9.9.9M21 44.4c3.5-.6 7-.3 9.9.9"
+          fill="none" stroke="#f6f1e6" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round"/>
+    <path d="M40.5 39h3.5l1.8-4.6 2.4 8 2-3.4h2.5"
+          fill="none" stroke="#d4af68" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="26" y="59" width="20" height="1.8" rx="0.9" fill="#d4af68"/>
+  </g>
+
+  <!-- Primary Serif Wordmark -->
+  <text x="98" y="52" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="44" letter-spacing="-1.6" fill="#17130f">EDN</text>
+
+  <!-- Gold divider strictly aligned with EDN / RÉFÉRENCE MÉDICALE -->
+  <line x1="212" y1="20" x2="212" y2="54" stroke="#c8a055" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Two-line institutional subtitle -->
+  <text x="226" y="34" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, sans-serif" font-weight="600" font-size="13" letter-spacing="2.4" fill="#6a1c1c">RÉFÉRENCE</text>
+  <text x="226" y="52" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, sans-serif" font-weight="600" font-size="13" letter-spacing="2.4" fill="#6a1c1c">MÉDICALE</text>
+
+  <!-- Clean tracked baseline tagline -->
+  <text x="99" y="72" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, sans-serif" font-weight="500" font-size="9.5" letter-spacing="2.9" fill="#6d6256">COLLECTION DES 28 COLLÈGES</text>
+</svg>

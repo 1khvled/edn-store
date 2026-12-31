@@ -1,6 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EDN">
-  <rect width="64" height="64" fill="#f4f0e7"/>
-  <rect x="4.5" y="4.5" width="55" height="55" fill="none" stroke="#17130f" stroke-opacity=".18"/>
-  <text x="32" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="-2" fill="#6a1c1c">E</text>
-  <rect x="20" y="51" width="24" height="1" fill="#6a1c1c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="EDN — Référence médicale">
+  <!-- Deep oxblood editorial seal -->
+  <rect width="64" height="64" rx="12" fill="#6a1c1c"/>
+  <!-- Fine antique-gold double framing echoing the 28 book covers -->
+  <rect x="4.5" y="4.5" width="55" height="55" rx="8.5" fill="none" stroke="#d4af68" stroke-width="1" stroke-opacity="0.55"/>
+  <!-- Geometric open-book silhouette with sculpted spine -->
+  <path d="M13 21.5c6.5-2.2 13-1.8 19 2.2 6-4 12.5-4.4 19-2.2v23.2c-6.2-2-12.5-1.6-19 2.6-6.5-4.2-12.8-4.6-19-2.6V21.5z"
+        fill="none" stroke="#f6f1e6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Central vertical gold spine -->
+  <line x1="32" y1="23.5" x2="32" y2="47.2" stroke="#d4af68" stroke-width="2" stroke-linecap="round"/>
+  <!-- Crisp minimalist clinical cross rising cleanly above the spine -->
+  <path d="M32 10.5v7.5M28.25 14.25h7.5" stroke="#d4af68" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Subtle page lines inside left & right leaves -->
+  <path d="M18.5 29.2c3.2-.5 6.4-.3 9 .8M18.5 34.4c3.2-.5 6.4-.3 9 .8M18.5 39.6c3.2-.5 6.4-.3 9 .8"
+        fill="none" stroke="#f6f1e6" stroke-width="1.5" stroke-opacity="0.72" stroke-linecap="round"/>
+  <!-- Crisp ECG heartbeat trace across the right leaf -->
+  <path d="M36 34.6h3.2l1.6-4.1 2.2 7.2 1.8-3.1H47"
+        fill="none" stroke="#d4af68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Signature anchor rule -->
+  <rect x="23" y="52.5" width="18" height="1.6" rx="0.8" fill="#d4af68"/>
 </svg>

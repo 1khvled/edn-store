@@ -435,24 +435,65 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* PDF viewport stage */
+/* ---------- Brand SVG Seal Lockup ---------- */
+
+.wordmark__seal {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px rgba(106, 28, 28, 0.22);
+}
+
+.footer .wordmark__seal {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+}
+
+.rd-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rd-wordmark__seal {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 6px;
+}
+
+/* PDF viewport stage — never clips top/left edges when zoomed past 100 % */
 .pr__stage {
   position: relative;
   height: clamp(500px, 68vh, 760px);
   padding: 20px;
   background: #e6dfd2;
   overflow: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: start center;
+}
+
+.pr__stage.is-zoomed {
+  cursor: grab;
+  place-items: start start;
+}
+
+.pr__stage.is-panning {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .pr__spread {
   display: flex;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
   margin: auto;
+  width: max-content;
 }
 
 .pr__canvas {

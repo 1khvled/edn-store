@@ -235,6 +235,7 @@
     if (prevBtn) prevBtn.disabled = page <= 1;
     if (nextBtn) nextBtn.disabled = page >= total;
     if (zoomLabel) zoomLabel.textContent = `${Math.round(scaleNow * 100)} %`;
+    if (pagesEl) pagesEl.classList.toggle("is-zoomed", zoom > 1.02);
     if (progress) progress.style.width = `${(page / total) * 100}%`;
     if (outlineEl) {
       $$(".rd-outline button", outlineEl).forEach((b) =>
@@ -826,6 +827,12 @@
         zoom = clamp(zoom / 1.2, 0.4, 5);
         paint();
         break;
+      case "0":
+        e.preventDefault();
+        zoom = 1;
+        fit = "page";
+        paint();
+        break;
       case "f":
         e.preventDefault();
         $("[data-rd-fullscreen]")?.click();
@@ -849,11 +856,47 @@
     (e) => {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
-      zoom = clamp(zoom * (e.deltaY < 0 ? 1.1 : 0.9), 0.4, 5);
+      zoom = clamp(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), 0.4, 5);
       paint();
     },
     { passive: false }
   );
+
+  // Double-click toggles 100 % ↔ 200 % zoom
+  pagesEl?.addEventListener("dblclick", (e) => {
+    if (e.target.closest("button, a")) return;
+    zoom = zoom > 1.2 ? 1 : 2;
+    paint();
+  });
+
+  // Drag-to-pan when zoomed in
+  let rdDragging = false;
+  let rdStartX = 0;
+  let rdStartY = 0;
+  let rdScrollX = 0;
+  let rdScrollY = 0;
+  pagesEl?.addEventListener("pointerdown", (e) => {
+    if (zoom <= 1.02 || e.button !== 0) return;
+    rdDragging = true;
+    rdStartX = e.clientX;
+    rdStartY = e.clientY;
+    rdScrollX = pagesEl.scrollLeft;
+    rdScrollY = pagesEl.scrollTop;
+    pagesEl.classList.add("is-panning");
+    pagesEl.setPointerCapture?.(e.pointerId);
+  });
+  pagesEl?.addEventListener("pointermove", (e) => {
+    if (!rdDragging) return;
+    pagesEl.scrollLeft = rdScrollX - (e.clientX - rdStartX);
+    pagesEl.scrollTop = rdScrollY - (e.clientY - rdStartY);
+  });
+  const endRdPan = () => {
+    if (!rdDragging) return;
+    rdDragging = false;
+    pagesEl?.classList.remove("is-panning");
+  };
+  pagesEl?.addEventListener("pointerup", endRdPan);
+  pagesEl?.addEventListener("pointercancel", endRdPan);
 
   let scrollTick = 0;
   pagesEl?.addEventListener("scroll", () => {

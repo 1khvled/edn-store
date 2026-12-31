@@ -115,11 +115,13 @@
     let pageNo = Number(el.dataset.startPage) || 3;
     let total = 8;
     let columns = window.innerWidth > 860 ? 2 : 1;
+    let prevZoom = 1;
     let zoom = 1;
     let rendering = false;
     let queued = false;
     let loadSeq = 0;
     let endClosed = false;
+    const clamp = (n, min, max) => Math.min(Math.max(n, min), max);
 
     const eur = (n) =>
       new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
@@ -158,6 +160,9 @@
       if (prevBtn) prevBtn.disabled = pageNo <= 1;
       if (nextBtn) nextBtn.disabled = pageNo + (columns === 2 ? 1 : 0) >= total;
       if (zoomLabel) zoomLabel.textContent = `${Math.round(zoom * 100)} %`;
+      if (zoomOutBtn) zoomOutBtn.disabled = zoom <= 0.5;
+      if (zoomInBtn) zoomInBtn.disabled = zoom >= 4.0;
+      if (stage) stage.classList.toggle("is-zoomed", zoom > 1.02);
       if (modeBtn) {
         modeBtn.setAttribute("aria-pressed", String(columns === 2));
         modeBtn.textContent = columns === 2 ? "Double page" : "1 page";
@@ -209,6 +214,12 @@
       const scale = fitScale * zoom;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+      // Keep the user's focal point centered when zooming in/out
+      const prevScrollW = stage.scrollWidth || 1;
+      const prevScrollH = stage.scrollHeight || 1;
+      const centerXRatio = (stage.scrollLeft + stage.clientWidth / 2) / prevScrollW;
+      const centerYRatio = (stage.scrollTop + stage.clientHeight / 2) / prevScrollH;
+
       canvases.forEach((c) => {
         c.style.display = "none";
       });
@@ -226,6 +237,17 @@
           viewport: vp,
           transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
         }).promise;
+      }
+
+      if (zoom !== prevZoom) {
+        if (zoom <= 1.02) {
+          stage.scrollLeft = 0;
+          stage.scrollTop = 0;
+        } else {
+          stage.scrollLeft = Math.max(0, centerXRatio * stage.scrollWidth - stage.clientWidth / 2);
+          stage.scrollTop = Math.max(0, centerYRatio * stage.scrollHeight - stage.clientHeight / 2);
+        }
+        prevZoom = zoom;
       }
 
       if (fallback) fallback.hidden = true;
@@ -295,19 +317,94 @@
       }
     }
 
+    const setZoom = (next) => {
+      zoom = clamp(+Number(next).toFixed(2), 0.5, 4.0);
+      show(pageNo);
+    };
+
     prevBtn?.addEventListener("click", () => show(pageNo - columns));
     nextBtn?.addEventListener("click", () => show(pageNo + columns));
-    zoomOutBtn?.addEventListener("click", () => {
-      zoom = Math.max(0.75, +(zoom - 0.15).toFixed(2));
-      show(pageNo);
+    zoomOutBtn?.addEventListener("click", () => setZoom(zoom - 0.25));
+    zoomInBtn?.addEventListener("click", () => setZoom(zoom + 0.25));
+    zoomLabel?.addEventListener("click", () => setZoom(1));
+
+    // Ctrl / Cmd + mouse wheel zoom (matches Acrobat / Preview behavior)
+    stage?.addEventListener(
+      "wheel",
+      (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+        setZoom(zoom * factor);
+      },
+      { passive: false }
+    );
+
+    // Double-click toggles 100 % ↔ 200 % zoom
+    spread?.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      setZoom(zoom > 1.2 ? 1 : 2);
     });
-    zoomInBtn?.addEventListener("click", () => {
-      zoom = Math.min(2.0, +(zoom + 0.15).toFixed(2));
-      show(pageNo);
+
+    // Drag-to-pan while zoomed in
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    stage?.addEventListener("pointerdown", (e) => {
+      if (zoom <= 1.02 || e.button !== 0 || e.target.closest("button, a")) return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      startScrollX = stage.scrollLeft;
+      startScrollY = stage.scrollTop;
+      stage.classList.add("is-panning");
+      stage.setPointerCapture?.(e.pointerId);
     });
-    zoomLabel?.addEventListener("click", () => {
-      zoom = 1;
-      show(pageNo);
+    stage?.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      stage.scrollLeft = startScrollX - (e.clientX - dragStartX);
+      stage.scrollTop = startScrollY - (e.clientY - dragStartY);
+    });
+    const endPan = () => {
+      if (!dragging) return;
+      dragging = false;
+      stage?.classList.remove("is-panning");
+    };
+    stage?.addEventListener("pointerup", endPan);
+    stage?.addEventListener("pointercancel", endPan);
+
+    // Pinch-to-zoom on mobile / trackpad touch
+    let pinchDist = 0;
+    let pinchBaseZoom = 1;
+    stage?.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          pinchDist = Math.hypot(dx, dy);
+          pinchBaseZoom = zoom;
+        }
+      },
+      { passive: true }
+    );
+    stage?.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length === 2 && pinchDist > 0) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          setZoom(pinchBaseZoom * (dist / pinchDist));
+        }
+      },
+      { passive: false }
+    );
+    stage?.addEventListener("touchend", () => {
+      pinchDist = 0;
     });
     modeBtn?.addEventListener("click", () => {
       columns = columns === 2 ? 1 : 2;
@@ -342,6 +439,15 @@
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         show(pageNo + columns);
+      } else if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        setZoom(zoom + 0.25);
+      } else if (e.key === "-") {
+        e.preventDefault();
+        setZoom(zoom - 0.25);
+      } else if (e.key === "0") {
+        e.preventDefault();
+        setZoom(1);
       }
     });
 

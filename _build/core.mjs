@@ -40,6 +40,17 @@ export function captureBlock({ compact = false } = {}) {
 export const PACK_URL = "pack.html";
 export const AFFILIATE_URL = "partenariats.html";
 
+const BRAND_MARK_SVG = `<svg class="wordmark__seal" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+  <rect width="64" height="64" rx="12" fill="#6a1c1c"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="8.5" fill="none" stroke="#d4af68" stroke-width="1" stroke-opacity="0.55"/>
+  <path d="M13 21.5c6.5-2.2 13-1.8 19 2.2 6-4 12.5-4.4 19-2.2v23.2c-6.2-2-12.5-1.6-19 2.6-6.5-4.2-12.8-4.6-19-2.6V21.5z" fill="none" stroke="#f6f1e6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="32" y1="23.5" x2="32" y2="47.2" stroke="#d4af68" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 10.5v7.5M28.25 14.25h7.5" stroke="#d4af68" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M18.5 29.2c3.2-.5 6.4-.3 9 .8M18.5 34.4c3.2-.5 6.4-.3 9 .8M18.5 39.6c3.2-.5 6.4-.3 9 .8" fill="none" stroke="#f6f1e6" stroke-width="1.5" stroke-opacity="0.72" stroke-linecap="round"/>
+  <path d="M36 34.6h3.2l1.6-4.1 2.2 7.2 1.8-3.1H47" fill="none" stroke="#d4af68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="23" y="52.5" width="18" height="1.6" rx="0.8" fill="#d4af68"/>
+</svg>`;
+
 export const BOOKS = JSON.parse(fs.readFileSync(path.join(ROOT, "books_data.json"), "utf8"));
 
 /* the @font-face block, read once and inlined into every page */
@@ -192,7 +203,7 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
     "@type": "Organization",
     name: BRAND_NAME,
     url: SITE,
-    logo: `${SITE}/covers/01-lca.jpg`,
+    logo: `${SITE}/logo.svg`,
     email: SUPPORT_EMAIL,
   });
   return `<!DOCTYPE html>
@@ -313,6 +324,7 @@ export function header(active = "") {
 <header class="masthead" data-masthead>
   <div class="masthead__inner">
     <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale, accueil">
+      ${BRAND_MARK_SVG}
       <span class="wordmark__mark">EDN</span>
       <span class="wordmark__sub">Référence<br>médicale</span>
     </a>
@@ -345,6 +357,7 @@ export function footer() {
     <div class="footer__grid">
       <div>
         <a class="wordmark" href="index.html" aria-label="EDN — Référence médicale">
+          ${BRAND_MARK_SVG}
           <span class="wordmark__mark">EDN</span>
           <span class="wordmark__sub">Référence<br>médicale</span>
         </a>
@@ -486,7 +499,7 @@ export function embeddedReaderHtml({ defaultSlug = "01-lca", showSwitcher = true
   </div>
   <div class="pr__footer">
     <div class="pr__dots" data-pr-dots aria-label="Accès rapide aux pages"></div>
-    <span class="pr__hint">Flèches ← → pour tourner les pages · Zoomez ou passez en plein écran</span>
+    <span class="pr__hint">Flèches ← → pour tourner · Ctrl + molette, double-clic ou glisser pour zoomer</span>
   </div>
 </div>
 ${showSwitcher ? `<script type="application/json" id="embedded-reader-books">${dataJson}</script>` : ""}`;
