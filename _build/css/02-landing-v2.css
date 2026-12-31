@@ -815,3 +815,123 @@
     width: 100%;
   }
 }
+
+/* ---------- Optional Email Capture, Beta Feedback & Corpo Upsell ---------- */
+
+.pr__webp-img {
+  display: block;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(23, 19, 15, 0.18);
+}
+
+.lp-capture {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px 32px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--rule-dark);
+}
+
+.lp-capture__copy h3 {
+  font-family: var(--serif-text);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.lp-capture__copy p {
+  font-size: 0.875rem;
+  color: var(--ink-3);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.lp-capture__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp-capture__form input[type="email"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-dark);
+  background: #ffffff;
+  font-size: 0.925rem;
+  color: var(--ink);
+}
+
+.lp-capture__form input[type="email"]:focus {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 1px;
+}
+
+.lp-capture__form .lp-btn {
+  min-height: 46px;
+  padding: 0 20px;
+}
+
+.lp-capture__msg {
+  flex: 1 0 100%;
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--oxblood);
+}
+
+.lp-beta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 14px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: rgba(106, 28, 28, 0.06);
+  font-size: 0.885rem;
+  color: var(--ink-2);
+}
+
+.lp-beta p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.lp-beta strong {
+  color: var(--ink);
+}
+
+.pack-corpo {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pack-corpo p {
+  margin: 0;
+}
+
+.pack-corpo strong {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .lp-capture {
+    grid-template-columns: 1fr;
+  }
+}

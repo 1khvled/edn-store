@@ -5,6 +5,7 @@ import {
   PACK_URL,
   ROOT,
   captureBlock,
+  emailCaptureStrip,
   TOTAL_PAGES,
   cover,
   icon,
@@ -90,7 +91,7 @@ const body = `
     </div>
   </section>
 
-  <div class="wrap">${captureBlock()}</div>
+  <div class="wrap">${captureBlock()}${emailCaptureStrip({ id: "gratuit-updates" })}</div>
 
   <section class="section section--flush">
     <div class="wrap">

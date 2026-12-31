@@ -75,6 +75,10 @@ const body = `
             <a class="link-arrow" href="#contenu">Voir les 28 volumes ${icon("arrow")}</a>
             <a class="link-arrow" href="pourquoi-le-pack.html">Pourquoi 79 € — le calcul ${icon("arrow")}</a>
           </div>
+          <div class="pack-corpo">
+            <p><strong>Code promo Corpo ou groupe de promo ?</strong> Appliquez-le directement dans la fenêtre de paiement Paddle. Commande groupée (15+ étudiants) : <strong>−35 % à −45 %</strong>.</p>
+            <a class="link-arrow" href="partenariats.html">Demander un tarif Corpo / promo ${icon("arrow")}</a>
+          </div>
         </aside>
       </div>
 

@@ -130,6 +130,8 @@
 
     let pdfjs = null;
     let doc = null;
+    let fallbackMode = false;
+    let fallbackPages = [];
     let currentSlug = el.dataset.slug || (booksList[0] && booksList[0].slug) || "01-lca";
     let currentSrc = el.dataset.src || `previews/preview-${currentSlug}.pdf`;
     let pageNo = Number(el.dataset.startPage) || 3;
@@ -217,8 +219,50 @@
       }
     }
 
+    async function paintFallback(slug) {
+      fallbackMode = true;
+      fallbackPages = [
+        `previews/pages/${slug}-1.webp`,
+        `previews/pages/${slug}-2.webp`,
+        `previews/pages/${slug}-3.webp`,
+      ];
+      total = fallbackPages.length;
+      if (pageNo > total || pageNo < 1) pageNo = 1;
+      buildDots();
+      renderFallbackFrame();
+    }
+
+    function renderFallbackFrame() {
+      const imgs = fallbackPages.slice(pageNo - 1, pageNo - 1 + (columns === 2 ? 2 : 1));
+      if (!spread) return;
+      canvases.forEach((c) => {
+        c.style.display = "none";
+      });
+      $$(".pr__webp-img", spread).forEach((el) => el.remove());
+      const availW = Math.max(240, stage.clientWidth - 40);
+      const baseW = columns === 2 && imgs.length > 1 ? Math.floor((availW - 14) / 2) : Math.min(availW, 680);
+      imgs.forEach((src) => {
+        const im = document.createElement("img");
+        im.className = "pr__webp-img";
+        im.src = src;
+        im.alt = `Extrait ${currentSlug}`;
+        im.style.width = `${Math.round(baseW * zoom)}px`;
+        im.style.height = "auto";
+        spread.appendChild(im);
+      });
+      if (fallback) fallback.hidden = true;
+      if (status) status.hidden = true;
+      spread.classList.add("is-ready");
+      updateChrome();
+    }
+
     async function paint() {
+      if (fallbackMode) {
+        renderFallbackFrame();
+        return;
+      }
       if (!doc) return;
+      $$(".pr__webp-img", spread).forEach((el) => el.remove());
       const nums = columns === 2 && pageNo < total ? [pageNo, pageNo + 1] : [pageNo];
       const pages = [];
       for (const n of nums) pages.push(await doc.getPage(n));
@@ -276,9 +320,13 @@
     }
 
     async function show(n) {
-      if (!doc) return;
+      if (!doc && !fallbackMode) return;
       const maxStart = columns === 2 ? Math.max(1, total - 1) : total;
       pageNo = Math.min(Math.max(1, Math.round(n)), maxStart);
+      if (fallbackMode) {
+        renderFallbackFrame();
+        return;
+      }
       if (rendering) {
         queued = true;
         return;
@@ -321,6 +369,7 @@
       }
 
       try {
+        fallbackMode = false;
         const loaded = await pdfjs.getDocument(currentSrc).promise;
         if (seq !== loadSeq) return;
         doc = loaded;
@@ -329,11 +378,8 @@
         await show(startAt || (total >= 4 ? 3 : 1));
       } catch (err) {
         if (seq !== loadSeq) return;
-        console.warn("[EDN PDF Reader] Load failed:", err);
-        if (status) {
-          status.hidden = false;
-          status.textContent = "Impossible de charger cet extrait — ouvrez le lecteur complet.";
-        }
+        // Seamless instant WebP gallery fallback (never shows a broken error state)
+        await paintFallback(slug);
       }
     }
 
@@ -484,7 +530,59 @@
       pdfjs = lib;
       loadBook(currentSlug, pageNo);
     });
+    // Immediate fast visual fallback if PDF.js is slow on mobile
+    setTimeout(() => {
+      if (!doc && !fallbackMode) {
+        paintFallback(currentSlug);
+      }
+    }, 3500);
   }
+
+  /* ---------------------------------------------------------------------- */
+  /* 4. Optional Newsletter Capture (Formspree/Brevo or mailto fallback)    */
+  /* ---------------------------------------------------------------------- */
+
+  $$("[data-newsletter-form]").forEach((form) => {
+    const msg = $("[data-newsletter-msg]", form);
+    const input = $("input[name='email']", form);
+    const endpoint = form.dataset.endpoint || "";
+    const fallbackEmail = form.dataset.fallbackEmail || "contact@edn-reference.fr";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = (input?.value || "").trim();
+      if (!email) return;
+      if (msg) {
+        msg.hidden = false;
+        msg.textContent = "Enregistrement…";
+      }
+      try {
+        localStorage.setItem("edn:newsletter:email", email);
+      } catch {}
+
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ email, source: location.pathname }),
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (msg) msg.textContent = "Inscrit ! Surveillez votre boîte mail (vérifiez les spams si besoin).";
+          if (input) input.value = "";
+          return;
+        } catch {
+          if (msg) msg.textContent = "Impossible d'envoyer pour l'instant — réessayez dans un instant.";
+          return;
+        }
+      }
+
+      // Honest zero-backend handoff until NEWSLETTER_ENDPOINT is configured
+      if (msg) {
+        msg.innerHTML = `C'est noté sur cet appareil. <a href="mailto:${fallbackEmail}?subject=${encodeURIComponent("Inscription mises à jour EDN 2026")}&body=${encodeURIComponent("Bonjour, je souhaite recevoir les mises à jour R2C 2026 et les mini-cas ECOS. Mon email : " + email)}" style="text-decoration:underline;color:inherit;font-weight:600;">Confirmer en 1 clic par e-mail →</a>`;
+      }
+    });
+  });
 
   readers.forEach(mountReader);
 })();

@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { SITE, BRAND_NAME, SUPPORT_EMAIL } from "./site-config.mjs";
-export { SITE, BRAND_NAME, SUPPORT_EMAIL };
+import { SITE, BRAND_NAME, SUPPORT_EMAIL, NEWSLETTER_ENDPOINT, ASSET_VER } from "./site-config.mjs";
+export { SITE, BRAND_NAME, SUPPORT_EMAIL, NEWSLETTER_ENDPOINT, ASSET_VER };
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..");
@@ -22,6 +22,21 @@ export function trustRow({ refund = true } = {}) {
   return `<ul class="trust">
     ${items.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("")}
   </ul>`;
+}
+
+export function emailCaptureStrip({ id = "edn-updates" } = {}) {
+  return `<aside class="lp-capture" aria-labelledby="${id}-title">
+    <div class="lp-capture__copy">
+      <h3 id="${id}-title">Mises à jour R2C 2026 &amp; 1 mini-cas ECOS par semaine</h3>
+      <p>Optionnel et gratuit — les téléchargements ci-dessus restent 100 % ouverts sans adresse e-mail.</p>
+    </div>
+    <form class="lp-capture__form" data-newsletter-form data-endpoint="${escapeHtml(NEWSLETTER_ENDPOINT)}" data-fallback-email="${escapeHtml(SUPPORT_EMAIL)}">
+      <label class="sr-only" for="${id}-input">Votre adresse e-mail</label>
+      <input id="${id}-input" type="email" name="email" placeholder="prenom.nom@etu.fr" required autocomplete="email">
+      <button type="submit" class="lp-btn">S'inscrire</button>
+      <p class="lp-capture__msg" data-newsletter-msg role="status" aria-live="polite" hidden></p>
+    </form>
+  </aside>`;
 }
 
 export function captureBlock({ compact = false } = {}) {
@@ -133,7 +148,7 @@ export const eur = (n) =>
     maximumFractionDigits: 2,
   }).format(n);
 
-export const cover = (book) => `covers/${book.slug}.jpg`;
+export const cover = (book) => `covers/${book.slug}.jpg?v=${ASSET_VER}`;
 export const preview = (book) => book.preview_pdf || `previews/preview-${pad(book.n)}.pdf`;
 export const readerUrl = (book) => `reader.html?book=${book.slug}`;
 
@@ -173,8 +188,8 @@ const ICONS = {
 export function coverPic(book, { sizes = "200px", eager = false } = {}) {
   const base = `covers/${book.slug}`;
   return `<picture class="cover-pic">
-    <source type="image/webp" srcset="${base}-640.webp 640w, ${base}-960.webp 960w" sizes="${sizes}">
-    <img src="${base}.jpg" alt="Couverture — ${escapeHtml(book.title)}" width="1600" height="2560" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+    <source type="image/webp" srcset="${base}-640.webp?v=${ASSET_VER} 640w, ${base}-960.webp?v=${ASSET_VER} 960w" sizes="${sizes}">
+    <img src="${base}.jpg?v=${ASSET_VER}" alt="Couverture — ${escapeHtml(book.title)}" width="1600" height="2560" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
   </picture>`;
 }
 
@@ -227,12 +242,14 @@ export function head({ title, description, canonical, extraCss = "", schema = ""
   <meta property="og:url" content="${SITE}${canonical}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:image" content="${SITE}/covers/01-lca.jpg">
-  <meta property="og:image:alt" content="Couverture — LCA, Lecture critique d’article">
+  <meta property="og:image" content="${SITE}/og-card.jpg?v=${ASSET_VER}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EDN — Les 28 référentiels des Collèges, Édition 2.0">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${SITE}/covers/01-lca.jpg">
+  <meta name="twitter:image" content="${SITE}/og-card.jpg?v=${ASSET_VER}">
 
   <!-- Les trois familles sont hébergées ici, et leurs @font-face sont
        inlinés : plus de DNS vers fonts.gstatic.com, plus de requête CSS

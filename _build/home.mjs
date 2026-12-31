@@ -1,12 +1,15 @@
 import {
+  ASSET_VER,
   BOOKS,
   FREE_BOOKS,
   SITE,
   SOLO_VALUE,
+  SUPPORT_EMAIL,
   TOTAL_PAGES,
   SHORT_COLLEGE,
   catOf,
   cover,
+  emailCaptureStrip,
   embeddedReaderHtml,
   eur,
   icon,
@@ -66,12 +69,12 @@ const FILTER_TABS = [
 const volumeCards = BOOKS.map((b) => {
   const cat = catOf(b);
   const priceLabel = isFree(b) ? "Offert" : isPackOnly(b) ? "Au pack" : eur(b.price);
-  const base = cover(b).replace(/\.jpg$/, "");
+  const base = `covers/${b.slug}`;
   return `<a class="lp-vol" href="livre-${b.slug}.html" data-cat="${cat}">
     <span class="lp-vol__cover">
       <picture class="cover-pic">
-        <source type="image/webp" srcset="${base}-640.webp 640w" sizes="190px">
-        <img src="${cover(b)}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" decoding="async">
+        <source type="image/webp" srcset="${base}-640.webp?v=${ASSET_VER} 640w" sizes="190px">
+        <img src="${base}.jpg?v=${ASSET_VER}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" decoding="async">
       </picture>
     </span>
     <span class="lp-vol__meta">
@@ -83,12 +86,12 @@ const volumeCards = BOOKS.map((b) => {
 }).join("");
 
 const freeShowcase = FREE_BOOKS.map((b) => {
-  const base = cover(b).replace(/\.jpg$/, "");
+  const base = `covers/${b.slug}`;
   return `<article class="lp-free-card">
     <a class="lp-free-card__cover" href="livre-${b.slug}.html" aria-label="${escapeHtml(b.title)}">
       <picture class="cover-pic">
-        <source type="image/webp" srcset="${base}-640.webp 640w" sizes="140px">
-        <img src="${cover(b)}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" decoding="async">
+        <source type="image/webp" srcset="${base}-640.webp?v=${ASSET_VER} 640w" sizes="140px">
+        <img src="${base}.jpg?v=${ASSET_VER}" alt="Couverture — ${escapeHtml(b.title)}" width="1600" height="2560" decoding="async">
       </picture>
     </a>
     <div>
@@ -129,20 +132,20 @@ const body = `
         <div class="hero__fan" aria-label="Collection EDN Édition 2.0">
           <a class="hero__book hero__book--left" href="livre-02-neurologie.html" aria-label="Tome 02 · Neurologie">
             <picture class="cover-pic">
-              <source type="image/webp" srcset="covers/02-neurologie-640.webp 640w, covers/02-neurologie-960.webp 960w" sizes="240px">
-              <img src="covers/02-neurologie.jpg" alt="Couverture Tome 02 — Neurologie" width="1600" height="2560" fetchpriority="high" decoding="async">
+              <source type="image/webp" srcset="covers/02-neurologie-640.webp?v=${ASSET_VER} 640w, covers/02-neurologie-960.webp?v=${ASSET_VER} 960w" sizes="240px">
+              <img src="covers/02-neurologie.jpg?v=${ASSET_VER}" alt="Couverture Tome 02 — Neurologie" width="1600" height="2560" fetchpriority="high" decoding="async">
             </picture>
           </a>
           <a class="hero__book hero__book--center" href="livre-04-cardiologie.html" aria-label="Tome 04 · Cardiologie">
             <picture class="cover-pic">
-              <source type="image/webp" srcset="covers/04-cardiologie-640.webp 640w, covers/04-cardiologie-960.webp 960w" sizes="280px">
-              <img src="covers/04-cardiologie.jpg" alt="Couverture Tome 04 — Cardiologie" width="1600" height="2560" fetchpriority="high" decoding="async">
+              <source type="image/webp" srcset="covers/04-cardiologie-640.webp?v=${ASSET_VER} 640w, covers/04-cardiologie-960.webp?v=${ASSET_VER} 960w" sizes="280px">
+              <img src="covers/04-cardiologie.jpg?v=${ASSET_VER}" alt="Couverture Tome 04 — Cardiologie" width="1600" height="2560" fetchpriority="high" decoding="async">
             </picture>
           </a>
           <a class="hero__book hero__book--right" href="livre-09-dermatologie.html" aria-label="Tome 09 · Dermatologie">
             <picture class="cover-pic">
-              <source type="image/webp" srcset="covers/09-dermatologie-640.webp 640w, covers/09-dermatologie-960.webp 960w" sizes="240px">
-              <img src="covers/09-dermatologie.jpg" alt="Couverture Tome 09 — Dermatologie" width="1600" height="2560" fetchpriority="high" decoding="async">
+              <source type="image/webp" srcset="covers/09-dermatologie-640.webp?v=${ASSET_VER} 640w, covers/09-dermatologie-960.webp?v=${ASSET_VER} 960w" sizes="240px">
+              <img src="covers/09-dermatologie.jpg?v=${ASSET_VER}" alt="Couverture Tome 09 — Dermatologie" width="1600" height="2560" fetchpriority="high" decoding="async">
             </picture>
           </a>
         </div>
@@ -309,6 +312,13 @@ const body = `
         <span><strong>Inclus aussi gratuitement :</strong> Guide des 15 stations ECOS · 100 QCM corrigés · Carnet d'erreurs</span>
         <a class="link-arrow" href="gratuit.html">Voir les 7 ressources gratuites ${icon("arrow")}</a>
       </div>
+
+      ${emailCaptureStrip({ id: "home-updates" })}
+
+      <aside class="lp-beta">
+        <p><strong>Lecteur des tomes offerts ?</strong> Nous publions uniquement des retours réels et vérifiés. Envoyez votre avis en 2 lignes (sans filtre) pour recevoir un code <strong>−15 €</strong> sur le pack intégral.</p>
+        <a class="link-arrow" href="mailto:${SUPPORT_EMAIL}?subject=Avis%20lecteur%20EDN%202.0">Envoyer mon retour ${icon("arrow")}</a>
+      </aside>
     </div>
   </section>
 
