@@ -997,7 +997,7 @@
 
 .lp-hero__title {
   font-family: var(--serif-display);
-  font-size: clamp(2.85rem, 6vw, 5.25rem);
+  font-size: clamp(2.85rem, 6vw, 5.1rem);
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.032em;
@@ -1911,6 +1911,623 @@
   .lp-capture {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---- 03-full-ui-upgrade.css ---- */
+/* ==========================================================================
+   EDN — Full-Site UI Upgrade Layer (v3)
+   Unifies every sub-page (catalogue, 28 books, pack, gratuit, qcm, guides,
+   partenariats, legal) with the flagship homepage design system:
+   warm ivory (#f4f0e7), deep obsidian (#141210), oxblood (#6a1c1c),
+   and antique gold (#d4af68).
+   ========================================================================== */
+
+/* ---------- Branded Browser Surfaces ---------- */
+
+::selection {
+  background: rgba(106, 28, 28, 0.16);
+  color: #17130f;
+}
+
+:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+/* ---------- Global Frosted Header & Oxblood Primary CTA ---------- */
+
+.masthead {
+  background: rgba(244, 240, 231, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(23, 19, 15, 0.08);
+}
+
+.nav__link {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.nav__link:hover,
+.nav__link[aria-current="page"] {
+  color: var(--ink);
+}
+
+.nav__link[aria-current="page"]::after {
+  background: var(--oxblood);
+  height: 2px;
+}
+
+.nav__cta {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--oxblood);
+  background: var(--oxblood);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(106, 28, 28, 0.22);
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav__cta:hover {
+  background: var(--oxblood-2);
+  border-color: var(--oxblood-2);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(106, 28, 28, 0.28);
+}
+
+/* ---------- Global Obsidian Footer (Matches Homepage Closing Band) ---------- */
+
+.footer {
+  background: #141210;
+  color: #e6dfd2;
+  border-top: 1px solid rgba(212, 175, 104, 0.22);
+  padding-top: clamp(48px, 6vw, 72px);
+}
+
+.footer .wordmark__mark {
+  color: #ffffff;
+}
+
+.footer .wordmark__sub {
+  color: #c8bfb0;
+  border-left-color: rgba(244, 240, 231, 0.22);
+}
+
+.footer__pitch {
+  color: #b7ae9e;
+}
+
+.footer__col h3 {
+  color: #d4af68;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.footer__col a {
+  color: #dcd4c6;
+  transition: color 0.16s ease;
+}
+
+.footer__col a:hover {
+  color: #ffffff;
+}
+
+.footer__capture {
+  border-top-color: rgba(244, 240, 231, 0.14);
+  border-bottom-color: rgba(244, 240, 231, 0.14);
+  color: #dcd4c6;
+}
+
+.footer__capture b {
+  color: #ffffff;
+}
+
+.footer__capture .link-arrow {
+  color: #d4af68;
+  border-bottom-color: rgba(212, 175, 104, 0.45);
+}
+
+.footer__capture .link-arrow:hover {
+  color: #f4f0e7;
+  border-bottom-color: #f4f0e7;
+}
+
+.footer__mark {
+  color: rgba(244, 240, 231, 0.05);
+}
+
+.footer__bottom {
+  color: #9e9586;
+  border-top-color: rgba(244, 240, 231, 0.1);
+}
+
+.footer__bottom a {
+  color: #d4af68;
+}
+
+/* ---------- Modern Buttons, Pills & Inputs Across All Sub-Pages ---------- */
+
+.btn {
+  border-radius: 8px;
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:hover {
+  background: var(--oxblood-2);
+  border-color: var(--oxblood-2);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(106, 28, 28, 0.24);
+}
+
+.btn--light {
+  background: #d4af68;
+  border-color: #d4af68;
+  color: #17130f;
+}
+
+.btn--light:hover {
+  background: #e1c07d;
+  border-color: #e1c07d;
+  color: #17130f;
+  box-shadow: 0 8px 22px rgba(212, 175, 104, 0.3);
+}
+
+.tag {
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tag--oxblood {
+  background: #f6e7e5;
+  color: var(--oxblood);
+  border-color: rgba(106, 28, 28, 0.24);
+}
+
+/* ---------- Tighter, Cleaner Sub-Page Heroes (Zero Dead Void) ---------- */
+
+.page-hero {
+  padding: clamp(28px, 4.2vw, 52px) 0 clamp(22px, 3vw, 36px);
+}
+
+.page-hero__top {
+  display: none;
+}
+
+.page-hero__title {
+  text-wrap: balance;
+}
+
+.page-hero__meta {
+  margin-top: 20px;
+  padding-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow__num {
+  display: none;
+}
+
+.section__head .eyebrow {
+  display: none;
+}
+
+/* ---------- Flagship Pack Page (Obsidian Featured Card Above Fold) ---------- */
+
+.pack-hero {
+  padding: clamp(28px, 4vw, 52px) 0 clamp(32px, 4.5vw, 56px);
+}
+
+.pack-hero__grid {
+  align-items: start;
+  gap: clamp(28px, 4.5vw, 60px);
+}
+
+.pack-hero__title {
+  text-wrap: balance;
+}
+
+.pack-price {
+  background: #17130f;
+  color: #f4f0e7;
+  border: 1px solid #17130f;
+  border-radius: 16px;
+  padding: clamp(24px, 3vw, 34px);
+  box-shadow: 0 28px 60px rgba(23, 19, 15, 0.24);
+}
+
+.pack-price__value {
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pack-price__value small {
+  color: #d4af68;
+}
+
+.pack-price__note {
+  color: #cfc5b4;
+}
+
+.pack-includes {
+  border-top-color: rgba(244, 240, 231, 0.16);
+  border-bottom-color: rgba(244, 240, 231, 0.16);
+}
+
+.pack-includes__title {
+  color: #d4af68;
+}
+
+.pack-includes__list,
+.pack-price .pack-includes__list li {
+  color: #f0e9dc;
+}
+
+.pack-price .pack-includes__list li::before {
+  color: #d4af68;
+}
+
+.pack-price .pack-includes__list strong,
+.pack-price .pack-includes__list b {
+  color: #ffffff;
+}
+
+.pack-price .pack-includes__value {
+  color: #d6cbb8;
+}
+
+.pack-price .trust {
+  border-top-color: rgba(244, 240, 231, 0.14);
+}
+
+.pack-price .trust b {
+  color: #ffffff;
+}
+
+.pack-price .trust span {
+  color: #bfb5a4;
+}
+
+.pack-price .btn {
+  width: 100%;
+  background: #d4af68;
+  border-color: #d4af68;
+  color: #17130f;
+  min-height: 50px;
+}
+
+.pack-price .btn:hover {
+  background: #e1c07d;
+  border-color: #e1c07d;
+  color: #17130f;
+  box-shadow: 0 10px 24px rgba(212, 175, 104, 0.3);
+}
+
+.pack-price .link-arrow {
+  color: #f4f0e7;
+  border-bottom-color: rgba(244, 240, 231, 0.35);
+}
+
+.pack-price .link-arrow:hover {
+  color: #d4af68;
+  border-bottom-color: #d4af68;
+}
+
+.pack-price .pack-corpo {
+  border-top-color: rgba(244, 240, 231, 0.16);
+  color: #cfc5b4;
+}
+
+.pack-price .pack-corpo strong {
+  color: #ffffff;
+}
+
+.pack-aside {
+  border-radius: 14px;
+  border-color: var(--rule-dark);
+  background: var(--cream);
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(23, 19, 15, 0.06);
+}
+
+/* ---------- 28 Book Pages (Price & Buy Card Above Fold) ---------- */
+
+.book-hero {
+  padding: clamp(16px, 2.5vw, 28px) 0 clamp(20px, 3vw, 32px);
+}
+
+.book-hero__grid {
+  align-items: center;
+}
+
+.book-main {
+  padding-top: 8px;
+}
+
+.book-hero__eyebrow {
+  display: none;
+}
+
+.book-hero__cover {
+  border-radius: 4px 10px 10px 4px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 48px rgba(15, 18, 26, 0.28),
+    0 6px 14px rgba(15, 18, 26, 0.14);
+}
+
+.book-buy {
+  border-radius: 14px;
+  background: var(--cream);
+  border: 1px solid var(--rule-dark);
+  padding: 24px;
+  box-shadow: 0 16px 38px rgba(23, 19, 15, 0.09);
+}
+
+.book-buy__price b {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.book-buy__cta {
+  width: 100%;
+  min-height: 48px;
+}
+
+.book-chapters li {
+  border-radius: 8px;
+  transition: background 0.16s ease;
+}
+
+.book-chapters li:hover {
+  background: rgba(23, 19, 15, 0.03);
+}
+
+/* ---------- Catalogue Page (Sleek Pill Search, Crisp Rows & Elevated Plate) ---------- */
+
+.cat-toolbar {
+  background: rgba(244, 240, 231, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.cat-toolbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.cat-toolbar .search {
+  flex: 1 1 240px;
+  max-width: 300px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-dark);
+  background: #ffffff;
+  padding: 0 14px;
+  height: 42px;
+}
+
+.cat-toolbar .filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  overflow: visible;
+}
+
+.cat-toolbar .search input {
+  border: 0;
+  background: transparent;
+}
+
+.cat-toolbar .filter {
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-weight: 500;
+}
+
+.cat-toolbar .filter.is-active {
+  background: var(--ink);
+  color: #f4f0e7;
+}
+
+.cat-pack {
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: #ffffff;
+  border-color: var(--oxblood);
+  padding: 7px 14px;
+}
+
+.cat-pack b {
+  color: #ffffff;
+}
+
+.cat-pack span {
+  color: #f3d7cf;
+}
+
+.cat-pack:hover {
+  background: var(--oxblood-2);
+  color: #ffffff;
+}
+
+.cat-row {
+  border-radius: 10px;
+  padding-inline: 12px;
+  transition: background 0.16s ease;
+}
+
+.cat-row:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.cat-row__peek {
+  border-radius: 8px;
+  background: var(--ink);
+  color: #f4f0e7;
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.cat-row__peek:hover {
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+  color: #ffffff;
+}
+
+.cat-plate {
+  border-radius: 14px;
+  background: var(--cream);
+  border: 1px solid var(--rule-dark);
+  padding: 20px;
+  box-shadow: 0 16px 36px rgba(23, 19, 15, 0.08);
+}
+
+.cat-plate__cover {
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: 0 18px 36px rgba(15, 18, 26, 0.24);
+}
+
+/* ---------- Partenariats Page (Obsidian Corpo Card + Ivory Creator Card) ---------- */
+
+.partner-card {
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(23, 19, 15, 0.08);
+  border-color: var(--rule-dark);
+}
+
+.partner-card--primary {
+  background: #17130f;
+  color: #f4f0e7;
+  border-color: #17130f;
+  box-shadow: 0 26px 56px rgba(23, 19, 15, 0.24);
+}
+
+.partner-card--primary .partner-card__tag {
+  color: #d4af68;
+}
+
+.partner-card--primary .h3 {
+  color: #ffffff;
+}
+
+.partner-card--primary .partner-card__lede,
+.partner-card--primary .partner-card__list {
+  color: #dcd4c6;
+}
+
+.partner-card--primary .partner-card__list strong {
+  color: #ffffff;
+}
+
+.partner-card--primary .partner-card__list li::before {
+  color: #d4af68;
+}
+
+.partner-card--primary .btn {
+  background: #d4af68;
+  border-color: #d4af68;
+  color: #17130f;
+}
+
+.partner-card--primary .btn:hover {
+  background: #e1c07d;
+  border-color: #e1c07d;
+  color: #17130f;
+}
+
+.partner-card--primary .partner-card__note {
+  color: #bfb5a4;
+}
+
+/* ---------- QCM Page (Clean Quiz Cards & Pill Filter Strip) ---------- */
+
+.qcm-card,
+.q-card {
+  border-radius: 14px;
+  background: var(--cream);
+  border: 1px solid var(--rule-dark);
+  box-shadow: 0 12px 30px rgba(23, 19, 15, 0.07);
+}
+
+.qcm-filters button,
+.q-filters button {
+  border-radius: 999px;
+}
+
+/* ---------- Gratuit & Guides Cards ---------- */
+
+.free-item {
+  border-radius: 14px;
+  background: var(--cream);
+  padding: 24px;
+  border: 1px solid var(--rule-dark);
+  margin-bottom: 14px;
+  box-shadow: 0 8px 22px rgba(23, 19, 15, 0.05);
+}
+
+.capture {
+  border-radius: 14px;
+  background: #17130f;
+  color: #f4f0e7;
+  border: 1px solid #17130f;
+  padding: 26px 28px;
+  box-shadow: 0 20px 44px rgba(23, 19, 15, 0.18);
+}
+
+.capture__kicker {
+  color: #d4af68;
+}
+
+.capture__title {
+  color: #ffffff;
+}
+
+.capture__text {
+  color: #d4c9b8;
+}
+
+.capture__note {
+  color: #bfb5a4;
+}
+
+.capture .btn {
+  background: #d4af68;
+  border-color: #d4af68;
+  color: #17130f;
+}
+
+.capture .btn:hover {
+  background: #e1c07d;
+  border-color: #e1c07d;
+  color: #17130f;
+}
+
+.guides-card,
+.guide-card {
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guides-card:hover,
+.guide-card:hover {
+  transform: translateY(-3px);
 }
 
 /* ---- 404.css ---- */
